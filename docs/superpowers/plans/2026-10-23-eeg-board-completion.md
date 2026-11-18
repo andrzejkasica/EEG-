@@ -60,7 +60,7 @@ Revised 2026-11-04 after ERC triage: the ADS1299 had never been wired, so this t
 - [ ] **Step 4:** Route U9 through U8's pass-through pins (`UD+`/`UD-`), decide R3-R6, add `PWR_FLAG`s, flag spare STM32 pins no-connect.
 - [ ] **Step 5:** Verify power sequencing against ADS1299 §11.1: digital and analog inputs low until supplies settle.
 - [ ] **Step 6:** Run `kicad-cli sch erc` and the `kicad-happy:kicad` deep review. Expected: zero ERC errors and no `high`/`error` findings besides the MPN-coverage gate.
-- [ ] **Step 7:** Re-sync the PCB from the schematic and commit.
+- [x] **Step 7:** Re-sync the PCB from the schematic and commit.
 
 ### Task 3: Source parts and close the BOM
 
