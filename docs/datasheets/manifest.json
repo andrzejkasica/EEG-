@@ -1,0 +1,785 @@
+{
+  "schematic": "hardware/EEG_Kicad_Project/EEG_Kicad_Project.kicad_sch",
+  "last_sync": "2026-11-18T10:01:55.143469+00:00",
+  "parts": {
+    "CL21A106KAYNNNE": {
+      "file": "CL21A106KAYNNNE_10uF_\u00b110%_25V_Ceramic_Capacitor_X5R_0805.pdf",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "description": "10uF \u00b110% 25V Ceramic Capacitor X5R 0805",
+      "value": "10u",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15850",
+      "downloaded_date": "2026-11-18T10:01:37.017175+00:00",
+      "source": "lcsc",
+      "lcsc": "C15850",
+      "status": "ok",
+      "references": [
+        "C15",
+        "C11",
+        "C23",
+        "C16",
+        "C73"
+      ],
+      "size_bytes": 7856403,
+      "verification": "unverified"
+    },
+    "CL10A225KO8NNNC": {
+      "file": "CL10A225KO8NNNC_2.2uF_\u00b110%_16V_Ceramic_Capacitor_X5R_0603.pdf",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "description": "2.2uF \u00b110% 16V Ceramic Capacitor X5R 0603",
+      "value": "2u2",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C23630",
+      "downloaded_date": "2026-11-18T10:01:37.017417+00:00",
+      "source": "lcsc",
+      "lcsc": "C23630",
+      "status": "ok",
+      "references": [
+        "C22",
+        "C26",
+        "C18"
+      ],
+      "size_bytes": 7856403,
+      "verification": "unverified"
+    },
+    "CL10A105KB8NNNC": {
+      "file": "CL10A105KB8NNNC_1uF_\u00b110%_50V_Ceramic_Capacitor_X5R_0603.pdf",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "description": "1uF \u00b110% 50V Ceramic Capacitor X5R 0603",
+      "value": "1u",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849",
+      "downloaded_date": "2026-11-18T10:01:37.015988+00:00",
+      "source": "lcsc",
+      "lcsc": "C15849",
+      "status": "ok",
+      "references": [
+        "C1",
+        "C13",
+        "C10",
+        "C14",
+        "C17",
+        "C24",
+        "C29",
+        "C12",
+        "C28",
+        "C36",
+        "C33",
+        "C47",
+        "C44",
+        "C37",
+        "C35",
+        "C40",
+        "C45",
+        "C31"
+      ],
+      "size_bytes": 7856403,
+      "verification": "unverified"
+    },
+    "CC0603KRX7R9BB104": {
+      "file": "CC0603KRX7R9BB104_100nF_\u00b110%_50V_Ceramic_Capacitor_X7R_0603.pdf",
+      "manufacturer": "YAGEO",
+      "description": "100nF \u00b110% 50V Ceramic Capacitor X7R 0603",
+      "value": "100n",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C14663",
+      "downloaded_date": "2026-11-18T10:01:38.723594+00:00",
+      "source": "lcsc",
+      "lcsc": "C14663",
+      "status": "ok",
+      "references": [
+        "C25",
+        "C21",
+        "C46",
+        "C39",
+        "C34",
+        "C42",
+        "C38",
+        "C32"
+      ],
+      "size_bytes": 1131214,
+      "verification": "likely"
+    },
+    "CL10A106KP8NNNC": {
+      "file": "CL10A106KP8NNNC_10uF_\u00b110%_10V_Ceramic_Capacitor_X5R_0603.pdf",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "description": "10uF \u00b110% 10V Ceramic Capacitor X5R 0603",
+      "value": "10u",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C19702",
+      "downloaded_date": "2026-11-18T10:01:38.775486+00:00",
+      "source": "lcsc",
+      "lcsc": "C19702",
+      "status": "ok",
+      "references": [
+        "C27",
+        "C19",
+        "C20"
+      ],
+      "size_bytes": 7856403,
+      "verification": "unverified"
+    },
+    "CL05B104KO5NNNC": {
+      "file": "CL05B104KO5NNNC_100nF_\u00b110%_16V_Ceramic_Capacitor_X7R_0402.pdf",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "description": "100nF \u00b110% 16V Ceramic Capacitor X7R 0402",
+      "value": "100n",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1525",
+      "downloaded_date": "2026-11-18T10:01:38.961748+00:00",
+      "source": "lcsc",
+      "lcsc": "C1525",
+      "status": "ok",
+      "references": [
+        "C4",
+        "C8",
+        "C7",
+        "C2",
+        "C5",
+        "C3",
+        "C6",
+        "C30",
+        "C50",
+        "C52",
+        "C51"
+      ],
+      "size_bytes": 7856403,
+      "verification": "unverified"
+    },
+    "CL21A226MAQNNNE": {
+      "file": "CL21A226MAQNNNE_22uF_\u00b120%_25V_Ceramic_Capacitor_X5R_0805.pdf",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "description": "22uF \u00b120% 25V Ceramic Capacitor X5R 0805",
+      "value": "22u",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C45783",
+      "downloaded_date": "2026-11-18T10:01:40.023651+00:00",
+      "source": "lcsc",
+      "lcsc": "C45783",
+      "status": "ok",
+      "references": [
+        "C41"
+      ],
+      "size_bytes": 7856403,
+      "verification": "unverified"
+    },
+    "CL31A107MQHNNNE": {
+      "file": "CL31A107MQHNNNE_100uF_\u00b120%_6.3V_Ceramic_Capacitor_X5R_1206.pdf",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "description": "100uF \u00b120% 6.3V Ceramic Capacitor X5R 1206",
+      "value": "100u",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15008",
+      "downloaded_date": "2026-11-18T10:01:40.193914+00:00",
+      "source": "lcsc",
+      "lcsc": "C15008",
+      "status": "ok",
+      "references": [
+        "C43"
+      ],
+      "size_bytes": 7856403,
+      "verification": "unverified"
+    },
+    "CL10C100JB8NNNC": {
+      "file": "CL10C100JB8NNNC_10pF_\u00b15%_50V_Ceramic_Capacitor_C0G_0603.pdf",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "description": "10pF \u00b15% 50V Ceramic Capacitor C0G 0603",
+      "value": "10p C0G",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1634",
+      "downloaded_date": "2026-11-18T10:01:40.385786+00:00",
+      "source": "lcsc",
+      "lcsc": "C1634",
+      "status": "ok",
+      "references": [
+        "C49",
+        "C48"
+      ],
+      "size_bytes": 7856403,
+      "verification": "unverified"
+    },
+    "CL21A475KAQNNNE": {
+      "file": "CL21A475KAQNNNE_4.7uF_\u00b110%_25V_Ceramic_Capacitor_X5R_0805.pdf",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "description": "4.7uF \u00b110% 25V Ceramic Capacitor X5R 0805",
+      "value": "4.7u",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1779",
+      "downloaded_date": "2026-11-18T10:01:41.476515+00:00",
+      "source": "lcsc",
+      "lcsc": "C1779",
+      "status": "ok",
+      "references": [
+        "C54",
+        "C53"
+      ],
+      "size_bytes": 7856403,
+      "verification": "unverified"
+    },
+    "GRM1555C1H472JE01D": {
+      "file": "GRM1555C1H472JE01D_4.7nF_\u00b15%_50V_Ceramic_Capacitor_C0G_0402.pdf",
+      "manufacturer": "muRata",
+      "description": "4.7nF \u00b15% 50V Ceramic Capacitor C0G 0402",
+      "value": "4.7n C0G",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/379bc411f7a5f714f4bd2d682331c50a.pdf?productCode=C1518204",
+      "downloaded_date": "2026-11-18T10:01:41.677842+00:00",
+      "source": "lcsc",
+      "lcsc": "C1518204",
+      "status": "ok",
+      "references": [
+        "C60",
+        "C55",
+        "C56",
+        "C61",
+        "C62",
+        "C57",
+        "C59",
+        "C58"
+      ],
+      "size_bytes": 921286,
+      "verification": "likely"
+    },
+    "CGA3E1C0G2A103JT0Y0E": {
+      "file": "CGA3E1C0G2A103JT0Y0E_10nF_\u00b15%_100V_Ceramic_Capacitor_C0G_0603.pdf",
+      "manufacturer": "TDK",
+      "description": "10nF \u00b15% 100V Ceramic Capacitor C0G 0603",
+      "value": "10n C0G",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/3ba9827a97d94585e334e73260cda056.pdf?productCode=C432938",
+      "downloaded_date": "2026-11-18T10:01:41.885904+00:00",
+      "source": "lcsc",
+      "lcsc": "C432938",
+      "status": "ok",
+      "references": [
+        "C63"
+      ],
+      "size_bytes": 774457,
+      "verification": "likely"
+    },
+    "KT-0603R": {
+      "file": "KT-0603R_Red_645nm_LED_Indication_-_Discrete_2.4V_0603.pdf",
+      "manufacturer": "Hubei KENTO Elec",
+      "description": "Red 645nm LED Indication - Discrete 2.4V 0603",
+      "value": "LED_RED",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/011ec3e8cb1e825f6961d29bc4db4c7a.pdf?productCode=C2286",
+      "downloaded_date": "2026-11-18T10:01:43.097493+00:00",
+      "source": "lcsc",
+      "lcsc": "C2286",
+      "status": "ok",
+      "references": [
+        "D1",
+        "D2"
+      ],
+      "size_bytes": 610865,
+      "verification": "unverified"
+    },
+    "CL10A475KO8NNNC": {
+      "file": "CL10A475KO8NNNC_4.7uF_\u00b110%_16V_Ceramic_Capacitor_X5R_0603.pdf",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "description": "4.7uF \u00b110% 16V Ceramic Capacitor X5R 0603",
+      "value": "4.7u",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C19666",
+      "downloaded_date": "2026-11-18T10:01:42.974415+00:00",
+      "source": "lcsc",
+      "lcsc": "C19666",
+      "status": "ok",
+      "references": [
+        "C9"
+      ],
+      "size_bytes": 7856403,
+      "verification": "unverified"
+    },
+    "1N5819WS": {
+      "file": "1N5819WS_Diode_40V_1A_Surface_Mount_SOD-323.pdf",
+      "manufacturer": "Guangdong Hottech",
+      "description": "Diode 40V 1A Surface Mount SOD-323",
+      "value": "1N5819WS",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/c7a6590686b7be2f86b8eed4480e569c.pdf?productCode=C191023",
+      "downloaded_date": "2026-11-18T10:01:43.305588+00:00",
+      "source": "lcsc",
+      "lcsc": "C191023",
+      "status": "ok",
+      "references": [
+        "D3"
+      ],
+      "size_bytes": 1157833,
+      "verification": "verified"
+    },
+    "19-217/G7C-AN1P2/6T": {
+      "file": "19-217_G7C-AN1P2_6T_-40\u2103~+85\u2103_120\u00b0_25mA_2V_569.5nm~577.5nm_575nm_60mW_Discrete_Diode_Water_Clear.pdf",
+      "manufacturer": "EVERLIGHT",
+      "description": "-40\u2103~+85\u2103 120\u00b0 25mA 2V 569.5nm~577.5nm 575nm 60mW Discrete Diode Water Clear Yellow Green 0603 LED Indication - Discrete ROHS",
+      "value": "LED_GRN",
+      "datasheet_url": "https://www.everlighteurope.com/custom/files/datasheets/DSE-0014851.pdf",
+      "downloaded_date": "2026-11-18T10:01:44.346058+00:00",
+      "source": "lcsc",
+      "lcsc": "C2986030",
+      "status": "ok",
+      "references": [
+        "D4"
+      ],
+      "size_bytes": 328208,
+      "verification": "verified"
+    },
+    "2.54-1*3PPin": {
+      "file": "2.54-1_3P_Pin_Header_3_Position_2.54mm_Pitch_Single_Row_Through_Hole_-40\u2103~+105\u2103.pdf",
+      "manufacturer": "BOOMELE(Boom Precision Elec)",
+      "description": "Pin Header 3 Position 2.54mm Pitch Single Row Through Hole -40\u2103~+105\u2103",
+      "value": "UART",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/d52c83a07830c4e9e9a614accc55f5cd.pdf?productCode=C49257",
+      "downloaded_date": "2026-11-18T10:01:44.606687+00:00",
+      "source": "lcsc",
+      "lcsc": "C49257",
+      "status": "ok",
+      "references": [
+        "J2"
+      ],
+      "size_bytes": 226007,
+      "verification": "unverified"
+    },
+    "USB4105-GF-A": {
+      "file": "USB4105-GF-A_-40\u2103~+85\u2103_1_12P_48V_5A_Black_Female_Surface_Mount_Right_Angle_Type-C_USB.pdf",
+      "manufacturer": "Global Connector Technology",
+      "description": "-40\u2103~+85\u2103 1 12P 48V 5A Black Female Surface Mount, Right Angle Type-C USB 2.0 SMD USB Connectors ROHS",
+      "value": "USB_C_Receptacle_USB2.0_14P",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/76718c6dacc0a6125953c12b5ebc82df.pdf?productCode=C3020560",
+      "downloaded_date": "2026-11-18T10:01:44.496116+00:00",
+      "source": "lcsc",
+      "lcsc": "C3020560",
+      "status": "ok",
+      "references": [
+        "J1"
+      ],
+      "size_bytes": 143973,
+      "verification": "likely"
+    },
+    "C5156617": {
+      "file": "2.54-1_10_Pin_Header_10_Position_2.54mm_Pitch_Single_Row.pdf",
+      "manufacturer": "ZHOURI",
+      "description": "Pin Header 10 Position 2.54mm Pitch Single Row",
+      "value": "ELECTRODES",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/2b0aad031cd5aaf3aaf9d995e0fb9960.pdf?productCode=C5156617",
+      "downloaded_date": "2026-11-18T10:01:46.344142+00:00",
+      "source": "lcsc",
+      "lcsc": "C5156617",
+      "status": "ok",
+      "references": [
+        "J4"
+      ],
+      "size_bytes": 400523,
+      "verification": "unverified"
+    },
+    "MTP125-1105S1": {
+      "file": "MTP125-1105S1_Pin_Header_5_Position_2.54mm_Pitch_Single_Row_Through_Hole_-40\u2103~+105\u2103.pdf",
+      "manufacturer": "MINTRON",
+      "description": "Pin Header 5 Position 2.54mm Pitch Single Row Through Hole -40\u2103~+105\u2103",
+      "value": "SWD",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/c770dcf403378f74c093abc24875eae4.pdf?productCode=C358687",
+      "downloaded_date": "2026-11-18T10:01:46.338164+00:00",
+      "source": "lcsc",
+      "lcsc": "C358687",
+      "status": "ok",
+      "references": [
+        "J3"
+      ],
+      "size_bytes": 247465,
+      "verification": "unverified"
+    },
+    "MTP125-1108S1": {
+      "file": "MTP125-1108S1_Pin_Header_8_Position_2.54mm_Pitch_Single_Row_Through_Hole_-40\u2103~+105\u2103.pdf",
+      "manufacturer": "MINTRON",
+      "description": "Pin Header 8 Position 2.54mm Pitch Single Row Through Hole -40\u2103~+105\u2103",
+      "value": "EXP",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/c770dcf403378f74c093abc24875eae4.pdf?productCode=C358689",
+      "downloaded_date": "2026-11-18T10:01:47.474394+00:00",
+      "source": "lcsc",
+      "lcsc": "C358689",
+      "status": "ok",
+      "references": [
+        "J5"
+      ],
+      "size_bytes": 247465,
+      "verification": "unverified"
+    },
+    "MLZ2012M3R3HTD25": {
+      "file": "MLZ2012M3R3HTD25_3.3uH_200m\u03a9_Standard_AEC-Q200.pdf",
+      "manufacturer": "TDK",
+      "description": "3.3uH 200m\u03a9 Standard AEC-Q200",
+      "value": "3.3uH",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/67546e8305da84d509335aca43e12dfb.pdf?productCode=C404746",
+      "downloaded_date": "2026-11-18T10:01:47.580843+00:00",
+      "source": "lcsc",
+      "lcsc": "C404746",
+      "status": "ok",
+      "references": [
+        "L4",
+        "L3",
+        "L1",
+        "L2"
+      ],
+      "size_bytes": 383524,
+      "verification": "verified"
+    },
+    "0402WGF1002TCE": {
+      "file": "0402WGF1002TCE_10k\u03a9_\u00b11%_62.5mW_0402_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "10k\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+      "value": "10k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25744",
+      "downloaded_date": "2026-11-18T10:01:47.793020+00:00",
+      "source": "lcsc",
+      "lcsc": "C25744",
+      "status": "ok",
+      "references": [
+        "R2",
+        "R1",
+        "R13",
+        "R9",
+        "R11",
+        "R10",
+        "R14",
+        "R12"
+      ],
+      "size_bytes": 467557,
+      "verification": "likely"
+    },
+    "0402WGF1001TCE": {
+      "file": "0402WGF1001TCE_1k\u03a9_\u00b11%_62.5mW_0402_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "1k\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+      "value": "1k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C11702",
+      "downloaded_date": "2026-11-18T10:01:48.703842+00:00",
+      "source": "lcsc",
+      "lcsc": "C11702",
+      "status": "ok",
+      "references": [
+        "R20",
+        "R19"
+      ],
+      "size_bytes": 467557,
+      "verification": "likely"
+    },
+    "RTT0224R0FTH": {
+      "file": "RTT0224R0FTH_24\u03a9_\u00b11%_62.5mW_0402_Thick_Film_Resistor.pdf",
+      "manufacturer": "RALEC",
+      "description": "24\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+      "value": "24",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/f561434f78d3b0bc4bb578492d55b729.pdf?productCode=C159064",
+      "downloaded_date": "2026-11-18T10:01:48.829051+00:00",
+      "source": "lcsc",
+      "lcsc": "C159064",
+      "status": "ok",
+      "references": [
+        "R21",
+        "R24",
+        "R22",
+        "R23"
+      ],
+      "size_bytes": 502401,
+      "verification": "unverified"
+    },
+    "0402WGF4991TCE": {
+      "file": "0402WGF4991TCE_4.99k\u03a9_\u00b11%_62.5mW_0402_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "4.99k\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+      "value": "4.99k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25903",
+      "downloaded_date": "2026-11-18T10:01:48.990775+00:00",
+      "source": "lcsc",
+      "lcsc": "C25903",
+      "status": "ok",
+      "references": [
+        "R28",
+        "R30",
+        "R31",
+        "R25",
+        "R33",
+        "R32",
+        "R26",
+        "R29",
+        "R27"
+      ],
+      "size_bytes": 467557,
+      "verification": "likely"
+    },
+    "0402WGF1004TCE": {
+      "file": "0402WGF1004TCE_1M\u03a9_\u00b11%_62.5mW_0402_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "1M\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+      "value": "1M",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C26083",
+      "downloaded_date": "2026-11-18T10:01:49.901943+00:00",
+      "source": "lcsc",
+      "lcsc": "C26083",
+      "status": "ok",
+      "references": [
+        "R34"
+      ],
+      "size_bytes": 467557,
+      "verification": "likely"
+    },
+    "0402WGF4701TCE": {
+      "file": "0402WGF4701TCE_4.7k\u03a9_\u00b11%_62.5mW_0402_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "4.7k\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+      "value": "4.7k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25900",
+      "downloaded_date": "2026-11-18T10:01:50.121191+00:00",
+      "source": "lcsc",
+      "lcsc": "C25900",
+      "status": "ok",
+      "references": [
+        "R37",
+        "R36"
+      ],
+      "size_bytes": 467557,
+      "verification": "likely"
+    },
+    "0402WGF1003TCE": {
+      "file": "0402WGF1003TCE_100k\u03a9_\u00b11%_62.5mW_0402_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "100k\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+      "value": "100k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25741",
+      "downloaded_date": "2026-11-18T10:01:50.183340+00:00",
+      "source": "lcsc",
+      "lcsc": "C25741",
+      "status": "ok",
+      "references": [
+        "R40",
+        "R16",
+        "R15",
+        "R39",
+        "R35",
+        "R17",
+        "R38",
+        "R18"
+      ],
+      "size_bytes": 467557,
+      "verification": "likely"
+    },
+    "0402WGF0000TCE": {
+      "file": "0402WGF0000TCE_0\u03a9_\u00b11%_62.5mW_0402_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "0\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+      "value": "0",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17168",
+      "downloaded_date": "2026-11-18T10:01:51.120984+00:00",
+      "source": "lcsc",
+      "lcsc": "C17168",
+      "status": "ok",
+      "references": [
+        "R41"
+      ],
+      "size_bytes": 467557,
+      "verification": "likely"
+    },
+    "0402WGF1501TCE": {
+      "file": "0402WGF1501TCE_1.5k\u03a9_\u00b11%_62.5mW_0402_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "1.5k\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+      "value": "1.5k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25867",
+      "downloaded_date": "2026-11-18T10:01:51.300303+00:00",
+      "source": "lcsc",
+      "lcsc": "C25867",
+      "status": "ok",
+      "references": [
+        "R42"
+      ],
+      "size_bytes": 467557,
+      "verification": "likely"
+    },
+    "0402WGF5101TCE": {
+      "file": "0402WGF5101TCE_5.1k\u03a9_\u00b11%_62.5mW_0402_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "5.1k\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+      "value": "5k1",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25905",
+      "downloaded_date": "2026-11-18T10:01:51.368617+00:00",
+      "source": "lcsc",
+      "lcsc": "C25905",
+      "status": "ok",
+      "references": [
+        "R8",
+        "R7"
+      ],
+      "size_bytes": 467557,
+      "verification": "likely"
+    },
+    "STM32F446RET6": {
+      "file": "STM32F446RET6_STMicroelectronics_Arm_Cortex-M4_MCU_512KB_flash_128KB_RAM_180_MHz.pdf",
+      "manufacturer": "STMicroelectronics",
+      "description": "STMicroelectronics Arm Cortex-M4 MCU, 512KB flash, 128KB RAM, 180 MHz, 1.8-3.6V, 50 GPIO, LQFP64",
+      "value": "STM32F446RETx",
+      "datasheet_url": "https://www.st.com/resource/en/datasheet/stm32f446re.pdf",
+      "downloaded_date": "2026-11-18T10:01:52.502258+00:00",
+      "source": "schematic",
+      "status": "ok",
+      "references": [
+        "U1"
+      ],
+      "size_bytes": 2895510,
+      "verification": "unverified"
+    },
+    "TPD4E1B06DCKR": {
+      "file": "TPD4E1B06DCKR_4-channel_bidirectional_low-leakage_ESD_protection_SOT-363_(SC-70-6)..pdf",
+      "manufacturer": "Texas Instruments",
+      "description": "4-channel bidirectional low-leakage ESD protection, SOT-363 (SC-70-6). Pinout per TPD4E1B06DCKR datasheet: 1 IO1, 2 IO2, 3 GND, 4 IO3, 5 IO4, 6 NC.",
+      "value": "TPD4E1B06DCKR",
+      "datasheet_url": "https://www.ti.com/lit/ds/symlink/tpd4e1b06.pdf",
+      "downloaded_date": "2026-11-18T10:01:52.553343+00:00",
+      "source": "schematic",
+      "status": "ok",
+      "references": [
+        "U11",
+        "U12",
+        "U10"
+      ],
+      "size_bytes": 1282070,
+      "verification": "verified"
+    },
+    "TPS60403DBVR": {
+      "file": "TPS60403DBVR_Unregulated_60-mA_Charge_Pump_Voltage_Inverter_with_Fixed_Switching.pdf",
+      "manufacturer": "Texas Instruments",
+      "description": "Unregulated 60-mA Charge Pump Voltage Inverter with Fixed Switching Frequency 250 kHz, SOT-23-5",
+      "value": "TPS60403DBV",
+      "datasheet_url": "https://www.ti.com/lit/ds/symlink/tps60401.pdf",
+      "downloaded_date": "2026-11-18T10:01:52.785478+00:00",
+      "source": "schematic",
+      "status": "ok",
+      "references": [
+        "U2"
+      ],
+      "size_bytes": 1406152,
+      "verification": "verified"
+    },
+    "ADS1299IPAGR": {
+      "file": "ADS1299IPAGR_Low-Noise_8-channel_24-bit_ADC_for_EEG_and_Biopotential_Measurements_TQFP-64.pdf",
+      "manufacturer": "Texas Instruments",
+      "description": "Low-Noise, 8-channel, 24-bit ADC for EEG and Biopotential Measurements, TQFP-64",
+      "value": "ADS1299",
+      "datasheet_url": "https://www.ti.com/lit/ds/symlink/ads1299.pdf",
+      "downloaded_date": "2026-11-18T10:01:52.993425+00:00",
+      "source": "schematic",
+      "status": "ok",
+      "references": [
+        "U3"
+      ],
+      "size_bytes": 1842419,
+      "verification": "likely"
+    },
+    "TS-1187A-B-A-B": {
+      "file": "TS-1187A-B-A-B_Tactile_Switch_SPST_160gf_1.5mm_5.1mm_x_5.1mm_Surface_Mount.pdf",
+      "manufacturer": "XKB Connection",
+      "description": "Tactile Switch SPST 160gf 1.5mm 5.1mm x 5.1mm Surface Mount",
+      "value": "SW_Push",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf?productCode=C318884",
+      "downloaded_date": "2026-11-18T10:01:52.322943+00:00",
+      "source": "lcsc",
+      "lcsc": "C318884",
+      "status": "ok",
+      "references": [
+        "SW1"
+      ],
+      "size_bytes": 805305,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/9 keywords)"
+    },
+    "TPS73225DBVR": {
+      "file": "TPS73225DBVR_Cap_free_NMOS_250mA_Low_Drop_2.5V_Regulator_SOT-23-5.pdf",
+      "manufacturer": "Texas Instruments",
+      "description": "Cap free NMOS 250mA Low Drop 2.5V Regulator, SOT-23-5",
+      "value": "TPS73225DBVT",
+      "datasheet_url": "https://www.ti.com/lit/ds/symlink/tps732.pdf",
+      "downloaded_date": "2026-11-18T10:01:53.078398+00:00",
+      "source": "schematic",
+      "status": "ok",
+      "references": [
+        "U4"
+      ],
+      "size_bytes": 2629858,
+      "verification": "likely"
+    },
+    "TLV75733PDBVR": {
+      "file": "TLV75733PDBVR_1A_Low_IQ_Small_Size_Low_Dropout_Voltage_Regulator_Fixed_Output_3.3V_SOT-23-5.pdf",
+      "manufacturer": "Texas Instruments",
+      "description": "1A Low IQ Small Size Low Dropout Voltage Regulator, Fixed Output 3.3V, SOT-23-5",
+      "value": "TLV75733PDBV",
+      "datasheet_url": "https://www.ti.com/lit/ds/symlink/tlv757p.pdf",
+      "downloaded_date": "2026-11-18T10:01:53.313615+00:00",
+      "source": "schematic",
+      "status": "ok",
+      "references": [
+        "U5"
+      ],
+      "size_bytes": 2665814,
+      "verification": "likely"
+    },
+    "USBLC6-2SC6": {
+      "file": "USBLC6-2SC6_Very_low_capacitance_ESD_protection_diode_2_data-line_SOT-23-6.pdf",
+      "manufacturer": "STMicroelectronics",
+      "description": "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6",
+      "value": "USBLC6-2SC6",
+      "datasheet_url": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
+      "downloaded_date": "2026-11-18T10:01:53.548215+00:00",
+      "source": "schematic",
+      "status": "ok",
+      "references": [
+        "U8"
+      ],
+      "size_bytes": 575521,
+      "verification": "verified"
+    },
+    "TPS72325DBVRM3": {
+      "file": "TPS72325DBVRM3_200-mA_Low-Noise_High-PSRR_Negative_Output_Low-Dropout_Linear_Regulator.pdf",
+      "manufacturer": "Texas Instruments",
+      "description": "200-mA, Low-Noise, High-PSRR, Negative Output Low-Dropout Linear Regulator, Fixed Output -2.5 V, SOT-23-5",
+      "value": "TPS72325DBVT",
+      "datasheet_url": "https://www.ti.com/lit/ds/symlink/tps723.pdf",
+      "downloaded_date": "2026-11-18T10:01:53.546476+00:00",
+      "source": "schematic",
+      "status": "ok",
+      "references": [
+        "U6"
+      ],
+      "size_bytes": 3418017,
+      "verification": "likely"
+    },
+    "ADUM3160BRWZ-RL": {
+      "file": "ADUM3160BRWZ-RL_Full_Low_Speed_iCoupler_USB_Digital_Isolator_2.5kV_protection.pdf",
+      "manufacturer": "Analog Devices",
+      "description": "Full/Low Speed, iCoupler USB Digital Isolator, 2.5kV protection",
+      "value": "ADUM3160",
+      "datasheet_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM3160.pdf",
+      "downloaded_date": "2026-11-18T10:01:53.715858+00:00",
+      "source": "schematic",
+      "status": "ok",
+      "references": [
+        "U9"
+      ],
+      "size_bytes": 387619,
+      "verification": "likely"
+    },
+    "IF0505S-2WR3": {
+      "file": "IF0505S-2WR3_2W_isolated_regulated_DC_DC_4.75-5.25V_in_5V_400mA_out_3kVDC_SIP_(pins.pdf",
+      "manufacturer": "EVISUN",
+      "description": "2W isolated regulated DC/DC, 4.75-5.25V in, 5V 400mA out, 3kVDC, SIP (pins 1,2,4,6)",
+      "value": "IF0505S-2WR3",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/6df2d05d05f0712b74f4684f2ca9369e.pdf",
+      "downloaded_date": "2026-11-18T10:01:53.548016+00:00",
+      "source": "schematic",
+      "status": "ok",
+      "references": [
+        "U7"
+      ],
+      "size_bytes": 570334,
+      "verification": "verified"
+    },
+    "7V-8.000MDDQ-T": {
+      "file": "7V-8.000MDDQ-T_Four_pin_crystal_GND_on_pins_2_and_4.pdf",
+      "manufacturer": "TXC",
+      "description": "Four pin crystal, GND on pins 2 and 4",
+      "value": "8MHz",
+      "datasheet_url": "http://www.txccrystal.com/images/pdf/7v.pdf",
+      "downloaded_date": "2026-11-18T10:01:53.870086+00:00",
+      "source": "schematic",
+      "status": "ok",
+      "references": [
+        "Y1"
+      ],
+      "size_bytes": 920207,
+      "verification": "unverified"
+    }
+  }
+}

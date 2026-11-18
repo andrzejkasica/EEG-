@@ -26,3 +26,10 @@ hardware/**/#auto_saved_files#
 
 # Logs
 *.log
+
+# Datasheets synced by kicad-happy (re-download: lcsc sync_datasheets_lcsc.py
+# hardware/EEG_Kicad_Project/EEG_Kicad_Project.kicad_sch --output docs/datasheets).
+# manifest.json is tracked. PDFs already in git stay tracked; add new
+# hand-picked PDFs with `git add -f`.
+docs/datasheets/*.pdf
+docs/datasheets/manifest.tmp

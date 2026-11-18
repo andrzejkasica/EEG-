@@ -67,11 +67,11 @@ Revised 2026-11-04 after ERC triage: the ADS1299 had never been wired, so this t
 **Files:**
 - Modify: all `.kicad_sch` files (MPN property on each symbol)
 
-- [ ] **Step 1:** Run `kicad-happy:bom` to identify every unsourced line (currently 15 lines, 0% MPN coverage).
-- [ ] **Step 2:** Search DigiKey (primary) / Mouser / LCSC for each part, write MPNs back via the `bom` skill.
-- [ ] **Step 3:** Re-run the sourcing gate (`SS-001`). Expected: 100% MPN coverage, finding clears.
-- [ ] **Step 4:** Sync datasheets for all newly-sourced MPNs (`digikey`/`lcsc` sync script) for the deep-review pass to re-verify pin usage.
-- [ ] **Step 5:** Commit: `git commit -m "complete BOM sourcing, 100% MPN coverage"`
+- [x] **Step 1:** Run `kicad-happy:bom` to identify every unsourced line (currently 15 lines, 0% MPN coverage).
+- [x] **Step 2:** Search DigiKey (primary) / Mouser / LCSC for each part, write MPNs back via the `bom` skill.
+- [x] **Step 3:** Re-run the sourcing gate (`SS-001`). Expected: 100% MPN coverage, finding clears.
+- [x] **Step 4:** Sync datasheets for all newly-sourced MPNs (`digikey`/`lcsc` sync script) for the deep-review pass to re-verify pin usage.
+- [x] **Step 5:** Commit: `git commit -m "complete BOM sourcing, 100% MPN coverage"`
 
 ### Task 4: PCB layout and routing
 
