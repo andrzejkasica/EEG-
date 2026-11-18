@@ -1,0 +1,9 @@
+{
+ "R43": {
+  "MPN": "FRC2512F1200TS",
+  "Manufacturer": "FOJAN",
+  "LCSC": "C2974107",
+  "Tolerance": "1%",
+  "BOM Comments": "DNP. Fit only if +5V > 5.3 V with U1 in reset (IF0505S min load 40 mA)"
+ }
+}

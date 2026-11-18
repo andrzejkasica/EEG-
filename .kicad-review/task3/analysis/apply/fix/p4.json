@@ -1,0 +1,26 @@
+{
+ "R21": {
+  "MPN": "RTT0224R0FTH",
+  "Manufacturer": "Ralec",
+  "LCSC": "C159064",
+  "BOM Comments": "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey"
+ },
+ "R22": {
+  "MPN": "RTT0224R0FTH",
+  "Manufacturer": "Ralec",
+  "LCSC": "C159064",
+  "BOM Comments": "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey"
+ },
+ "R23": {
+  "MPN": "RTT0224R0FTH",
+  "Manufacturer": "Ralec",
+  "LCSC": "C159064",
+  "BOM Comments": "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey"
+ },
+ "R24": {
+  "MPN": "RTT0224R0FTH",
+  "Manufacturer": "Ralec",
+  "LCSC": "C159064",
+  "BOM Comments": "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey"
+ }
+}

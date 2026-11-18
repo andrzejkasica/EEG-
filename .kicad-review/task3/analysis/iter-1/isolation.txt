@@ -1,0 +1,7 @@
+PRIMARY side nets (11): ['+5V_PRI', '/USBC/D+', '/USBC/D-', '/USBC/UD+', '/USBC/UD-', '/USBC/VDD1_ISO1', 'GND_PRI', 'Net-(J1-CC1)', 'Net-(J1-CC2)', 'Net-(U9-UD+)', 'Net-(U9-UD-)']
+ISOLATED side size 117 contains +3V3 True
+INTERSECTION []
+unreached nets []
+straddlers ['U7', 'U9']
+U7 [('1', '+5V_PRI', 'PRI'), ('2', 'GND_PRI', 'PRI'), ('4', 'GND', 'ISO'), ('6', '+5V', 'ISO')]
+U9 [('1', '+5V_PRI', 'PRI'), ('10', 'Net-(U9-DD+)', 'ISO'), ('11', 'Net-(U9-DD-)', 'ISO'), ('12', '+3V3', 'ISO'), ('13', '+3V3', 'ISO'), ('14', '+3V3', 'ISO'), ('15', 'GND', 'ISO'), ('16', '+3V3', 'ISO'), ('2', 'GND_PRI', 'PRI'), ('3', '/USBC/VDD1_ISO1', 'PRI'), ('4', '/USBC/VDD1_ISO1', 'PRI'), ('5', '/USBC/VDD1_ISO1', 'PRI'), ('6', 'Net-(U9-UD-)', 'PRI'), ('7', 'Net-(U9-UD+)', 'PRI'), ('8', 'GND_PRI', 'PRI'), ('9', 'GND', 'ISO')]

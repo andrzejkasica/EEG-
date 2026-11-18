@@ -5597,7 +5597,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C2923390"
+		(property "MPN" "TPD4E1B06DCKR"
 			(at 53.34 63.5 0)
 			(effects
 				(font
@@ -5606,8 +5606,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TPD4E1B06DCKR-TP"
-			(at 53.34 63.5 0)
+		(property "Manufacturer" "Texas Instruments" (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5615,7 +5614,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TECH PUBLIC" (at 0 0 0)
+		(property "BOM Comments" "Genuine TI only (patient ESD, leakage). Not at LCSC: DigiKey, consign to JLC" (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5965,7 +5964,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "22u"
 			(at 27.686 154.432 0)
 			(effects
 				(font
@@ -5994,6 +5993,30 @@
 		)
 		(property "Description" "Unpolarized capacitor"
 			(at 25.4 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C45783" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21A226MAQNNNE" (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7318,7 +7341,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 51.77 148.59 0)
 			(effects
 				(font
@@ -7338,6 +7361,30 @@
 		)
 		(property "Description" "Unpolarized capacitor"
 			(at 50.8 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15008" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL31A107MQHNNNE" (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8222,7 +8269,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C2923390"
+		(property "MPN" "TPD4E1B06DCKR"
 			(at 53.34 86.36 0)
 			(effects
 				(font
@@ -8231,8 +8278,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TPD4E1B06DCKR-TP"
-			(at 53.34 86.36 0)
+		(property "Manufacturer" "Texas Instruments" (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8240,7 +8286,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TECH PUBLIC" (at 0 0 0)
+		(property "BOM Comments" "Genuine TI only (patient ESD, leakage). Not at LCSC: DigiKey, consign to JLC" (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9953,7 +9999,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C2923390"
+		(property "MPN" "TPD4E1B06DCKR"
 			(at 53.34 40.64 0)
 			(effects
 				(font
@@ -9962,8 +10008,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TPD4E1B06DCKR-TP"
-			(at 53.34 40.64 0)
+		(property "Manufacturer" "Texas Instruments" (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9971,7 +10016,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TECH PUBLIC" (at 0 0 0)
+		(property "BOM Comments" "Genuine TI only (patient ESD, leakage). Not at LCSC: DigiKey, consign to JLC" (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)

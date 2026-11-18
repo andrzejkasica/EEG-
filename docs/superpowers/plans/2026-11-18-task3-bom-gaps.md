@@ -32,7 +32,7 @@ Rule applied: ≥16 V X5R/X7R on 5 V-class nets, ≥10 V on 2.5 V-class nets. Pr
 | 10k | R1, R2, R9–R14 | UniOhm 0402WGF1002TCE | C25744 | |
 | 5k1 | R7, R8 | UniOhm 0402WGF5101TCE | C25905 | |
 | 100k | R15–R18 | UniOhm 0402WGF1003TCE | C25741 | merges with the existing R35/R38–R40 line |
-| **24 Ω** | R21–R24 | Ralec RTT0224R0FTH (Ext) | C159064 | **only 97 in stock** (4 per board). Alternative: 22 Ω or 33 Ω Basic (C25105 is 33 Ω) |
+| **24 Ω** | R21–R24 | Ralec RTT0224R0FTH (Ext) | C159064 | **only 97 in stock** (4 per board). must stay 24 Ω ±1% (ADuM3160 p.12); do not use 22 Ω or 33 Ω |
 | 3.3uH 0805 | L1–L4 | Sunlord MLZ2012M3R3HTD25 (Ext) | C404746 | 350 mA, 200 mΩ. L1 carries the whole +5V load; fine up to about 300 mA |
 
 ## Proposed picks: ICs, connectors, electromechanical
@@ -66,7 +66,7 @@ Load estimate on +5V:
 
 | Option | Spec | LCSC (stock) | Fit |
 |---|---|---|---|
-| **A. IF0505S-2WR3** (Mornsun-pattern, EVISUN on LCSC) | 4.7–5.25 V in, 5 V regulated, **400 mA / 2 W**, 3 kVDC, SIP 19.7×7 | C7465212 (150) | meets M-001 (≥ 300 mA, ≥ 1.5 kV). Low LCSC stock; Mornsun originals are at DigiKey/Mouser |
+| **A. IF0505S-2WR3** (Mornsun-pattern, EVISUN on LCSC) | 4.75–5.25 V in (datasheet; the LCSC listing says 4.7), 5 V regulated, **400 mA / 2 W**, 3 kVDC, SIP 19.7×7 | C7465212 (150) | meets M-001 (≥ 300 mA, ≥ 1.5 kV). Low LCSC stock; Mornsun originals are at DigiKey/Mouser |
 | B. IB0505LS-1WR3 | 4.75–5.25 V in, 5 V regulated, 200 mA / 1 W, 1.5 kVDC, SIP 19.6×6 | C5369607 (4.6 k, YLPTEC), C7465205 (2 k, EVISUN) | about 1.4× worst-case margin; **fails the ≥ 300 mA rule** in M-001 |
 | C. IB0505S-1WR3 | 4.5–5.5 V in, regulated, 200 mA, **1 kV**, SIP 11.6×6 | C46641478 (208) | fails 1.5 kV and 300 mA |
 
@@ -83,13 +83,23 @@ Before P-002 is re-planned, check the datasheet of the chosen module for:
 1. **F-002:** use **IF0505S-2WR3** (400 mA, 3 kVDC). Next: get its datasheet (pinout, footprint, input cap, ripple) and re-plan P-002.
 2. **S6-002:** apply every cap change. C11/C15/C16/C23 move to 0805 C15850. C43 moves to 1206 C15008. C41 becomes 22u 0805 C45783. After these, run F8 on the PCB again.
 3. **U2 and U6:** buy TPS60403DBVR and TPS72325DBVRM3 at DigiKey and send them to JLC as consigned parts (or hand-solder them). S5-003 and S5-008 close once M3 is ordered.
-4. **R21–R24:** change to **33 Ω** Basic (C25105). This changes P-005, so it needs a re-review of the USB termination (ADuM3160 UD±/DD±).
+4. **R21–R24:** ~~33 Ω~~ **reverted by review round 6 (T3F-001).** ADuM3160 p.12 requires 24 Ω ±1%; 33 Ω puts USB full-speed out of the 28–44 Ω window. Keep 24 Ω 0402 RTT0224R0FTH (Ralec C159064, 97 in stock), with DigiKey as fallback.
 
 ## Next
 
 - **No-design-change lines:** write MPN, Manufacturer and LCSC with `edit_properties.py`. Dry run first.
 - **Design changes:** run these through the kicad-review-loop with per-fix approval.
   - footprint and value changes (S6-002)
-  - R21–R24 at 33 Ω
+  - R21–R24 sourcing fields (value stays 24 Ω)
   - U7 swap
 - **Still to pick:** J3 1x05 header, and optionally a lower-ESR Y1.
+
+## Review round 6 notes (2026-11-18)
+
+IF0505S-2WR3 datasheet facts:
+- minimum load 40 mA (10%)
+- Cout 10 µF recommended
+- isolation capacitance 20 pF
+- pinout 1 +Vin / 2 −Vin / 4 −Vout / 6 +Vout
+
+This pinout differs from the TMU3, so the symbol swaps to the stock TMA-0505S. U10–U12 genuine TI parts are not at LCSC; buy them at DigiKey and consign them. See `.kicad-review/task3/FINDINGS.md`.

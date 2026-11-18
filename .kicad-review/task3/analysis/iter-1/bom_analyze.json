@@ -1,0 +1,1148 @@
+{
+  "schematic": "hardware/EEG_Kicad_Project/EEG_Kicad_Project.kicad_sch",
+  "convention": {
+    "field_mapping": {
+      "lcsc": "LCSC",
+      "manufacturer": "Manufacturer",
+      "mpn": "MPN"
+    },
+    "populated_counts": {
+      "lcsc": 132,
+      "manufacturer": 137,
+      "mpn": 137
+    },
+    "preferred_distributor": "lcsc",
+    "names_canonical": true,
+    "suggested_fields": [
+      "MPN",
+      "Manufacturer",
+      "LCSC"
+    ]
+  },
+  "stats": {
+    "schematic_files": [
+      "hardware/EEG_Kicad_Project/EEG_Kicad_Project.kicad_sch",
+      "hardware/EEG_Kicad_Project/stm32.kicad_sch",
+      "hardware/EEG_Kicad_Project/usb.kicad_sch",
+      "hardware/EEG_Kicad_Project/power.kicad_sch",
+      "hardware/EEG_Kicad_Project/analog_in.kicad_sch"
+    ],
+    "total_bom_lines": 46,
+    "total_components": 139,
+    "dnp_lines": 2,
+    "active_lines": 44,
+    "active_components": 129,
+    "with_mpn": 42,
+    "without_mpn": 2,
+    "with_datasheet": 11,
+    "without_datasheet": 33,
+    "with_digikey": 0,
+    "without_digikey": 44,
+    "with_mouser": 0,
+    "without_mouser": 44,
+    "with_lcsc": 39,
+    "without_lcsc": 5,
+    "with_element14": 0,
+    "without_element14": 44
+  },
+  "bom": [
+    {
+      "value": "1u",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C15849",
+      "element14": "",
+      "datasheet": "~",
+      "description": "Unpolarized capacitor",
+      "bom_comments": [],
+      "references": [
+        "C1",
+        "C13",
+        "C10",
+        "C14",
+        "C17",
+        "C24",
+        "C29",
+        "C12",
+        "C28",
+        "C36",
+        "C33",
+        "C47",
+        "C44",
+        "C37",
+        "C35",
+        "C40",
+        "C45",
+        "C31"
+      ],
+      "quantity": 18,
+      "dnp": false,
+      "type": "capacitor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "CL05B104KO5NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C1525",
+      "element14": "",
+      "datasheet": "~",
+      "description": "Unpolarized capacitor",
+      "bom_comments": [],
+      "references": [
+        "C4",
+        "C8",
+        "C7",
+        "C2",
+        "C5",
+        "C3",
+        "C6",
+        "C30",
+        "C50",
+        "C52",
+        "C51"
+      ],
+      "quantity": 11,
+      "dnp": false,
+      "type": "capacitor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "4.7u",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "mpn": "CL10A475KO8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C19666",
+      "element14": "",
+      "datasheet": "~",
+      "description": "Unpolarized capacitor",
+      "bom_comments": [],
+      "references": [
+        "C9"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "capacitor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "10u",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "CL21A106KAYNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C15850",
+      "element14": "",
+      "datasheet": "~",
+      "description": "Unpolarized capacitor",
+      "bom_comments": [],
+      "references": [
+        "C15",
+        "C11",
+        "C23",
+        "C16",
+        "C73"
+      ],
+      "quantity": 5,
+      "dnp": false,
+      "type": "capacitor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "2u2",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "mpn": "CL10A225KO8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C23630",
+      "element14": "",
+      "datasheet": "~",
+      "description": "Unpolarized capacitor",
+      "bom_comments": [],
+      "references": [
+        "C22",
+        "C26",
+        "C18"
+      ],
+      "quantity": 3,
+      "dnp": false,
+      "type": "capacitor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "mpn": "CC0603KRX7R9BB104",
+      "manufacturer": "YAGEO",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C14663",
+      "element14": "",
+      "datasheet": "~",
+      "description": "Unpolarized capacitor",
+      "bom_comments": [],
+      "references": [
+        "C25",
+        "C21",
+        "C46",
+        "C39",
+        "C34",
+        "C42",
+        "C38",
+        "C32"
+      ],
+      "quantity": 8,
+      "dnp": false,
+      "type": "capacitor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "10u",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "mpn": "CL10A106KP8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C19702",
+      "element14": "",
+      "datasheet": "~",
+      "description": "Unpolarized capacitor",
+      "bom_comments": [],
+      "references": [
+        "C27",
+        "C19",
+        "C20"
+      ],
+      "quantity": 3,
+      "dnp": false,
+      "type": "capacitor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "22u",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "CL21A226MAQNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C45783",
+      "element14": "",
+      "datasheet": "",
+      "description": "Unpolarized capacitor",
+      "bom_comments": [],
+      "references": [
+        "C41"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "capacitor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "100u",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "mpn": "CL31A107MQHNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C15008",
+      "element14": "",
+      "datasheet": "",
+      "description": "Unpolarized capacitor",
+      "bom_comments": [],
+      "references": [
+        "C43"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "capacitor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "15p C0G",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "mpn": "CL10C150JB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C1644",
+      "element14": "",
+      "datasheet": "",
+      "description": "Unpolarized capacitor",
+      "bom_comments": [],
+      "references": [
+        "C49",
+        "C48"
+      ],
+      "quantity": 2,
+      "dnp": false,
+      "type": "capacitor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "4.7u",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "CL21A475KAQNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C1779",
+      "element14": "",
+      "datasheet": "",
+      "description": "Unpolarized capacitor",
+      "bom_comments": [],
+      "references": [
+        "C54",
+        "C53"
+      ],
+      "quantity": 2,
+      "dnp": false,
+      "type": "capacitor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "4.7n C0G",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "GRM1555C1H472JE01D",
+      "manufacturer": "muRata",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C1518204",
+      "element14": "",
+      "datasheet": "",
+      "description": "Unpolarized capacitor",
+      "bom_comments": [],
+      "references": [
+        "C60",
+        "C55",
+        "C56",
+        "C61",
+        "C62",
+        "C57",
+        "C59",
+        "C58"
+      ],
+      "quantity": 8,
+      "dnp": false,
+      "type": "capacitor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "10n C0G",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "mpn": "CGA3E1C0G2A103JT0Y0E",
+      "manufacturer": "TDK",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C432938",
+      "element14": "",
+      "datasheet": "",
+      "description": "Unpolarized capacitor",
+      "bom_comments": [],
+      "references": [
+        "C63"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "capacitor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "470p C0G",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "GRM1555C1H471JA01D",
+      "manufacturer": "muRata",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C76971",
+      "element14": "",
+      "datasheet": "",
+      "description": "Unpolarized capacitor",
+      "bom_comments": [],
+      "references": [
+        "C68",
+        "C69",
+        "C67",
+        "C66",
+        "C65",
+        "C70",
+        "C71",
+        "C72",
+        "C64"
+      ],
+      "quantity": 9,
+      "dnp": true,
+      "type": "capacitor",
+      "gaps": []
+    },
+    {
+      "value": "LED_RED",
+      "footprint": "LED_SMD:LED_0603_1608Metric",
+      "mpn": "KT-0603R",
+      "manufacturer": "Hubei KENTO Elec",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C2286",
+      "element14": "",
+      "datasheet": "",
+      "description": "Light emitting diode",
+      "bom_comments": [],
+      "references": [
+        "D1",
+        "D2"
+      ],
+      "quantity": 2,
+      "dnp": false,
+      "type": "diode",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "1N5819WS",
+      "footprint": "Diode_SMD:D_SOD-323",
+      "mpn": "1N5819WS",
+      "manufacturer": "Guangdong Hottech",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C191023",
+      "element14": "",
+      "datasheet": "",
+      "description": "Schottky diode",
+      "bom_comments": [],
+      "references": [
+        "D3"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "diode",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "LED_GRN",
+      "footprint": "LED_SMD:LED_0603_1608Metric",
+      "mpn": "19-217/G7C-AN1P2/6T",
+      "manufacturer": "EVERLIGHT",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C2986030",
+      "element14": "",
+      "datasheet": "",
+      "description": "Light emitting diode",
+      "bom_comments": [],
+      "references": [
+        "D4"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "diode",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "USB_C_Receptacle_USB2.0_14P",
+      "footprint": "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+      "mpn": "USB4105-GF-A",
+      "manufacturer": "GCT",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C3020560",
+      "element14": "",
+      "datasheet": "https://www.usb.org/sites/default/files/documents/usb_type-c.zip",
+      "description": "USB 2.0-only 14P Type-C Receptacle connector",
+      "bom_comments": [],
+      "references": [
+        "J1"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "connector",
+      "gaps": []
+    },
+    {
+      "value": "UART",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+      "mpn": "2.54-1*3PPin",
+      "manufacturer": "BOOMELE",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C49257",
+      "element14": "",
+      "datasheet": "",
+      "description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
+      "bom_comments": [],
+      "references": [
+        "J2"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "connector",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "SWD",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+      "mpn": "",
+      "manufacturer": "",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "",
+      "element14": "",
+      "datasheet": "",
+      "description": "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)",
+      "bom_comments": [],
+      "references": [
+        "J3"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "connector",
+      "gaps": [
+        "mpn",
+        "lcsc"
+      ]
+    },
+    {
+      "value": "ELECTRODES",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical",
+      "mpn": "2.54-1*10",
+      "manufacturer": "ZHOURI",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C5156617",
+      "element14": "",
+      "datasheet": "",
+      "description": "Generic connector, single row, 01x10, script generated (kicad-library-utils/schlib/autogen/connector/)",
+      "bom_comments": [],
+      "references": [
+        "J4"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "connector",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "EXP",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
+      "mpn": "MTP125-1108S1",
+      "manufacturer": "MINTRON",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C358689",
+      "element14": "",
+      "datasheet": "",
+      "description": "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)",
+      "bom_comments": [],
+      "references": [
+        "J5"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "connector",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "3.3uH",
+      "footprint": "Inductor_SMD:L_0805_2012Metric",
+      "mpn": "MLZ2012M3R3HTD25",
+      "manufacturer": "TDK",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C404746",
+      "element14": "",
+      "datasheet": "~",
+      "description": "Inductor",
+      "bom_comments": [],
+      "references": [
+        "L4",
+        "L3",
+        "L1",
+        "L2"
+      ],
+      "quantity": 4,
+      "dnp": false,
+      "type": "inductor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
+      "mpn": "0402WGF1002TCE",
+      "manufacturer": "UNI-ROYAL",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C25744",
+      "element14": "",
+      "datasheet": "~",
+      "description": "Resistor",
+      "bom_comments": [],
+      "references": [
+        "R2",
+        "R1",
+        "R13",
+        "R9",
+        "R11",
+        "R10",
+        "R14",
+        "R12"
+      ],
+      "quantity": 8,
+      "dnp": false,
+      "type": "resistor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "5k1",
+      "footprint": "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
+      "mpn": "0402WGF5101TCE",
+      "manufacturer": "UNI-ROYAL",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C25905",
+      "element14": "",
+      "datasheet": "~",
+      "description": "Resistor",
+      "bom_comments": [],
+      "references": [
+        "R8",
+        "R7"
+      ],
+      "quantity": 2,
+      "dnp": false,
+      "type": "resistor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
+      "mpn": "0402WGF1001TCE",
+      "manufacturer": "UNI-ROYAL",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C11702",
+      "element14": "",
+      "datasheet": "",
+      "description": "Resistor",
+      "bom_comments": [],
+      "references": [
+        "R20",
+        "R19"
+      ],
+      "quantity": 2,
+      "dnp": false,
+      "type": "resistor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "24",
+      "footprint": "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
+      "mpn": "RTT0224R0FTH",
+      "manufacturer": "Ralec",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C159064",
+      "element14": "",
+      "datasheet": "",
+      "description": "Resistor",
+      "bom_comments": [
+        "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey"
+      ],
+      "references": [
+        "R21",
+        "R24",
+        "R22",
+        "R23"
+      ],
+      "quantity": 4,
+      "dnp": false,
+      "type": "resistor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "4.99k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
+      "mpn": "0402WGF4991TCE",
+      "manufacturer": "UNI-ROYAL",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C25903",
+      "element14": "",
+      "datasheet": "",
+      "description": "Resistor",
+      "bom_comments": [],
+      "references": [
+        "R28",
+        "R30",
+        "R31",
+        "R25",
+        "R33",
+        "R32",
+        "R26",
+        "R29",
+        "R27"
+      ],
+      "quantity": 9,
+      "dnp": false,
+      "type": "resistor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "1M",
+      "footprint": "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
+      "mpn": "0402WGF1004TCE",
+      "manufacturer": "UNI-ROYAL",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C26083",
+      "element14": "",
+      "datasheet": "",
+      "description": "Resistor",
+      "bom_comments": [],
+      "references": [
+        "R34"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "resistor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "4.7k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
+      "mpn": "0402WGF4701TCE",
+      "manufacturer": "UNI-ROYAL",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C25900",
+      "element14": "",
+      "datasheet": "",
+      "description": "Resistor",
+      "bom_comments": [],
+      "references": [
+        "R37",
+        "R36"
+      ],
+      "quantity": 2,
+      "dnp": false,
+      "type": "resistor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
+      "mpn": "0402WGF1003TCE",
+      "manufacturer": "UNI-ROYAL",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C25741",
+      "element14": "",
+      "datasheet": "",
+      "description": "Resistor",
+      "bom_comments": [],
+      "references": [
+        "R40",
+        "R16",
+        "R15",
+        "R39",
+        "R35",
+        "R17",
+        "R38",
+        "R18"
+      ],
+      "quantity": 8,
+      "dnp": false,
+      "type": "resistor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "0",
+      "footprint": "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
+      "mpn": "0402WGF0000TCE",
+      "manufacturer": "UNI-ROYAL",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C17168",
+      "element14": "",
+      "datasheet": "",
+      "description": "Resistor",
+      "bom_comments": [],
+      "references": [
+        "R41"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "resistor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "1.5k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
+      "mpn": "0402WGF1501TCE",
+      "manufacturer": "UNI-ROYAL",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C25867",
+      "element14": "",
+      "datasheet": "",
+      "description": "Resistor",
+      "bom_comments": [],
+      "references": [
+        "R42"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "resistor",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "120",
+      "footprint": "Resistor_SMD:R_2512_6332Metric",
+      "mpn": "FRC2512F1200TS",
+      "manufacturer": "FOJAN",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C2974107",
+      "element14": "",
+      "datasheet": "",
+      "description": "Resistor",
+      "bom_comments": [
+        "DNP. Fit only if +5V > 5.3 V with U1 in reset (IF0505S min load 40 mA)"
+      ],
+      "references": [
+        "R43"
+      ],
+      "quantity": 1,
+      "dnp": true,
+      "type": "resistor",
+      "gaps": []
+    },
+    {
+      "value": "SW_Push",
+      "footprint": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
+      "mpn": "TS-1187A-B-A-B",
+      "manufacturer": "XKB Connection",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C318884",
+      "element14": "",
+      "datasheet": "~",
+      "description": "Push button switch, generic, two pins",
+      "bom_comments": [],
+      "references": [
+        "SW1"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "switch",
+      "gaps": [
+        "datasheet"
+      ]
+    },
+    {
+      "value": "STM32F446RETx",
+      "footprint": "Package_QFP:LQFP-64_10x10mm_P0.5mm",
+      "mpn": "STM32F446RET6",
+      "manufacturer": "STMicroelectronics",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C69336",
+      "element14": "",
+      "datasheet": "https://www.st.com/resource/en/datasheet/stm32f446re.pdf",
+      "description": "STMicroelectronics Arm Cortex-M4 MCU, 512KB flash, 128KB RAM, 180 MHz, 1.8-3.6V, 50 GPIO, LQFP64",
+      "bom_comments": [],
+      "references": [
+        "U1"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "ic",
+      "gaps": []
+    },
+    {
+      "value": "TPS60403DBV",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "mpn": "TPS60403DBVR",
+      "manufacturer": "Texas Instruments",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "",
+      "element14": "",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/tps60401.pdf",
+      "description": "Unregulated 60-mA Charge Pump Voltage Inverter with Fixed Switching Frequency 250 kHz, SOT-23-5",
+      "bom_comments": [
+        "Not stocked at LCSC: buy at DigiKey, consign to JLC or hand-solder"
+      ],
+      "references": [
+        "U2"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "ic",
+      "gaps": [
+        "lcsc"
+      ]
+    },
+    {
+      "value": "ADS1299",
+      "footprint": "Package_QFP:TQFP-64_10x10mm_P0.5mm",
+      "mpn": "ADS1299IPAGR",
+      "manufacturer": "Texas Instruments",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C476817",
+      "element14": "",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/ads1299.pdf",
+      "description": "Low-Noise, 8-channel, 24-bit ADC for EEG and Biopotential Measurements, TQFP-64",
+      "bom_comments": [],
+      "references": [
+        "U3"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "ic",
+      "gaps": []
+    },
+    {
+      "value": "TPS73225DBVT",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "mpn": "TPS73225DBVR",
+      "manufacturer": "Texas Instruments",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C2758473",
+      "element14": "",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/tps732.pdf",
+      "description": "Cap free NMOS 250mA Low Drop 2.5V Regulator, SOT-23-5",
+      "bom_comments": [],
+      "references": [
+        "U4"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "ic",
+      "gaps": []
+    },
+    {
+      "value": "TLV75733PDBV",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "mpn": "TLV75733PDBVR",
+      "manufacturer": "Texas Instruments",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C485517",
+      "element14": "",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/tlv757p.pdf",
+      "description": "1A Low IQ Small Size Low Dropout Voltage Regulator, Fixed Output 3.3V, SOT-23-5",
+      "bom_comments": [],
+      "references": [
+        "U5"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "ic",
+      "gaps": []
+    },
+    {
+      "value": "TPS72325DBVT",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "mpn": "TPS72325DBVRM3",
+      "manufacturer": "Texas Instruments",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "",
+      "element14": "",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/tps723.pdf",
+      "description": "200-mA, Low-Noise, High-PSRR, Negative Output Low-Dropout Linear Regulator, Fixed Output -2.5 V, SOT-23-5",
+      "bom_comments": [
+        "Order M3 (new die) orderable at DigiKey (S5-003/S5-008); consign to JLC"
+      ],
+      "references": [
+        "U6"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "ic",
+      "gaps": [
+        "lcsc"
+      ]
+    },
+    {
+      "value": "IF0505S-2WR3",
+      "footprint": "Converter_DCDC:Converter_DCDC_TRACO_TMA-05xxS_12xxS_Single_THT",
+      "mpn": "IF0505S-2WR3",
+      "manufacturer": "EVISUN",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C7465212",
+      "element14": "",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/6df2d05d05f0712b74f4684f2ca9369e.pdf",
+      "description": "2W isolated regulated DC/DC, 4.75-5.25V in, 5V 400mA out, 3kVDC, SIP (pins 1,2,4,6)",
+      "bom_comments": [],
+      "references": [
+        "U7"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "ic",
+      "gaps": []
+    },
+    {
+      "value": "USBLC6-2SC6",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "mpn": "USBLC6-2SC6",
+      "manufacturer": "STMicroelectronics",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C7519",
+      "element14": "",
+      "datasheet": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
+      "description": "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6",
+      "bom_comments": [],
+      "references": [
+        "U8"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "ic",
+      "gaps": []
+    },
+    {
+      "value": "ADUM3160",
+      "footprint": "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
+      "mpn": "ADUM3160BRWZ-RL",
+      "manufacturer": "Analog Devices",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "C284149",
+      "element14": "",
+      "datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM3160.pdf",
+      "description": "Full/Low Speed, iCoupler USB Digital Isolator, 2.5kV protection",
+      "bom_comments": [],
+      "references": [
+        "U9"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "ic",
+      "gaps": []
+    },
+    {
+      "value": "TPD4E1B06DCKR",
+      "footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+      "mpn": "TPD4E1B06DCKR",
+      "manufacturer": "Texas Instruments",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "",
+      "element14": "",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/tpd4e1b06.pdf",
+      "description": "4-channel bidirectional low-leakage ESD protection, SOT-363 (SC-70-6). Pinout per TPD4E1B06DCKR datasheet: 1 IO1, 2 IO2, 3 GND, 4 IO3, 5 IO4, 6 NC.",
+      "bom_comments": [
+        "Genuine TI only (patient ESD, leakage). Not at LCSC: DigiKey, consign to JLC"
+      ],
+      "references": [
+        "U11",
+        "U12",
+        "U10"
+      ],
+      "quantity": 3,
+      "dnp": false,
+      "type": "ic",
+      "gaps": [
+        "lcsc"
+      ]
+    },
+    {
+      "value": "8MHz",
+      "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+      "mpn": "",
+      "manufacturer": "",
+      "digikey": "",
+      "mouser": "",
+      "lcsc": "",
+      "element14": "",
+      "datasheet": "",
+      "description": "Four pin crystal, GND on pins 2 and 4",
+      "bom_comments": [],
+      "references": [
+        "Y1"
+      ],
+      "quantity": 1,
+      "dnp": false,
+      "type": "crystal",
+      "gaps": [
+        "mpn",
+        "lcsc"
+      ]
+    }
+  ],
+  "unrecognized_fields": null
+}

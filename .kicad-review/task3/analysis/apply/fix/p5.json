@@ -1,0 +1,11 @@
+{
+ "U7": {
+  "Value": "IF0505S-2WR3",
+  "Footprint": "Converter_DCDC:Converter_DCDC_TRACO_TMA-05xxS_12xxS_Single_THT",
+  "Datasheet": "https://datasheet.lcsc.com/datasheet/pdf/6df2d05d05f0712b74f4684f2ca9369e.pdf",
+  "Description": "2W isolated regulated DC/DC, 4.75-5.25V in, 5V 400mA out, 3kVDC, SIP (pins 1,2,4,6)",
+  "MPN": "IF0505S-2WR3",
+  "Manufacturer": "EVISUN",
+  "LCSC": "C7465212"
+ }
+}

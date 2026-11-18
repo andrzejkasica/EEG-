@@ -1,0 +1,26 @@
+{
+ "C11": {
+  "Footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "MPN": "CL21A106KAYNNNE",
+  "Manufacturer": "Samsung Electro-Mechanics",
+  "LCSC": "C15850"
+ },
+ "C15": {
+  "Footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "MPN": "CL21A106KAYNNNE",
+  "Manufacturer": "Samsung Electro-Mechanics",
+  "LCSC": "C15850"
+ },
+ "C16": {
+  "Footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "MPN": "CL21A106KAYNNNE",
+  "Manufacturer": "Samsung Electro-Mechanics",
+  "LCSC": "C15850"
+ },
+ "C23": {
+  "Footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "MPN": "CL21A106KAYNNNE",
+  "Manufacturer": "Samsung Electro-Mechanics",
+  "LCSC": "C15850"
+ }
+}
