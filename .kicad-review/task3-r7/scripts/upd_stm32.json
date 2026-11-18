@@ -1,0 +1,6 @@
+{
+ "Y1": {"MPN": "7V-8.000MDDQ-T", "Manufacturer": "TXC", "CL": "10pF", "ESR": "<=350R", "C0": "<=3pF", "Datasheet": "http://www.txccrystal.com/images/pdf/7v.pdf", "BOM Comments": "DigiKey 887-7V-8.000MDDQ-TCT-ND; not at LCSC: consign. gmcrit 0.60 mA/V worst case vs F446 Gm_crit_max 1 mA/V"},
+ "C48": {"Value": "10p C0G", "MPN": "CL10C100JB8NNNC", "LCSC": "C1634"},
+ "C49": {"Value": "10p C0G", "MPN": "CL10C100JB8NNNC", "LCSC": "C1634"},
+ "J3": {"MPN": "MTP125-1105S1", "Manufacturer": "MINTRON", "LCSC": "C358687"}
+}

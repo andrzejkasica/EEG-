@@ -1,0 +1,38 @@
+comps 149 149 nets 128 128
+net names only base set() only cur set()
+net node diffs []
+comp only base set() only cur set()
+C48 field:LCSC 'C1644' -> 'C1634'
+C48 field:MPN 'CL10C150JB8NNNC' -> 'CL10C100JB8NNNC'
+C48 prop:LCSC 'C1644' -> 'C1634'
+C48 prop:MPN 'CL10C150JB8NNNC' -> 'CL10C100JB8NNNC'
+C48 value "['15p C0G']" -> "['10p C0G']"
+C49 field:LCSC 'C1644' -> 'C1634'
+C49 field:MPN 'CL10C150JB8NNNC' -> 'CL10C100JB8NNNC'
+C49 prop:LCSC 'C1644' -> 'C1634'
+C49 prop:MPN 'CL10C150JB8NNNC' -> 'CL10C100JB8NNNC'
+C49 value "['15p C0G']" -> "['10p C0G']"
+J3 field:LCSC None -> 'C358687'
+J3 field:MPN None -> 'MTP125-1105S1'
+J3 field:Manufacturer None -> 'MINTRON'
+J3 prop:LCSC None -> 'C358687'
+J3 prop:MPN None -> 'MTP125-1105S1'
+J3 prop:Manufacturer None -> 'MINTRON'
+Y1 datasheet None -> "['http://www.txccrystal.com/images/pdf/7v.pdf']"
+Y1 field:BOM Comments None -> 'DigiKey 887-7V-8.000MDDQ-TCT-ND; not at LCSC: consign. gmcrit 0.60 mA/V worst case vs F446 Gm_crit_max 1 mA/V'
+Y1 field:CL '12pF' -> '10pF'
+Y1 field:Datasheet '' -> 'http://www.txccrystal.com/images/pdf/7v.pdf'
+Y1 field:ESR '<=60R' -> '<=350R'
+Y1 field:MPN None -> '7V-8.000MDDQ-T'
+Y1 field:Manufacturer None -> 'TXC'
+Y1 prop:BOM Comments None -> 'DigiKey 887-7V-8.000MDDQ-TCT-ND; not at LCSC: consign. gmcrit 0.60 mA/V worst case vs F446 Gm_crit_max 1 mA/V'
+Y1 prop:CL '12pF' -> '10pF'
+Y1 prop:ESR '<=60R' -> '<=350R'
+Y1 prop:MPN None -> '7V-8.000MDDQ-T'
+Y1 prop:Manufacturer None -> 'TXC'
+Y1 [('/STM32/RCC_OSC_IN', '1'), ('/STM32/RCC_OSC_OUT', '3'), ('GND', '2'), ('GND', '4')]
+C48 [('/STM32/RCC_OSC_IN', '1'), ('GND', '2')]
+C49 [('/STM32/RCC_OSC_OUT', '1'), ('GND', '2')]
+/STM32/RCC_OSC_IN [('C48', '1'), ('U1', '5'), ('Y1', '1')]
+/STM32/RCC_OSC_OUT [('C49', '1'), ('U1', '6'), ('Y1', '3')]
+Y1 fp ['Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm'] LCSC {}

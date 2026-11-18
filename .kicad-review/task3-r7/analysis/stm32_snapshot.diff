@@ -1,0 +1,86 @@
+7518a7519,7542
+> 		(property "LCSC" "C358687" (at 0 0 0)
+> 			(effects
+> 				(font
+> 					(size 1.27 1.27)
+> 				)
+> 				(hide yes)
+> 			)
+> 		)
+> 		(property "Manufacturer" "MINTRON" (at 0 0 0)
+> 			(effects
+> 				(font
+> 					(size 1.27 1.27)
+> 				)
+> 				(hide yes)
+> 			)
+> 		)
+> 		(property "MPN" "MTP125-1105S1" (at 0 0 0)
+> 			(effects
+> 				(font
+> 					(size 1.27 1.27)
+> 				)
+> 				(hide yes)
+> 			)
+> 		)
+7793c7817
+< 		(property "Value" "15p C0G"
+---
+> 		(property "Value" "10p C0G"
+7829c7853
+< 		(property "LCSC" "C1644" (at 0 0 0)
+---
+> 		(property "LCSC" "C1634" (at 0 0 0)
+7845c7869
+< 		(property "MPN" "CL10C150JB8NNNC" (at 0 0 0)
+---
+> 		(property "MPN" "CL10C100JB8NNNC" (at 0 0 0)
+8475c8499
+< 		(property "Value" "15p C0G"
+---
+> 		(property "Value" "10p C0G"
+8511c8535
+< 		(property "LCSC" "C1644" (at 0 0 0)
+---
+> 		(property "LCSC" "C1634" (at 0 0 0)
+8527c8551
+< 		(property "MPN" "CL10C150JB8NNNC" (at 0 0 0)
+---
+> 		(property "MPN" "CL10C100JB8NNNC" (at 0 0 0)
+8678c8702
+< 		(property "Datasheet" ""
+---
+> 		(property "Datasheet" "http://www.txccrystal.com/images/pdf/7v.pdf"
+8696c8720
+< 		(property "CL" "12pF"
+---
+> 		(property "CL" "10pF"
+8705c8729
+< 		(property "ESR" "<=60R"
+---
+> 		(property "ESR" "<=350R"
+8724a8749,8772
+> 			(effects
+> 				(font
+> 					(size 1.27 1.27)
+> 				)
+> 				(hide yes)
+> 			)
+> 		)
+> 		(property "BOM Comments" "DigiKey 887-7V-8.000MDDQ-TCT-ND; not at LCSC: consign. gmcrit 0.60 mA/V worst case vs F446 Gm_crit_max 1 mA/V" (at 0 0 0)
+> 			(effects
+> 				(font
+> 					(size 1.27 1.27)
+> 				)
+> 				(hide yes)
+> 			)
+> 		)
+> 		(property "Manufacturer" "TXC" (at 0 0 0)
+> 			(effects
+> 				(font
+> 					(size 1.27 1.27)
+> 				)
+> 				(hide yes)
+> 			)
+> 		)
+> 		(property "MPN" "7V-8.000MDDQ-T" (at 0 0 0)

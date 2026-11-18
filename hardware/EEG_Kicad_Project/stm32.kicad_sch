@@ -7516,6 +7516,30 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C358687" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "MINTRON" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MTP125-1105S1" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "9701725d-9de9-4a72-8167-e572176f9450")
 		)
@@ -7790,7 +7814,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "15p C0G"
+		(property "Value" "10p C0G"
 			(at 111.76 87.63 0)
 			(effects
 				(font
@@ -7826,7 +7850,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1644" (at 0 0 0)
+		(property "LCSC" "C1634" (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7842,7 +7866,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10C150JB8NNNC" (at 0 0 0)
+		(property "MPN" "CL10C100JB8NNNC" (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8472,7 +8496,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "15p C0G"
+		(property "Value" "10p C0G"
 			(at 91.44 87.63 0)
 			(effects
 				(font
@@ -8508,7 +8532,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1644" (at 0 0 0)
+		(property "LCSC" "C1634" (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8524,7 +8548,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10C150JB8NNNC" (at 0 0 0)
+		(property "MPN" "CL10C100JB8NNNC" (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8675,7 +8699,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.txccrystal.com/images/pdf/7v.pdf"
 			(at 101.6 78.74 0)
 			(effects
 				(font
@@ -8693,7 +8717,7 @@
 				(hide yes)
 			)
 		)
-		(property "CL" "12pF"
+		(property "CL" "10pF"
 			(at 101.6 78.74 0)
 			(effects
 				(font
@@ -8702,7 +8726,7 @@
 				(hide yes)
 			)
 		)
-		(property "ESR" "<=60R"
+		(property "ESR" "<=350R"
 			(at 101.6 78.74 0)
 			(effects
 				(font
@@ -8722,6 +8746,30 @@
 		)
 		(property "Package" "3225"
 			(at 101.6 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM Comments" "DigiKey 887-7V-8.000MDDQ-TCT-ND; not at LCSC: consign. gmcrit 0.60 mA/V worst case vs F446 Gm_crit_max 1 mA/V" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "TXC" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "7V-8.000MDDQ-T" (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)

@@ -1,6 +1,6 @@
 # KiCad Review Loop: STATE (round 6, Task 3 design-change batch)
 
-- **Phase:** 6 (report done). 10/10 PASS. Waiting for user F8 (M-T3-4), then commit.
+- **Phase:** closed. Committed f807cc5 after the user ran F8.
 - **Iteration:** 2 of 3
 - **Mode:** full loop. Scope is the six changes below; nothing else. Base commit `df196ff` (git clean).
 - **Round folder:** `.kicad-review/task3/`. Rounds 1–5 are closed.
