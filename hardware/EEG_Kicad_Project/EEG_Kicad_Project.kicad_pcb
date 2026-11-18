@@ -234,7 +234,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -414,7 +414,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -594,7 +594,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25741"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -787,7 +787,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15850"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -967,7 +967,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25741"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1250,7 +1250,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25903"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1443,7 +1443,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1726,7 +1726,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25903"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1919,7 +1919,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/c770dcf403378f74c093abc24875eae4.pdf?productCode=C358689"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2498,7 +2498,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/d52c83a07830c4e9e9a614accc55f5cd.pdf?productCode=C49257"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2772,7 +2772,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15008"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3055,7 +3055,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3235,7 +3235,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3415,7 +3415,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25903"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3608,7 +3608,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/c770dcf403378f74c093abc24875eae4.pdf?productCode=C358687"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3628,6 +3628,45 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C358687"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2eba4958-e377-4ecb-bef8-29d944cd6f92")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "MINTRON"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1d0fad4d-3a03-4c8b-be76-ef89bc019a4a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "MTP125-1105S1"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ac4aac9d-f7a1-4b27-a1ec-fac09dc873d1")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -3865,7 +3904,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4045,7 +4084,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4225,7 +4264,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4405,7 +4444,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/f561434f78d3b0bc4bb578492d55b729.pdf?productCode=C159064"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4611,7 +4650,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1779"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4804,7 +4843,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25741"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4984,7 +5023,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1525"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5164,7 +5203,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1525"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5333,7 +5372,7 @@
 				)
 			)
 		)
-		(property "Value" "15p C0G"
+		(property "Value" "10p C0G"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "a15268bd-9a0d-40c8-b1c0-c8fcb673d7f3")
@@ -5344,7 +5383,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1634"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5368,7 +5407,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1644"
+		(property "LCSC" "C1634"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5394,7 +5433,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10C150JB8NNNC"
+		(property "MPN" "CL10C100JB8NNNC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5524,7 +5563,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C14663"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6128,7 +6167,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/379bc411f7a5f714f4bd2d682331c50a.pdf?productCode=C1518204"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6321,7 +6360,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25903"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6514,7 +6553,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/379bc411f7a5f714f4bd2d682331c50a.pdf?productCode=C1518204"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7063,7 +7102,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15850"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7243,7 +7282,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25741"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7423,7 +7462,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C26083"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8040,7 +8079,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1525"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8220,7 +8259,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25903"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8797,7 +8836,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/67546e8305da84d509335aca43e12dfb.pdf?productCode=C404746"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8979,7 +9018,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/379bc411f7a5f714f4bd2d682331c50a.pdf?productCode=C1518204"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9172,7 +9211,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9545,7 +9584,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C14663"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9725,7 +9764,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9905,7 +9944,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/67546e8305da84d509335aca43e12dfb.pdf?productCode=C404746"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10087,7 +10126,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/67546e8305da84d509335aca43e12dfb.pdf?productCode=C404746"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10269,7 +10308,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C19702"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10449,7 +10488,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1525"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11113,7 +11152,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15850"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11293,7 +11332,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25741"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11486,7 +11525,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11859,7 +11898,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1525"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12039,7 +12078,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C11702"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12232,7 +12271,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1525"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12412,7 +12451,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25903"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12961,7 +13000,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/c7a6590686b7be2f86b8eed4480e569c.pdf?productCode=C191023"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13273,7 +13312,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13877,7 +13916,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15850"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14057,7 +14096,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25905"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14237,7 +14276,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25744"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14417,7 +14456,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.everlighteurope.com/custom/files/datasheets/DSE-0014851.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14648,7 +14687,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C14663"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14828,7 +14867,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1525"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14997,7 +15036,7 @@
 				)
 			)
 		)
-		(property "Value" "15p C0G"
+		(property "Value" "10p C0G"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "cba9663f-339d-45f0-a9bf-d21762811c1a")
@@ -15008,7 +15047,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1634"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15032,7 +15071,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1644"
+		(property "LCSC" "C1634"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15058,7 +15097,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10C150JB8NNNC"
+		(property "MPN" "CL10C100JB8NNNC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15188,7 +15227,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/f561434f78d3b0bc4bb578492d55b729.pdf?productCode=C159064"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15394,7 +15433,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/379bc411f7a5f714f4bd2d682331c50a.pdf?productCode=C1518204"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15587,7 +15626,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15767,7 +15806,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/011ec3e8cb1e825f6961d29bc4db4c7a.pdf?productCode=C2286"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15998,7 +16037,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C19702"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16178,7 +16217,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16627,7 +16666,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C14663"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16807,7 +16846,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/f561434f78d3b0bc4bb578492d55b729.pdf?productCode=C159064"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17116,7 +17155,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25905"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17296,7 +17335,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/379bc411f7a5f714f4bd2d682331c50a.pdf?productCode=C1518204"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17489,7 +17528,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25744"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17862,7 +17901,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/379bc411f7a5f714f4bd2d682331c50a.pdf?productCode=C1518204"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18057,7 +18096,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/76718c6dacc0a6125953c12b5ebc82df.pdf?productCode=C3020560"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18460,7 +18499,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C14663"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19189,7 +19228,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C23630"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19562,7 +19601,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25903"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19755,7 +19794,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C23630"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20359,7 +20398,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17168"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20552,7 +20591,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25903"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20745,7 +20784,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25744"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20925,7 +20964,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25744"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21594,7 +21633,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/3ba9827a97d94585e334e73260cda056.pdf?productCode=C432938"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21787,7 +21826,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1779"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21993,7 +22032,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/f561434f78d3b0bc4bb578492d55b729.pdf?productCode=C159064"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22392,7 +22431,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1525"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23096,7 +23135,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25744"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23276,7 +23315,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/67546e8305da84d509335aca43e12dfb.pdf?productCode=C404746"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23458,7 +23497,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23741,7 +23780,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C11702"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23934,7 +23973,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C19702"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24114,7 +24153,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24294,7 +24333,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25903"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24487,7 +24526,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25741"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24680,7 +24719,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25867"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24873,7 +24912,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25741"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25053,7 +25092,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C19666"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25233,7 +25272,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1525"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25413,7 +25452,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25593,7 +25632,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/379bc411f7a5f714f4bd2d682331c50a.pdf?productCode=C1518204"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25786,7 +25825,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C14663"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25966,7 +26005,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25900"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -27223,7 +27262,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1525"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -28466,7 +28505,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.txccrystal.com/images/pdf/7v.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -28490,7 +28529,7 @@
 				)
 			)
 		)
-		(property "CL" "12pF"
+		(property "CL" "10pF"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -28503,7 +28542,7 @@
 				)
 			)
 		)
-		(property "ESR" "<=60R"
+		(property "ESR" "<=350R"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -28535,6 +28574,45 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c90fb55c-40f9-4cc5-98d3-e7245d77645f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "BOM Comments" "DigiKey 887-7V-8.000MDDQ-TCT-ND; not at LCSC: consign. gmcrit 0.60 mA/V worst case vs F446 Gm_crit_max 1 mA/V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "404fe4d8-e550-4f13-a6f6-e5494cfc7f74")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TXC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8858c9c9-9857-436f-9ed5-6a3fc4716879")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "7V-8.000MDDQ-T"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0961c7c8-0179-41f4-a396-100767b06092")
 			(effects
 				(font
 					(size 1 1)
@@ -28682,7 +28760,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C45783"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -28965,7 +29043,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/011ec3e8cb1e825f6961d29bc4db4c7a.pdf?productCode=C2286"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -29196,7 +29274,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25741"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -29389,7 +29467,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25900"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -29582,7 +29660,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/379bc411f7a5f714f4bd2d682331c50a.pdf?productCode=C1518204"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -29968,7 +30046,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1525"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30148,7 +30226,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C23630"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30328,7 +30406,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25744"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30508,7 +30586,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C14663"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30688,7 +30766,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C14663"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30971,7 +31049,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15850"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -31254,7 +31332,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/2b0aad031cd5aaf3aaf9d995e0fb9960.pdf?productCode=C5156617"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -31605,7 +31683,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25744"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -31785,7 +31863,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25744"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -32171,7 +32249,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
