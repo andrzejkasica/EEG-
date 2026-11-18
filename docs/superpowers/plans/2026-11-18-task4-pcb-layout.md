@@ -83,7 +83,7 @@
   - the barrier band x 118…124;
   - mounting holes H1–H4.
 
-- [ ] **Step 1 (user):** F8 in Pcbnew, so the board picks up the C48/C49 `10p C0G` and Y1 field changes. Save.
+- [x] **Step 1 (user):** F8 in Pcbnew, so the board picks up the C48/C49 `10p C0G` and Y1 field changes. Save.
   - Check: DRC `schematic_parity` is empty.
 - [ ] **Step 2:** Get the 90 Ω differential width and gap from the JLCPCB impedance calculator: JLC04161H-7628, outer layer, reference In1.Cu, 1 oz.
   - Record both values in `.kicad-review/task4-1/STATE.md`.
