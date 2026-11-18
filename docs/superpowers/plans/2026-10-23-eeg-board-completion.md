@@ -75,6 +75,8 @@ Revised 2026-11-04 after ERC triage: the ADS1299 had never been wired, so this t
 
 ### Task 4: PCB layout and routing
 
+> **Detailed plan (2026-11-18):** `docs/superpowers/plans/2026-11-18-task4-pcb-layout.md`. It covers 4 layers, the outline and barrier geometry, the U7 slot, the netclasses and isolation rules, and a review-loop round per sub-task. USB first; wireless is deferred to the next phase. The steps below are the acceptance criteria.
+
 **Files:**
 - Modify: `hardware/EEG_Kicad_Project/EEG_Kicad_Project.kicad_pcb`
 
