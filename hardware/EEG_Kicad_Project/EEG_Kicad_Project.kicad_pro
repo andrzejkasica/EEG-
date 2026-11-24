@@ -458,7 +458,7 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.2,
+        "clearance": 0.15,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -473,13 +473,129 @@
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "name": "USB",
+        "priority": 0,
+        "track_width": 0.28,
+        "clearance": 0.15,
+        "diff_pair_width": 0.28,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "name": "Power",
+        "priority": 1,
+        "track_width": 0.4,
+        "clearance": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "name": "PRI",
+        "priority": 2
       }
     ],
     "meta": {
       "version": 4
     },
     "net_colors": null,
-    "netclass_assignments": null,
+    "netclass_assignments": {
+      "+5V_PRI": [
+        "PRI",
+        "Power"
+      ],
+      "GND_PRI": [
+        "PRI",
+        "Power"
+      ],
+      "/USBC/D+": [
+        "PRI",
+        "USB"
+      ],
+      "/USBC/D-": [
+        "PRI",
+        "USB"
+      ],
+      "/USBC/UD+": [
+        "PRI",
+        "USB"
+      ],
+      "/USBC/UD-": [
+        "PRI",
+        "USB"
+      ],
+      "/USBC/VDD1_ISO1": [
+        "PRI"
+      ],
+      "Net-(J1-CC1)": [
+        "PRI"
+      ],
+      "Net-(J1-CC2)": [
+        "PRI"
+      ],
+      "Net-(U9-UD+)": [
+        "PRI",
+        "USB"
+      ],
+      "Net-(U9-UD-)": [
+        "PRI",
+        "USB"
+      ],
+      "+5V": [
+        "Power"
+      ],
+      "/POWER_SUPPLY/5V_REG": [
+        "Power"
+      ],
+      "/POWER_SUPPLY/5V_L1": [
+        "Power"
+      ],
+      "+3V3": [
+        "Power"
+      ],
+      "+2V5": [
+        "Power"
+      ],
+      "-2V5": [
+        "Power"
+      ],
+      "-5V": [
+        "Power"
+      ],
+      "GND": [
+        "Power"
+      ],
+      "Net-(U9-DD+)": [
+        "USB"
+      ],
+      "Net-(U9-DD-)": [
+        "USB"
+      ],
+      "USB_OTG_FS_DP": [
+        "USB"
+      ],
+      "USB_OTG_FS_DM": [
+        "USB"
+      ]
+    },
     "netclass_patterns": []
   },
   "pcbnew": {

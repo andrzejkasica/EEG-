@@ -1,0 +1,7 @@
+(version 1)
+(rule "isolation_clearance" (constraint clearance (min 6mm))
+  (condition "A.hasNetclass('PRI') && !B.hasNetclass('PRI')"))
+(rule "isolation_creepage" (constraint creepage (min 6mm))
+  (condition "A.hasNetclass('PRI') && !B.hasNetclass('PRI')"))
+(rule "u7_internal" (constraint clearance (min 3.4mm))
+  (condition "A.Parent == 'U7' && B.Parent == 'U7'"))

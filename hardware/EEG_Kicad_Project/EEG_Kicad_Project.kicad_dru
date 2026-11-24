@@ -1,0 +1,13 @@
+(version 1)
+# PRI copper vs everything else, incl. no-net copper. J1 is wholly primary; its A8/B8 pads have no net.
+(rule "isolation_clearance" (constraint clearance (min 6mm))
+  (condition "A.hasNetclass('PRI') && !B.hasNetclass('PRI') && !B.memberOfFootprint('J1')"))
+# Creepage conditions may only use net properties: KiCad evaluates them per net, not per item.
+(rule "isolation_creepage" (constraint creepage (min 6mm))
+  (condition "A.hasNetclass('PRI') && !B.hasNetclass('PRI') && B.NetName != ''"))
+(rule "u7_internal" (constraint clearance (min 3.4mm))
+  (condition "A.memberOfFootprint('U7') && B.memberOfFootprint('U7') && A.hasNetclass('PRI') && !B.hasNetclass('PRI')"))
+(rule "u7_escape_sec" (constraint clearance (min 4.8mm))
+  (condition "A.memberOfFootprint('U7') && A.hasNetclass('PRI') && B.Type == 'Track' && !B.hasNetclass('PRI') && B.intersectsArea('U7_ESCAPE')"))
+(rule "u7_escape_pri" (constraint clearance (min 4.8mm))
+  (condition "A.memberOfFootprint('U7') && !A.hasNetclass('PRI') && B.Type == 'Track' && B.hasNetclass('PRI') && B.intersectsArea('U7_ESCAPE')"))
