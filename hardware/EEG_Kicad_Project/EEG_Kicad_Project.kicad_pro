@@ -476,6 +476,19 @@
       },
       {
         "bus_width": 12,
+        "clearance": 0.1,
+        "line_style": 0,
+        "name": "AFE",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.15,
+        "via_diameter": 0.5,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
         "line_style": 0,
         "name": "PRI",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
@@ -498,6 +511,19 @@
       },
       {
         "bus_width": 12,
+        "clearance": 0.1,
+        "line_style": 0,
+        "name": "SPI",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.15,
+        "via_diameter": 0.5,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
         "clearance": 0.15,
         "diff_pair_gap": 0.2,
         "diff_pair_via_gap": 0.25,
@@ -509,19 +535,6 @@
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.28,
         "via_diameter": 0.6,
-        "via_drill": 0.3,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.1,
-        "line_style": 0,
-        "name": "AFE",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.15,
-        "via_diameter": 0.5,
         "via_drill": 0.3,
         "wire_width": 6
       }
@@ -613,6 +626,22 @@
       {
         "netclass": "AFE",
         "pattern": "/ANALOG_IN/*"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "SPI1_*"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "ADS_*"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "Net-(U3-GPIO*"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "Net-(U3-CLK*"
       }
     ]
   },

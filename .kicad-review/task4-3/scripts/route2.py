@@ -26,10 +26,12 @@ vias=[(float(a),float(b),int(n)) for a,b,n in re.findall(r'\(via\n\t\t\(at ([\d.
 inv={v:k for k,v in code.items()}
 SEGS=[(float(a),float(b),float(c_),float(d),float(w),l,inv[int(n)]) for a,b,c_,d,w,l,n in re.findall(r'\(segment\n\t\t\(start ([\d.-]+) ([\d.-]+)\)\n\t\t\(end ([\d.-]+) ([\d.-]+)\)\n\t\t\(width ([\d.]+)\)\n\t\t\(layer "([^"]+)"\)\n\t\t\(net (\d+)\)',t)]
 POWERSET={'+5V','+5V_PRI','/POWER_SUPPLY/5V_REG','/POWER_SUPPLY/5V_L1','+3V3','+2V5','-2V5','-5V','GND','GND_PRI'}
+NARROW=set(os.environ.get('NARROW','').split(','))
 HC=float(os.environ.get('HC','0.4'))   # via centre to copper edge: hole clearance 0.25 + drill radius 0.15
 def rc(net):
     if net in POWERSET:return 0.2
     if net and net.startswith('/ANALOG_IN/'):return CLR
+    if net and net in NARROW:return CLR
     return max(CLR,0.15)
 def cell(x,y):return int(round((x-X0)/G)),int(round((y-Y0)/G))
 def paint(arr,x1,y1,x2,y2,net):
