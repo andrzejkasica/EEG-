@@ -102,6 +102,11 @@ Order spares of the small parts: at least 2 extra of U10–U12 and Y1.
 - **C41 VREFP: 22 µF.** The datasheet gives a 10 µF minimum and no maximum; 22 µF keeps at least 10 µF effective at 4.5 V bias. After enabling the reference, firmware waits about 300 ms.
 - **C43 VCAP1: 100 µF**, with τ about 1 s. Firmware must wait until VCAP1 > 1.1 V before RESET; TP7 is there to measure it. See `docs/firmware/ads1299-power-up.md`.
 
+### 2.4a USB ESD channel order (U8, Task 4.2)
+- **U8 channels are swapped:** D− on U8.1 and D+ on U8.3, with UD− on U8.6 and UD+ on U8.4 (labels only; the two channels are electrically identical and the nets keep their names). This was decided on 2026-11-24 during placement, because with the original order D+/D− and UD+/UD− each needed an extra layer change.
+- J1's contacts still run D−, D+, D−, D+, so one B.Cu tie hop at J1 is unavoidable (see the Task 4 plan, Task 4 Step 1).
+- **Open for the order:** the board has no fiducials (analyzer FD-001), and U1 and U3 have 0.5 mm pitch. Confirm with JLCPCB assembly before ordering.
+
 ### 2.5 Sourcing conventions
 - Use JLC **Basic** parts where possible (no feeder fee). Samsung CL-series MLCCs and UNI-ROYAL 0402 resistors.
 - Every part carries `MPN`, `Manufacturer`, and `LCSC` where one exists.

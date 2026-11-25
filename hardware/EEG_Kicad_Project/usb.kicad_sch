@@ -3224,7 +3224,7 @@
 		)
 		(uuid "c0bb1a1f-7a90-4e55-9b85-b12de443112c")
 	)
-	(label "UD+"
+	(label "UD-"
 		(at 146.05 55.88 90)
 		(fields_autoplaced yes)
 		(effects
@@ -3300,7 +3300,7 @@
 		)
 		(uuid "94a30aeb-bceb-4c2e-bbce-f499c539bd98")
 	)
-	(label "UD-"
+	(label "UD+"
 		(at 146.05 60.96 270)
 		(fields_autoplaced yes)
 		(effects
@@ -3311,7 +3311,7 @@
 		)
 		(uuid "9e2d387a-c044-4f93-9b64-5c8eabbcd8d9")
 	)
-	(label "D-"
+	(label "D+"
 		(at 123.19 60.96 270)
 		(fields_autoplaced yes)
 		(effects
@@ -3322,7 +3322,7 @@
 		)
 		(uuid "aba3c5eb-7754-4d42-ae2c-b6f5641b0221")
 	)
-	(label "D+"
+	(label "D-"
 		(at 123.19 55.88 90)
 		(fields_autoplaced yes)
 		(effects

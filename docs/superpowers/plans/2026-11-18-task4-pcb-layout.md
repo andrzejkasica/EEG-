@@ -161,6 +161,7 @@ R9–R18 and R38–R40 (pulls on the ADS1299 control lines) go between U3 and U1
 - [ ] **Step 3:** Add a keep-out rule area on all copper layers covering x 118–124, y 100–160. It blocks tracks, vias and zones but **not** footprints or pads.
   - Also add a rule area named exactly `U7_ESCAPE` (all copper layers, everything allowed) over x 116.9–125.1, y 141.3–142.7. Tracks to U7.2 must end at x ≤ 117.75 and tracks to U7.4 at x ≥ 124.25, so they stay outside the band. Leave with one straight segment until 6 mm from the opposite U7 pads: a second segment is checked at 6 mm (N-6).
   - DRC clearance is per layer, so this keep-out is what keeps the inner layers clear.
+- [ ] **Step 3b:** Add a circular rule area, radius 4 mm, around each of H1–H4 on all copper layers (no tracks, vias or pours), so no pour ends up under a screw head and a metal chassis cannot bridge the barrier.
 - [ ] **Step 4:** Add a U7 body keep-out: no other part or copper within 1.5 mm of the 19.65 × 7.0 mm body outline, on the side away from the pins (M-T3-1).
 - [ ] **Step 5:** Add silkscreen (and hide the H1–H4 reference texts: H1/H2 are off the board, N-4):
   - J4 pin labels: CH1…CH8, REF, BIAS. Check the pin-to-net map from the netlist (E_CH1…E_CH8, E_REF, E_BIAS).
@@ -171,6 +172,7 @@ R9–R18 and R38–R40 (pulls on the ADS1299 control lines) go between U3 and U1
 - [ ] **Step 7 (verify): distance check.**
   - Centre-to-centre distance from U2 to U3 ≥ 25 mm, and from U7 to U3 ≥ 25 mm.
   - Each IC supply pin has its decoupling cap ≤ 3 mm away (analyzer DC-DET distances, `analyze_pcb.py`).
+  - Accepted exceptions 2026-11-24 (F-42-3, centre to centre): U3 AVSS pins 20/23/25/32/57/58 ≤ 3.5 mm; U3 VCAP1–C43 5.2 mm; U1 NRST–C7 6.0 mm; U7.1–C53 3.1 mm; U9.12/13/14 (strap pins on the VDD2 net; C52 is 1.5 mm from pin 16) 5.4/4.3/3.3 mm.
 - [ ] **Step 8 (verify):** Run DRC.
   - Expected: `courtyards_overlap` 0, `items_not_allowed` 0, `clearance` 0, `creepage` 0.
   - No `PRI` vs non-PRI violation.
@@ -222,12 +224,14 @@ R9–R18 and R38–R40 (pulls on the ADS1299 control lines) go between U3 and U1
 - [ ] **Step 1: USB pairs** on F.Cu, with the Task 1 width and gap.
   - Primary pair: J1 D± → U8 → R22/R21 → U9.7/U9.6 (`/USBC/D±`, `/USBC/UD±`, `Net-(U9-UD±)`), over In1 `GND_PRI` only.
   - Isolated pair: U9.10/U9.11 → R23/R24 → U1.45/U1.44 (`Net-(U9-DD±)`, `USB_OTG_FS_DP/DM`), over In1 `GND` only.
+  - **U8 channels swapped in the schematic (2026-11-24, user decision; `.kicad-review/task4-2/`):** U8.1 = D−, U8.3 = D+, U8.4 = UD+, U8.6 = UD−. With J1 rotated 270° the order top to bottom is then the same at J1, U8, R21/R22 and U9.6/U9.7, so no D±/UD± line has to cross another.
+  - The only crossing left is inherent to the connector: J1's contacts run D−, D+, D−, D+, so one pair needs one short B.Cu tie hop (via, B.Cu over In1 `GND_PRI`, via), left of x = 118 and close to J1 (space: x 107.9–109.8). Keep the pair length-matched.
   - Skew within each pair ≤ 0.5 mm.
   - `USB_OTG_FS_DP/DM` don't follow KiCad's +/− naming, so route them as a matched pair by hand or with `mcp__kicad__route_differential_pair`, with an explicit pair.
 - [ ] **Step 2: Crystal.** Route Y1–C48/C49–U1.5/6 on F.Cu with no vias, as short as possible, with a `GND` guard pour around it.
 - [ ] **Step 3: SPI and control.** Route U1 ↔ U3 (SCLK, DIN, DOUT, CS, DRDY, START, RESET, PWDN) on F.Cu/B.Cu, keeping it short and away from the input region (x > 166).
 - [ ] **Step 4: Analog inputs.** Route J4 → U10–U12 → R25–R33 → C55–C62 → U3 IN1P–IN8P, SRB1, BIAS.
-  - Keep all channels symmetric and on F.Cu over the In1 `GND` plane.
+  - Keep all channels symmetric and on F.Cu over the In1 `GND` plane. Exception (F-42-2, accepted 2026-11-24): the U10–U12 pin order is mirrored relative to J4, so short E_CHx/E_REF/E_BIAS stubs to the ESD parts may use B.Cu.
   - No digital or power track may cross under them on In2 or B.Cu.
 - [ ] **Step 5 (verify): return path.**
   - Run `python3 /home/andrzej/.claude/plugins/marketplaces/kicad-happy/skills/kicad/scripts/analyze_pcb.py hardware/EEG_Kicad_Project/EEG_Kicad_Project.kicad_pcb --full --schematic hardware/EEG_Kicad_Project/EEG_Kicad_Project.kicad_sch --stage layout -o .kicad-review/task4-4/analysis/pcb.json`.
