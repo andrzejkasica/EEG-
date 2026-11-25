@@ -4602,7 +4602,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663" (at 0 0 0)
+		(property "LCSC" "C14663"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4610,7 +4611,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "YAGEO" (at 0 0 0)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4618,7 +4620,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104" (at 0 0 0)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4785,7 +4788,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4889,7 +4893,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TDK" (at 0 0 0)
+		(property "Manufacturer" "TDK"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4966,7 +4971,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25741" (at 0 0 0)
+		(property "LCSC" "C25741"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4974,7 +4980,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4982,7 +4989,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1003TCE" (at 0 0 0)
+		(property "MPN" "0402WGF1003TCE"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5125,7 +5133,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15849" (at 0 0 0)
+		(property "LCSC" "C15849"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5133,7 +5142,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5141,7 +5151,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC" (at 0 0 0)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5218,7 +5229,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15849" (at 0 0 0)
+		(property "LCSC" "C15849"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5226,7 +5238,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5234,7 +5247,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC" (at 0 0 0)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5311,7 +5325,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25741" (at 0 0 0)
+		(property "LCSC" "C25741"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5319,7 +5334,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5327,7 +5343,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1003TCE" (at 0 0 0)
+		(property "MPN" "0402WGF1003TCE"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5606,7 +5623,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Texas Instruments" (at 0 0 0)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5614,7 +5632,8 @@
 				(hide yes)
 			)
 		)
-		(property "BOM Comments" "Genuine TI only (patient ESD, leakage). Not at LCSC: DigiKey, consign to JLC" (at 0 0 0)
+		(property "BOM Comments" "Genuine TI only (patient ESD, leakage). Not at LCSC: DigiKey, consign to JLC"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5728,7 +5747,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6000,7 +6020,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C45783" (at 0 0 0)
+		(property "LCSC" "C45783"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6008,7 +6029,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6016,7 +6038,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL21A226MAQNNNE" (at 0 0 0)
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6120,7 +6143,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "muRata" (at 0 0 0)
+		(property "Manufacturer" "muRata"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6222,7 +6246,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6298,7 +6323,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25744" (at 0 0 0)
+		(property "LCSC" "C25744"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6306,7 +6332,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6314,7 +6341,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE" (at 0 0 0)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6676,7 +6704,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7014,7 +7043,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15849" (at 0 0 0)
+		(property "LCSC" "C15849"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7022,7 +7052,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7030,7 +7061,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC" (at 0 0 0)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7368,7 +7400,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15008" (at 0 0 0)
+		(property "LCSC" "C15008"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7376,7 +7409,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7384,7 +7418,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL31A107MQHNNNE" (at 0 0 0)
+		(property "MPN" "CL31A107MQHNNNE"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7488,7 +7523,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "muRata" (at 0 0 0)
+		(property "Manufacturer" "muRata"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7655,7 +7691,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7732,7 +7769,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15849" (at 0 0 0)
+		(property "LCSC" "C15849"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7740,7 +7778,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7748,7 +7787,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC" (at 0 0 0)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8020,7 +8060,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15849" (at 0 0 0)
+		(property "LCSC" "C15849"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8028,7 +8069,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8036,7 +8078,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC" (at 0 0 0)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8178,7 +8221,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15849" (at 0 0 0)
+		(property "LCSC" "C15849"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8186,7 +8230,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8194,7 +8239,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC" (at 0 0 0)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8278,7 +8324,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Texas Instruments" (at 0 0 0)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8286,7 +8333,8 @@
 				(hide yes)
 			)
 		)
-		(property "BOM Comments" "Genuine TI only (patient ESD, leakage). Not at LCSC: DigiKey, consign to JLC" (at 0 0 0)
+		(property "BOM Comments" "Genuine TI only (patient ESD, leakage). Not at LCSC: DigiKey, consign to JLC"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8400,7 +8448,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8504,7 +8553,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "muRata" (at 0 0 0)
+		(property "Manufacturer" "muRata"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8608,7 +8658,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "muRata" (at 0 0 0)
+		(property "Manufacturer" "muRata"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8814,7 +8865,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663" (at 0 0 0)
+		(property "LCSC" "C14663"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8822,7 +8874,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "YAGEO" (at 0 0 0)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8830,7 +8883,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104" (at 0 0 0)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8999,7 +9053,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "muRata" (at 0 0 0)
+		(property "Manufacturer" "muRata"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9076,7 +9131,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25744" (at 0 0 0)
+		(property "LCSC" "C25744"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9084,7 +9140,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9092,7 +9149,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE" (at 0 0 0)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9458,7 +9516,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "muRata" (at 0 0 0)
+		(property "Manufacturer" "muRata"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9560,7 +9619,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9702,7 +9762,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25741" (at 0 0 0)
+		(property "LCSC" "C25741"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9710,7 +9771,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9718,7 +9780,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1003TCE" (at 0 0 0)
+		(property "MPN" "0402WGF1003TCE"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9822,7 +9885,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "muRata" (at 0 0 0)
+		(property "Manufacturer" "muRata"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9924,7 +9988,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10008,7 +10073,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Texas Instruments" (at 0 0 0)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10016,7 +10082,8 @@
 				(hide yes)
 			)
 		)
-		(property "BOM Comments" "Genuine TI only (patient ESD, leakage). Not at LCSC: DigiKey, consign to JLC" (at 0 0 0)
+		(property "BOM Comments" "Genuine TI only (patient ESD, leakage). Not at LCSC: DigiKey, consign to JLC"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10132,7 +10199,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "muRata" (at 0 0 0)
+		(property "Manufacturer" "muRata"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10209,7 +10277,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25741" (at 0 0 0)
+		(property "LCSC" "C25741"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10217,7 +10286,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10225,7 +10295,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1003TCE" (at 0 0 0)
+		(property "MPN" "0402WGF1003TCE"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10329,7 +10400,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "muRata" (at 0 0 0)
+		(property "Manufacturer" "muRata"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10433,7 +10505,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "muRata" (at 0 0 0)
+		(property "Manufacturer" "muRata"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10602,7 +10675,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "muRata" (at 0 0 0)
+		(property "Manufacturer" "muRata"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10837,7 +10911,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "muRata" (at 0 0 0)
+		(property "Manufacturer" "muRata"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11069,7 +11144,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11146,7 +11222,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663" (at 0 0 0)
+		(property "LCSC" "C14663"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11154,7 +11231,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "YAGEO" (at 0 0 0)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11162,7 +11240,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104" (at 0 0 0)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11239,7 +11318,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15849" (at 0 0 0)
+		(property "LCSC" "C15849"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11247,7 +11327,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11255,7 +11336,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC" (at 0 0 0)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11332,7 +11414,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663" (at 0 0 0)
+		(property "LCSC" "C14663"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11340,7 +11423,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "YAGEO" (at 0 0 0)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11348,7 +11432,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104" (at 0 0 0)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11425,7 +11510,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663" (at 0 0 0)
+		(property "LCSC" "C14663"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11433,7 +11519,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "YAGEO" (at 0 0 0)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11441,7 +11528,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104" (at 0 0 0)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11649,7 +11737,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25744" (at 0 0 0)
+		(property "LCSC" "C25744"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11657,7 +11746,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11665,7 +11755,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE" (at 0 0 0)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11767,7 +11858,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11844,7 +11936,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15849" (at 0 0 0)
+		(property "LCSC" "C15849"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11852,7 +11945,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11860,7 +11954,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC" (at 0 0 0)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11964,7 +12059,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "muRata" (at 0 0 0)
+		(property "Manufacturer" "muRata"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12041,7 +12137,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663" (at 0 0 0)
+		(property "LCSC" "C14663"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12049,7 +12146,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "YAGEO" (at 0 0 0)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12057,7 +12155,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104" (at 0 0 0)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12150,7 +12249,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "ZHOURI" (at 0 0 0)
+		(property "Manufacturer" "ZHOURI"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12341,7 +12441,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12445,7 +12546,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "muRata" (at 0 0 0)
+		(property "Manufacturer" "muRata"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12547,7 +12649,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12781,7 +12884,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "muRata" (at 0 0 0)
+		(property "Manufacturer" "muRata"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12923,7 +13027,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25744" (at 0 0 0)
+		(property "LCSC" "C25744"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12931,7 +13036,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12939,7 +13045,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE" (at 0 0 0)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13301,7 +13408,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13468,7 +13576,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13611,7 +13720,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25744" (at 0 0 0)
+		(property "LCSC" "C25744"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13619,7 +13729,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13627,7 +13738,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE" (at 0 0 0)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13834,7 +13946,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25744" (at 0 0 0)
+		(property "LCSC" "C25744"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13842,7 +13955,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13850,7 +13964,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE" (at 0 0 0)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13954,7 +14069,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "muRata" (at 0 0 0)
+		(property "Manufacturer" "muRata"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14058,7 +14174,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "muRata" (at 0 0 0)
+		(property "Manufacturer" "muRata"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14137,7 +14254,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C476817" (at 0 0 0)
+		(property "LCSC" "C476817"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14145,7 +14263,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Texas Instruments" (at 0 0 0)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14153,7 +14272,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "ADS1299IPAGR" (at 0 0 0)
+		(property "MPN" "ADS1299IPAGR"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14481,7 +14601,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15849" (at 0 0 0)
+		(property "LCSC" "C15849"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14489,7 +14610,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14497,7 +14619,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC" (at 0 0 0)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)

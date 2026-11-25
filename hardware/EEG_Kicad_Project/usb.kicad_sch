@@ -2504,6 +2504,12 @@
 		(color 0 0 0 0)
 		(uuid "d0e0d793-6d75-4698-a467-235eb41f67ee")
 	)
+	(junction
+		(at 85.09 66.04)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dd7345a3-10ab-4ecd-8e0b-7deba26192e5")
+	)
 	(wire
 		(pts
 			(xy 92.71 33.02) (xy 83.82 33.02)
@@ -2836,6 +2842,16 @@
 	)
 	(wire
 		(pts
+			(xy 93.98 66.04) (xy 85.09 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b2e0618-6c53-404f-ba81-b285eeb1e70a")
+	)
+	(wire
+		(pts
 			(xy 233.68 63.5) (xy 234.95 63.5)
 		)
 		(stroke
@@ -2916,7 +2932,7 @@
 	)
 	(wire
 		(pts
-			(xy 85.09 67.31) (xy 85.09 63.5)
+			(xy 85.09 63.5) (xy 85.09 66.04)
 		)
 		(stroke
 			(width 0)
@@ -2953,6 +2969,16 @@
 			(type default)
 		)
 		(uuid "ac57d8a8-2c01-47f8-a951-1a47285a012b")
+	)
+	(wire
+		(pts
+			(xy 93.98 66.04) (xy 93.98 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad8700ad-3a17-49ac-b4cc-18d1470b0d3a")
 	)
 	(wire
 		(pts
@@ -3013,6 +3039,16 @@
 			(type default)
 		)
 		(uuid "c2f775af-5280-406d-a7eb-2d75af01f561")
+	)
+	(wire
+		(pts
+			(xy 85.09 66.04) (xy 85.09 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c350d48b-6110-41b1-a81d-a38ff3d93b48")
 	)
 	(wire
 		(pts
@@ -3204,6 +3240,16 @@
 		)
 		(uuid "ffd8164b-6f05-4e2f-af79-52c1f5311cf2")
 	)
+	(label "UD-"
+		(at 146.05 55.88 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2ba0d60e-db48-4465-811e-b04def63359e")
+	)
 	(label "VDD1_ISO1"
 		(at 208.28 40.64 90)
 		(effects
@@ -3213,6 +3259,66 @@
 			(justify left bottom)
 		)
 		(uuid "2eed6a44-60b2-42c9-8e51-fc1c7c6ba07d")
+	)
+	(label "UD+"
+		(at 205.74 46.99 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "80984e28-12eb-49e3-bfdf-6d1cb8d4a5d8")
+	)
+	(label "D+"
+		(at 67.31 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "94a30aeb-bceb-4c2e-bbce-f499c539bd98")
+	)
+	(label "UD+"
+		(at 146.05 60.96 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9e2d387a-c044-4f93-9b64-5c8eabbcd8d9")
+	)
+	(label "D+"
+		(at 123.19 60.96 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "aba3c5eb-7754-4d42-ae2c-b6f5641b0221")
+	)
+	(label "D-"
+		(at 123.19 55.88 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b7d9d575-5972-45aa-bf0d-42e64d295ece")
+	)
+	(label "UD-"
+		(at 201.93 46.99 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b8ea26f5-8ce8-4256-a908-7f8767edf6dd")
 	)
 	(label "VDD1_ISO1"
 		(at 190.5 48.26 90)
@@ -3224,16 +3330,15 @@
 		)
 		(uuid "c0bb1a1f-7a90-4e55-9b85-b12de443112c")
 	)
-	(label "UD-"
-		(at 146.05 55.88 90)
-		(fields_autoplaced yes)
+	(label "D-"
+		(at 67.31 59.69 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "2ba0d60e-db48-4465-811e-b04def63359e")
+		(uuid "f0a1c009-f695-4659-a82a-292c70a96dc8")
 	)
 	(global_label "USB_OTG_FS_DP"
 		(shape bidirectional)
@@ -3278,81 +3383,6 @@
 				(hide yes)
 			)
 		)
-	)
-	(label "UD+"
-		(at 205.74 46.99 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "80984e28-12eb-49e3-bfdf-6d1cb8d4a5d8")
-	)
-	(label "D+"
-		(at 67.31 64.77 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "94a30aeb-bceb-4c2e-bbce-f499c539bd98")
-	)
-	(label "UD+"
-		(at 146.05 60.96 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9e2d387a-c044-4f93-9b64-5c8eabbcd8d9")
-	)
-	(label "D+"
-		(at 123.19 60.96 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "aba3c5eb-7754-4d42-ae2c-b6f5641b0221")
-	)
-	(label "D-"
-		(at 123.19 55.88 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b7d9d575-5972-45aa-bf0d-42e64d295ece")
-	)
-	(label "UD-"
-		(at 201.93 46.99 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b8ea26f5-8ce8-4256-a908-7f8767edf6dd")
-	)
-	(label "D-"
-		(at 67.31 59.69 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f0a1c009-f695-4659-a82a-292c70a96dc8")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -3745,7 +3775,8 @@
 				(hide yes)
 			)
 		)
-		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey" (at 0 0 0)
+		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3753,7 +3784,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C159064" (at 0 0 0)
+		(property "LCSC" "C159064"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3761,7 +3793,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Ralec" (at 0 0 0)
+		(property "Manufacturer" "Ralec"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3769,7 +3802,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RTT0224R0FTH" (at 0 0 0)
+		(property "MPN" "RTT0224R0FTH"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3912,7 +3946,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25905" (at 0 0 0)
+		(property "LCSC" "C25905"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3920,7 +3955,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3928,7 +3964,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF5101TCE" (at 0 0 0)
+		(property "MPN" "0402WGF5101TCE"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4004,7 +4041,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C3020560" (at 0 0 0)
+		(property "LCSC" "C3020560"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4012,7 +4050,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "GCT" (at 0 0 0)
+		(property "Manufacturer" "GCT"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4020,7 +4059,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "USB4105-GF-A" (at 0 0 0)
+		(property "MPN" "USB4105-GF-A"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4399,7 +4439,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1525" (at 0 0 0)
+		(property "LCSC" "C1525"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4407,7 +4448,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4415,7 +4457,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL05B104KO5NNNC" (at 0 0 0)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4440,7 +4483,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 85.09 63.5 270)
+		(at 93.98 59.69 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4448,7 +4491,7 @@
 		(dnp no)
 		(uuid "5f6d5f7d-e58d-47f4-bf55-40efe4b1ca3f")
 		(property "Reference" "#FLG06"
-			(at 83.185 63.5 0)
+			(at 93.98 61.595 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4457,7 +4500,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 88.9 66.04 90)
+			(at 96.52 55.88 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4466,7 +4509,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 85.09 63.5 0)
+			(at 93.98 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4475,7 +4518,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 85.09 63.5 0)
+			(at 93.98 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4484,7 +4527,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 85.09 63.5 0)
+			(at 93.98 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4566,7 +4609,8 @@
 				(hide yes)
 			)
 		)
-		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey" (at 0 0 0)
+		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4574,7 +4618,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C159064" (at 0 0 0)
+		(property "LCSC" "C159064"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4582,7 +4627,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Ralec" (at 0 0 0)
+		(property "Manufacturer" "Ralec"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4590,7 +4636,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RTT0224R0FTH" (at 0 0 0)
+		(property "MPN" "RTT0224R0FTH"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4670,7 +4717,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C7519" (at 0 0 0)
+		(property "LCSC" "C7519"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4678,7 +4726,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "STMicroelectronics" (at 0 0 0)
+		(property "Manufacturer" "STMicroelectronics"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4686,7 +4735,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "USBLC6-2SC6" (at 0 0 0)
+		(property "MPN" "USBLC6-2SC6"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4840,7 +4890,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1525" (at 0 0 0)
+		(property "LCSC" "C1525"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4848,7 +4899,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4856,7 +4908,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL05B104KO5NNNC" (at 0 0 0)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4933,7 +4986,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C284149" (at 0 0 0)
+		(property "LCSC" "C284149"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4941,7 +4995,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Analog Devices" (at 0 0 0)
+		(property "Manufacturer" "Analog Devices"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4949,7 +5004,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "ADUM3160BRWZ-RL" (at 0 0 0)
+		(property "MPN" "ADUM3160BRWZ-RL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5272,7 +5328,8 @@
 				(hide yes)
 			)
 		)
-		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey" (at 0 0 0)
+		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5280,7 +5337,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C159064" (at 0 0 0)
+		(property "LCSC" "C159064"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5288,7 +5346,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Ralec" (at 0 0 0)
+		(property "Manufacturer" "Ralec"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5296,7 +5355,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RTT0224R0FTH" (at 0 0 0)
+		(property "MPN" "RTT0224R0FTH"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5374,7 +5434,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25905" (at 0 0 0)
+		(property "LCSC" "C25905"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5382,7 +5443,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5390,7 +5452,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF5101TCE" (at 0 0 0)
+		(property "MPN" "0402WGF5101TCE"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5599,7 +5662,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1525" (at 0 0 0)
+		(property "LCSC" "C1525"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5607,7 +5671,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5615,7 +5680,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL05B104KO5NNNC" (at 0 0 0)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5889,7 +5955,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1525" (at 0 0 0)
+		(property "LCSC" "C1525"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5897,7 +5964,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5905,7 +5973,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL05B104KO5NNNC" (at 0 0 0)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6056,7 +6125,8 @@
 				(hide yes)
 			)
 		)
-		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey" (at 0 0 0)
+		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6064,7 +6134,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C159064" (at 0 0 0)
+		(property "LCSC" "C159064"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6072,7 +6143,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Ralec" (at 0 0 0)
+		(property "Manufacturer" "Ralec"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6080,7 +6152,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RTT0224R0FTH" (at 0 0 0)
+		(property "MPN" "RTT0224R0FTH"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
