@@ -543,85 +543,7 @@
       "version": 4
     },
     "net_colors": null,
-    "netclass_assignments": {
-      "+2V5": [
-        "Power"
-      ],
-      "+3V3": [
-        "Power"
-      ],
-      "+5V": [
-        "Power"
-      ],
-      "+5V_PRI": [
-        "PRI",
-        "Power"
-      ],
-      "-2V5": [
-        "Power"
-      ],
-      "-5V": [
-        "Power"
-      ],
-      "/POWER_SUPPLY/5V_L1": [
-        "Power"
-      ],
-      "/POWER_SUPPLY/5V_REG": [
-        "Power"
-      ],
-      "/USBC/D+": [
-        "PRI",
-        "USB"
-      ],
-      "/USBC/D-": [
-        "PRI",
-        "USB"
-      ],
-      "/USBC/UD+": [
-        "PRI",
-        "USB"
-      ],
-      "/USBC/UD-": [
-        "PRI",
-        "USB"
-      ],
-      "/USBC/VDD1_ISO1": [
-        "PRI"
-      ],
-      "GND": [
-        "Power"
-      ],
-      "GND_PRI": [
-        "PRI",
-        "Power"
-      ],
-      "Net-(J1-CC1)": [
-        "PRI"
-      ],
-      "Net-(J1-CC2)": [
-        "PRI"
-      ],
-      "Net-(U9-DD+)": [
-        "USB"
-      ],
-      "Net-(U9-DD-)": [
-        "USB"
-      ],
-      "Net-(U9-UD+)": [
-        "PRI",
-        "USB"
-      ],
-      "Net-(U9-UD-)": [
-        "PRI",
-        "USB"
-      ],
-      "USB_OTG_FS_DM": [
-        "USB"
-      ],
-      "USB_OTG_FS_DP": [
-        "USB"
-      ]
-    },
+    "netclass_assignments": null,
     "netclass_patterns": [
       {
         "netclass": "AFE",
@@ -642,6 +564,130 @@
       {
         "netclass": "SPI",
         "pattern": "Net-(U3-CLK*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+2V5"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+5V_PRI"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "-2V5"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "-5V"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/POWER_SUPPLY/5V_L1"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/POWER_SUPPLY/5V_REG"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "GND_PRI"
+      },
+      {
+        "netclass": "PRI",
+        "pattern": "+5V_PRI"
+      },
+      {
+        "netclass": "PRI",
+        "pattern": "/USBC/D+"
+      },
+      {
+        "netclass": "PRI",
+        "pattern": "/USBC/D-"
+      },
+      {
+        "netclass": "PRI",
+        "pattern": "/USBC/UD+"
+      },
+      {
+        "netclass": "PRI",
+        "pattern": "/USBC/UD-"
+      },
+      {
+        "netclass": "PRI",
+        "pattern": "/USBC/VDD1_ISO1"
+      },
+      {
+        "netclass": "PRI",
+        "pattern": "GND_PRI"
+      },
+      {
+        "netclass": "PRI",
+        "pattern": "Net-(J1-CC1)"
+      },
+      {
+        "netclass": "PRI",
+        "pattern": "Net-(J1-CC2)"
+      },
+      {
+        "netclass": "PRI",
+        "pattern": "Net-(U9-UD+)"
+      },
+      {
+        "netclass": "PRI",
+        "pattern": "Net-(U9-UD-)"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/USBC/D+"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/USBC/D-"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/USBC/UD+"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/USBC/UD-"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "Net-(U9-DD+)"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "Net-(U9-DD-)"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_OTG_FS_DM"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_OTG_FS_DP"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "Net-(U9-UD+)"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "Net-(U9-UD-)"
       }
     ]
   },
