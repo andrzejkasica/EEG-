@@ -39,6 +39,7 @@
   - **Only exceptions**, both at U7:
     - U7's own pads (2↔4): clearance ≥ 3.4 mm. Creepage there is restored to ≥ 6 mm by the slot.
     - Tracks inside the `U7_ESCAPE` rule area against U7 pads: clearance ≥ 4.8 mm (tracks only; vias and zones stay at 6 mm).
+    - **Amendment 2026-11-25 (user decision, option A):** `U7_ESCAPE` also covers a strip x 116.9–117.6, y 138.2–142.7 (L-shape). U7.2 has no straight escape because pin 1 (+5V_PRI) sits 1.04 mm west of it, so its `GND_PRI` track runs west to x = 117.2 and north to y = 138.4. There it is 5.4 mm (not 6 mm) from U7.4; creepage stays > 6 mm because the path goes around the slot.
   - No zone, track, via or Y-capacitor may cross x = 118…124.
 - **Netclass `PRI`:** exactly these 11 nets:
   - `+5V_PRI`, `GND_PRI`

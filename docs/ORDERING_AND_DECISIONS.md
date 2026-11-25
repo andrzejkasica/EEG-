@@ -129,3 +129,6 @@ Order spares of the small parts: at least 2 extra of U10–U12 and Y1.
 3. **VCAP1 (TP7):** confirm it passes 1.1 V before the firmware issues RESET to the ADS1299.
 4. **HSE:** confirm HSERDY sets within the firmware timeout across the operating temperature range.
 5. **USB:** check enumeration at full speed through the isolator, on several hosts and cables.
+
+### 4.3a U7.2 escape (Task 4.3, 2026-11-25)
+Decision: extend the `U7_ESCAPE` rule area north (strip x 116.9–117.6, y 138.2–142.7) so the `GND_PRI` escape track from U7.2 may run 5.4 mm (instead of 6 mm) from U7.4 for about 3.6 mm. Reason: pin 1 blocks a westward escape and the fills are carved 6 mm from the opposite pad. Creepage stays above 6 mm around the slot. Rated isolation of IF0505S-2WR3 and ADuM3160 is far above the 5 V rails.
