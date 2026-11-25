@@ -18,6 +18,7 @@ for r,f in F.items():
     for p in f['pads']:
         x=X+p['x']*c+p['y']*s;y=Y-p['x']*s+p['y']*c;tt=math.radians(p['r']+a)
         hw=abs(p['w']*math.cos(tt))/2+abs(p['h']*math.sin(tt))/2;hh=abs(p['w']*math.sin(tt))/2+abs(p['h']*math.cos(tt))/2
+        if r.startswith('JP'):hw+=0.4;hh+=0.4   # solder-jumper pads are custom shapes wider than their size field
         pads.append(dict(ref=r,n=p['n'],k=p['k'],net=p['net'],x=x,y=y,hw=hw,hh=hh))
 nid={n:i+1 for i,n in enumerate(sorted({p['net'] for p in pads if p['net']}))}
 # existing vias / segments
@@ -125,6 +126,15 @@ def core(q):
     if hw<0 or hh<0:return [cell(q['x'],q['y'])]
     i1,j1=cell(q['x']-hw,q['y']-hh);i2,j2=cell(q['x']+hw,q['y']+hh)
     cs=[(i,j) for i in range(i1,i2+1) for j in range(j1,j2+1) if abs(X0+i*G-q['x'])<=hw and abs(Y0+j*G-q['y'])<=hh]
+    def okc(c):
+        x=X0+c[0]*G;y=Y0+c[1]*G
+        for o in pads:
+            if o is q or o['net']==q['net'] or o['k']!='smd' and False:continue
+            if abs(o['x']-q['x'])>3 or abs(o['y']-q['y'])>3:continue
+            d=math.hypot(max(abs(x-o['x'])-o['hw'],0),max(abs(y-o['y'])-o['hh'],0))
+            if d<rc(o['net'])+TW['default']/2-1e-6:return False
+        return True
+    cs=[c for c in cs if okc(c)]
     return cs or [cell(q['x'],q['y'])]
 def pad_cells(q):
     i1,j1=cell(q['x']-q['hw'],q['y']-q['hh']);i2,j2=cell(q['x']+q['hw'],q['y']+q['hh'])
