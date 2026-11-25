@@ -25,7 +25,11 @@ vias=[(float(a),float(b),int(n)) for a,b,n in re.findall(r'\(via\n\t\t\(at ([\d.
 inv={v:k for k,v in code.items()}
 SEGS=[(float(a),float(b),float(c_),float(d),float(w),l,inv[int(n)]) for a,b,c_,d,w,l,n in re.findall(r'\(segment\n\t\t\(start ([\d.-]+) ([\d.-]+)\)\n\t\t\(end ([\d.-]+) ([\d.-]+)\)\n\t\t\(width ([\d.]+)\)\n\t\t\(layer "([^"]+)"\)\n\t\t\(net (\d+)\)',t)]
 POWERSET={'+5V','+5V_PRI','/POWER_SUPPLY/5V_REG','/POWER_SUPPLY/5V_L1','+3V3','+2V5','-2V5','-5V','GND','GND_PRI'}
-def rc(net):return max(CLR,0.2) if net in POWERSET else CLR
+HC=0.4   # via centre to copper edge: hole clearance 0.25 + drill radius 0.15
+def rc(net):
+    if net in POWERSET:return 0.2
+    if net and net.startswith('/ANALOG_IN/'):return CLR
+    return max(CLR,0.15)
 def cell(x,y):return int(round((x-X0)/G)),int(round((y-Y0)/G))
 def paint(arr,x1,y1,x2,y2,net):
     i1,j1=max(0,int(math.floor((x1-X0)/G+.5))),max(0,int(math.floor((y1-Y0)/G+.5)))
@@ -41,7 +45,7 @@ def build(extra=()):
         n=nid.get(q['net'],-1 if q['net'] else 0) if q['net'] else -1  # no-net pad blocks all
         for L in ((0,) if q['k']=='smd' else (0,1)):
             c_=rc(q['net']) if q['net'] else CLR
-            for kd,r in ((0,c_+TW['default']/2),(1,c_+VS/2)):
+            for kd,r in ((0,c_+TW['default']/2),(1,max(c_+VS/2,HC))):
                 paint(A[L][kd],q['x']-q['hw']-r,q['y']-q['hh']-r,q['x']+q['hw']+r,q['y']+q['hh']+r,n)
     for x,y,n in vias:
         nn=nid.get(inv[n],-1)
@@ -53,7 +57,7 @@ def build(extra=()):
         L=0 if sl=='F.Cu' else 1;nn=nid.get(snet,-1);m=max(2,int(math.dist((sx1,sy1),(sx2,sy2))/0.05))
         for q in range(m+1):
             x=sx1+(sx2-sx1)*q/m;y=sy1+(sy2-sy1)*q/m
-            c_=rc(snet);r0=c_+TW['default']/2+sw/2;r1=c_+VS/2+sw/2
+            c_=rc(snet);r0=c_+TW['default']/2+sw/2;r1=max(c_+VS/2+sw/2,HC+sw/2)
             paint(A[L][0],x-r0,y-r0,x+r0,y+r0,nn);paint(A[L][1],x-r1,y-r1,x+r1,y+r1,nn)
     for (x1,y1,x2,y2,layers) in extra:   # hard keepouts
         for L in layers:
@@ -63,6 +67,12 @@ keep=[(117.9,100,124.1,160,(0,1)),(113.4,147.0,133.9,149.8,(0,)) ]
 for hx,hy in ((104,104),(176,104),(104,156),(176,156)):keep.append((hx-4,hy-4,hx+4,hy+4,(0,1)))
 keep+=[(99,99,180.8,100.7,(0,1)),(99,159.3,180.8,161,(0,1)),(99,99,100.7,161,(0,1)),(179.3,99,181,161,(0,1))]
 A=build(keep)
+NOVIA=np.zeros((W,H),bool)
+for q in pads:
+    if q['k']=='smd':
+        r=VS/2+0.05
+        i1,j1=max(0,int((q['x']-q['hw']-r-X0)/G)),max(0,int((q['y']-q['hh']-r-Y0)/G));i2,j2=min(W,int((q['x']+q['hw']+r-X0)/G)+2),min(H,int((q['y']+q['hh']+r-Y0)/G)+2)
+        NOVIA[i1:i2,j1:j2]=True
 d=json.load(open(drcf));need=[]
 for u in d['unconnected_items']:
     it=u['items']
@@ -105,7 +115,7 @@ def astar(net,src_cells,dst_cells,n):
                 best[kk]=c;heapq.heappush(open_,(c+0.9*math.hypot(a-ci,b-cj),a,b,L,k))
         # via
         o=A[0][1][i,j];o2=A[1][1][i,j]
-        if not FONLY and o in(0,n) and o2 in(0,n):
+        if not FONLY and not NOVIA[i,j] and o in(0,n) and o2 in(0,n):
             kk=(i,j,1-L);c=g+VCOST
             if kk not in par and c<best.get(kk,1e18):
                 best[kk]=c;heapq.heappush(open_,(c+0.9*math.hypot(i-ci,j-cj),i,j,1-L,k))
@@ -148,7 +158,7 @@ for net,(p1,p2) in need:
         for q in range(m+1):
             x=s0[0]+(s1[0]-s0[0])*q/m;y=s0[1]+(s1[1]-s0[1])*q/m
             paint(A[L][0],x-CLR-TW['default'],y-CLR-TW['default'],x+CLR+TW['default'],y+CLR+TW['default'],n)
-            paint(A[L][1],x-CLR-TW['default']/2-VS/2,y-CLR-TW['default']/2-VS/2,x+CLR+TW['default']/2+VS/2,y+CLR+TW['default']/2+VS/2,n)
+            paint(A[L][1],x-max(CLR+TW['default']/2+VS/2,HC+TW['default']/2),y-max(CLR+TW['default']/2+VS/2,HC+TW['default']/2),x+max(CLR+TW['default']/2+VS/2,HC+TW['default']/2),y+max(CLR+TW['default']/2+VS/2,HC+TW['default']/2),n)
     for v in VIA[nv0:]:
         if True:
             for L in (0,1):
