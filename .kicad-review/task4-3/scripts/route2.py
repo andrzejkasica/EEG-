@@ -25,7 +25,7 @@ vias=[(float(a),float(b),int(n)) for a,b,n in re.findall(r'\(via\n\t\t\(at ([\d.
 inv={v:k for k,v in code.items()}
 SEGS=[(float(a),float(b),float(c_),float(d),float(w),l,inv[int(n)]) for a,b,c_,d,w,l,n in re.findall(r'\(segment\n\t\t\(start ([\d.-]+) ([\d.-]+)\)\n\t\t\(end ([\d.-]+) ([\d.-]+)\)\n\t\t\(width ([\d.]+)\)\n\t\t\(layer "([^"]+)"\)\n\t\t\(net (\d+)\)',t)]
 POWERSET={'+5V','+5V_PRI','/POWER_SUPPLY/5V_REG','/POWER_SUPPLY/5V_L1','+3V3','+2V5','-2V5','-5V','GND','GND_PRI'}
-HC=0.4   # via centre to copper edge: hole clearance 0.25 + drill radius 0.15
+HC=float(os.environ.get('HC','0.4'))   # via centre to copper edge: hole clearance 0.25 + drill radius 0.15
 def rc(net):
     if net in POWERSET:return 0.2
     if net and net.startswith('/ANALOG_IN/'):return CLR
@@ -162,7 +162,8 @@ for net,(p1,p2) in need:
     for v in VIA[nv0:]:
         if True:
             for L in (0,1):
-                paint(A[L][0],v[0]-CLR-TW['default']/2-VS/2,v[1]-CLR-TW['default']/2-VS/2,v[0]+CLR+TW['default']/2+VS/2,v[1]+CLR+TW['default']/2+VS/2,n)
+                rr=max(CLR+TW['default']/2+VS/2,HC+TW['default']/2)
+                paint(A[L][0],v[0]-rr,v[1]-rr,v[0]+rr,v[1]+rr,n)
                 paint(A[L][1],v[0]-CLR-VS,v[1]-CLR-VS,v[0]+CLR+VS,v[1]+CLR+VS,n)
 def sg(s):
     (x1,y1,L),(x2,y2,_),nm=s
