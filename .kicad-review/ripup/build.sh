@@ -1,0 +1,12 @@
+#!/bin/bash
+# build.sh IN OUT NETLIST : strip routing, placement specs, pad nets from netlist, zones, all route specs, unfill
+set -e; R=$(dirname $0); IN=$1; OUT=$2; NET=$3
+cp $IN $OUT
+python3 $R/scripts/strip.py $OUT
+python3 $R/scripts/place.py $OUT $R/place_step1_tweaks.txt
+python3 $R/scripts/place.py $OUT $R/place_step3.txt
+python3 $R/scripts/padnets.py $OUT $NET | tail -1
+python3 $R/scripts/restore_zones.py $OUT $R/../snapshots/pre-ripup-2026-11-28/EEG_Kicad_Project.kicad_pcb
+for f in $R/route_step*.txt; do echo -n "$(basename $f): "; python3 $R/scripts/route.py $OUT $f; done
+python3 $R/scripts/unfill.py $OUT
+python3 -c "import sys;sys.path.insert(0,'$R/scripts');from zonelib import balanced;s=open('$OUT').read();assert balanced(s);import re;print('balanced; footprints',len(re.findall(r'\n\t\(footprint',s)),'zones',len(re.findall(r'\n\t\(zone',s)))"

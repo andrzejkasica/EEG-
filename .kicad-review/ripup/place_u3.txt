@@ -1,0 +1,60 @@
+J4:175.45,120.85,0
+# ---- Analog input lanes: row k y = 120.86 + 2.54*(k-1); J4 odd column x=175.46
+# series R (4.99k): pad1 (E_CHk) east -> rot 180
+R25:172.55,120.85,180
+R26:172.55,123.39,180
+R27:172.55,125.93,180
+R28:172.55,128.47,180
+R29:172.55,131.01,180
+R30:172.55,133.55,180
+R31:172.55,136.09,180
+R32:172.55,138.63,180
+R33:172.55,141.17,180   # E_REF -> SRB1_F
+R35:172.55,143.71,180   # E_BIAS -> BIASOUT
+# C to GND 470p: pad1 on lane (top), pad2 GND below -> rot 270, centre y_k+0.48
+C64:170.95,121.33,270
+C65:170.95,123.87,270
+C66:170.95,126.41,270
+C67:170.95,128.95,270
+C68:170.95,131.49,270
+C69:170.95,134.03,270
+C70:170.95,136.57,270
+C71:170.95,139.11,270
+C72:170.95,141.65,270   # SRB1_F to GND
+# C across inputs 4.7n (CHk - SRB1_F): pad1 on lane (bottom), pad2 above -> rot 90, centre y_k-0.48
+C55:170,120.37,90
+C56:170,122.91,90
+C57:170,125.45,90
+C58:170,127.99,90
+C59:170,130.53,90
+C60:170,133.07,90
+C61:170,135.61,90
+C62:170,138.15,90
+# ESD on bottom, mirrored (U12 bottom row = E_REF level)
+U10:172.6,125.04,90,B,M
+U11:172.6,135.2,90,B,M
+U12:172.6,140.28,270,B,M
+# ---- North of U3 (top): reference / VCAP caps facing their pins, AVSS ends away from chip
+C44:154.35,121.85,90     # VCAP2 (pin 30)
+C43:156.25,121,90    # VCAP1 100u 1206 (pin 28)
+C47:157.65,117.2,90     # VCAP4 (pin 26)
+C42:158.65,121.85,90    # VREFP 100n (pin 24)
+C41:160.4,121.6,90     # VREFP 22u
+# ---- South of U3 (top)
+C46:157.25,138.15,270   # VCAP3 100n (pin 55)
+C45:158.75,138.15,270    # VCAP3 1u
+R34:160.75,137.15,0     # bias feedback 1M (pins 61/63)
+C63:161,138.4,0     # bias feedback 10n
+R13:155.55,137.8,270   # CLKSEL pull-up (pin 52)
+# ---- Bottom side under U3: supply decoupling
+C32:155.4,126.9,180,B  # +2V5-GND 100n (GND left)
+C31:155.4,128.4,180,B  # +2V5-GND 1u
+C33:155.4,129.9,0,B    # GND-AVSS 1u (GND left)
+C34:155.4,131.4,0,B    # GND-AVSS 100n
+C39:155.4,132.9,0,B    # +3V3-GND 100n (+3V3 left)
+C36:158.35,127.5,90,B  # AVDD-AVSS 1u (AVSS top)
+# C35 moved below C74 (see end)
+C37:158.35,132.5,270,B  # AVDD-AVSS 1u (AVSS bottom)
+FID2:178,148.5,0
+C74:160.25,127.6,90,B   # AVDD-AVSS 100n (closest to pins 19-23)
+C35:160.25,130.6,90,B
