@@ -1,0 +1,4 @@
+# primary USB: U8 outputs face north (UD- NW, UD+ NE) so the pair runs to R21/R22 on F.Cu with no crossing
+U8:112.95,127.8,90
+R7:110.0,127.2,0           # 0.2 mm west, clear of U8 courtyard
+C73:127.05,139.3,180        # 0.15 mm east: C73 GND via 0.25 mm from the pad and still clear of the isolation rule

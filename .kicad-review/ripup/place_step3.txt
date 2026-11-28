@@ -9,11 +9,11 @@ R12:149.2,130.75,180       # GPIO1 pull-down, top pocket (pad1 east)
 R17:149.6,122.5,0,B        # RESET
 R16:149,123.7,0,B          # START
 R15:145.4,124.9,0,B          # CS pull-up (+3V3 via east)
-R38:146.9,126.1,0,B        # SCK
+R38:147.35,126.1,0,B        # SCK
 TP6:145.9,127.6,0,B        # SCK test point
 R14:149.45,128.25,180,B    # CLK pull-down
 R39:147.5,119.6,90,B       # MOSI pull-down (at MOSI hop)
 R40:142.9,123,180,B        # MISO pull-down (at MISO hop)
-R11:148.55,134,270,B       # GPIO2
-R10:149.75,134,270,B       # GPIO3
-R9:150.95,134,270,B        # GPIO4
+R11:148.55,134.2,270,B       # GPIO2
+R10:149.75,134.2,270,B       # GPIO3
+R9:150.95,134.2,270,B        # GPIO4
