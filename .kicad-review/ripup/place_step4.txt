@@ -1,0 +1,6 @@
+# north-east: I2C pull-ups beside their risers, test points out of the ribbon
+R36:155.88,106,180      # SCL pull-up: pad2 (SCL) on the J5.3 riser, pad1 (+3V3) on the spine x 156.55
+R37:157.22,107.6,0      # SDA pull-up: pad2 (SDA) on the J5.4 riser
+TP1:150.2,106.3,0       # +3V3, stub from J5.1
+TP4:146.48,106.1,0      # GND, stub from J2.3
+C9:145.9,117.25,0       # VCAP_1 cap 0.5 mm east to clear the C5 GND track
