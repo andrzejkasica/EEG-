@@ -32,3 +32,7 @@ hardware/**/#auto_saved_files#
 # manifest.json is tracked; all datasheet PDFs stay local (not in git).
 docs/datasheets/*.pdf
 docs/datasheets/manifest.tmp
+
+# Reference designs (TI SLAU443, OpenBCI Cyton): third-party files stay local; README.md is tracked
+docs/reference_designs/ti_slau443/
+docs/reference_designs/openbci_v3/

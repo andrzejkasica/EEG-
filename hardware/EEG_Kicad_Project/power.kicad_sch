@@ -4812,7 +4812,7 @@
 			)
 		)
 		(property "Value" "-5V"
-			(at 100.838 161.544 0)
+			(at 103.378 166.624 0)
 			(effects
 				(font
 					(size 1.27 1.27)

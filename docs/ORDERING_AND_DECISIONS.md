@@ -132,3 +132,32 @@ Order spares of the small parts: at least 2 extra of U10–U12 and Y1.
 
 ### 4.3a U7.2 escape (Task 4.3, 2026-11-25)
 Decision: extend the `U7_ESCAPE` rule area north (strip x 116.9–117.6, y 138.2–142.7) so the `GND_PRI` escape track from U7.2 may run 5.4 mm (instead of 6 mm) from U7.4 for about 3.6 mm. Reason: pin 1 blocks a westward escape and the fills are carved 6 mm from the opposite pad. Creepage stays above 6 mm around the slot. Rated isolation of IF0505S-2WR3 and ADuM3160 is far above the 5 V rails.
+
+### 4.4 Re-layout around the ADS1299 (2026-11-28)
+Reviewed against the ADS1299 datasheet (§11, §12) and two reference designs in `docs/reference_designs` (TI ADS1299EEG-FE SLAU443B, OpenBCI Cyton).
+- **J4 is now a 2×10 header** (`PinHeader_2x10_P2.54mm_Vertical`). Odd pins 1–15 = CH1–CH8, 17 = REF, 19 = BIAS; all even pins = GND, which matches TI J6's GND-interleaved connector and gives cable shields a return. MPN/LCSC still to source: the old 1×10 part numbers were removed.
+- **Supply decoupling caps sit on the bottom, directly under U3**, as both reference designs do: C31–C37 and C39. ESD parts U10–U12 are also on the bottom, next to the J4 pads. **These 11 parts are hand-soldered by the user.** Exclude them from the JLC assembly order and CPL, or order bottom-side assembly.
+- **On top, without vias:** the VCAP1, VCAP2, VCAP4 and VREFP caps face their pins on the north side. The VCAP3 caps, the bias feedback parts and the CLKSEL resistor are on the south side.
+- **In2 under U3 is one solid AVSS (−2V5) area** (x 152–164.9, y 116.5–143). +2V5 under the chip is fed from a B.Cu pour (`B_U3_2V5`). The input section east of x 164.9 has GND on both inner layers.
+- **Input lanes:** one lane per J4 row, 2.54 mm pitch. Each runs J4 → R (4.99 kΩ) → C to GND (470 pF) → C to SRB1 (4.7 nF), then fans in at 45° to the U3 pins. SRB1_F is collected on a B.Cu bus at x = 170.
+- All copper (tracks and vias) was ripped up for a clean re-route. The snapshot from before the rip-up is in `.kicad-review/snapshots/pre-ripup-2026-11-28/`, and the scripts are in `.kicad-review/ripup/scripts`.
+
+### 4.5 STM32 pin remap and SPI-area layout (2026-11-28, user-approved)
+Reason: with the old pin assignment, the J2/J5 header lines and the ADS control lines crossed the SPI bundle, which forced many layer changes. The remap makes the U1→U3 bundle a single top-layer ribbon.
+- **ADS1299:** PWDN PB12→**PB2** (BOOT1, held low by R18). CS PA4→**PC4**. DRDY PC4→**PA3**. RESET PB1, START PB0 and SPI1 PA5/6/7 are unchanged.
+- **J2 (debug UART):** USART3 PB10/PC5 → **USART1 PA9 TX / PA10 RX**. **J2.1 = RX, J2.2 = TX** (swapped).
+- **J5:** I2C1 PB6/PB7 → **I2C3 PA8 SCL / PC9 SDA**. USART2 PA2/PA3 → **USART6 PC6 TX / PC7 RX**, with **J5.5 = RX and J5.6 = TX** (swapped). PA0_WKUP is unchanged.
+- **Firmware and CubeMX (`hardware/MX_Files/MX_Files.ioc`, `firmware/`) still use the old pins and must be updated.** `docs/firmware/ads1299-power-up.md` is already updated.
+- **SPI routing:**
+  - MOSI and MISO hop to the bottom layer at U1 and come back up at U3 (4 vias). STM32 SPI1 has MISO between MOSI and SCK, while the ADS1299 has SCK between MOSI and MISO, so one crossing is unavoidable.
+  - Pull resistors are kept. R15–R17, R38 and R14 form a via ladder on the bottom side. R39 and R40 sit at the MOSI/MISO hops. R18 and R12 are on top.
+  - R9–R11 (GPIO2–4) are separate resistors on the bottom side, at 1 via each.
+  - Bottom-side hand-solder list is now: C31–C37, C39, C74, U10–U12, R9–R11, R14–R17, R38–R40, TP6.
+- **SPI reference planes (A″, 2026-11-28):**
+  - In2 under the SPI area is GND (zone `In2_SPI_GND`, x 142.85–151.95, y 118.75–132.25, priority 3). The bottom-layer MOSI/MISO tracks therefore run over GND, not +3V3.
+  - Non-GND via holes are kept ≥1.0 mm from the SCK/MOSI/MISO centrelines. There are two exceptions:
+    - At the U1 pin escape, the MISO hop is 0.5 mm from SCK and MOSI, which is unavoidable at a 0.5 mm pin pitch.
+    - The CS pull via is 0.9 mm from SCK.
+  - A GND stitching via sits next to MOSI's U3-side hop.
+  - The R15 CS pull-up is fed +3V3 by a bottom-layer track to a via outside the corridor.
+  - C4 is routed straight to U1 pins 19 and 18.
