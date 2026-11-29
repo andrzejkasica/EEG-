@@ -19,18 +19,17 @@ For JLCPCB most of these become order-form options; keep this file as the record
 ## Draft notes
 1. Fabricate per IPC-6012 Class 2; IPC-A-600 Class 2 acceptance.
 2. Material: FR-4, IPC-4101 /99 or /124 (Tg ≥ 150 °C, Td ≥ 325 °C), lead-free compatible, UL 94 V-0
-   (JLC04161H-7628 standard material). **[DECIDE]** keep JLC standard or request Tg 170 (/126, /129); not needed for a 4 L 1.6 mm board.
+   (JLC04161H-7628 standard material). **DECIDED 2026-11-29:** JLC standard material.
 3. Thickness 1.60 mm ± 10 %.
 4. 4 layers, stackup JLC04161H-7628 (order F, In1, In2, B as above).
 5. Copper: outer 1 oz finished, inner 0.5 oz (stackup default).
 6. Impedance: 90 Ω ± 10 % differential, L1 referenced to In1, nets USB D±/UD±/USB_OTG_FS_DP/DM.
-   Fab may adjust width/gap. **[DECIDE]** order JLC impedance control (needed only if you want it guaranteed;
-   USB full-speed tolerates the uncontrolled value). Confirm 0.28/0.20 mm in the JLC calculator either way.
+   Fab may adjust width/gap. **DECIDED 2026-11-29:** no impedance control (USB is full speed only).
+   Pair length mismatch checked: primary path ~0.7 mm, secondary ~0.9 mm (≈5 ps vs an 83 ns bit), no tuning needed.
 7. Minimum trace/space 0.1/0.1 mm as designed.
 8. Finished holes per drill file; PTH ± 0.075 mm, NPTH ± 0.05 mm; vias: plating integrity only.
 9. Via treatment: tented/plugged and covered (IPC-4761 Type IV or the fab's "tented vias" option) for all vias.
-   One via sits in an SMD pad (C42.1, VREFP, added 2026-11-26) and two older vias touch C31.1/C34.2 pads:
-   **[DECIDE]** order via filling ("epoxy filled + capped", Type VII) or accept plugged vias there (small paste loss on 0603 pads, low risk).
+   **DECIDED 2026-11-29:** standard tented vias. After the re-route no via sits in or touches an SMD pad (vias kept ≥0.15 mm from pads, target 0.2 mm).
 10. Solder mask: LPI green, both sides, ENIG compatible.
 11. Silkscreen: white, both sides (bottom carries "EEG ADS1299 8CH REV A 2026-11", mirrored).
 12. Surface finish: **ENIG** recommended (U1 LQFP-64 and U3 TQFP-64 at 0.5 mm pitch; HASL crowns pads). **[DECIDE]** ENIG vs LF-HASL (cost).
@@ -41,6 +40,6 @@ For JLCPCB most of these become order-form options; keep this file as the record
 17. No added copper/thieving inside the board outline without approval.
 
 ## Open layout items that affect fab (from the review, 2026-11-26)
-- C1: 88 vias with 0.10 mm ring (0.5/0.3). Within JLC multilayer capability (verify on the current capability page); upsize to 0.6 mm where space allows if you want ≥ 0.125 mm.
+- C1: 97 vias with 0.10 mm ring (0.5/0.3), 42 at 0.6/0.3 (count 2026-11-29). Within JLC multilayer capability (verify on the current capability page); upsize to 0.6 mm where space allows if you want ≥ 0.125 mm.
 - Zone refill (B) and save before Gerber export; check Gerbers in a viewer (stale fills are a common release error).
 - Assembly package (BOM/CPL/assembly drawing) still to do: see pcb-dfa-assembly; consigned parts U2, U6, U10–U12, Y1 per docs/ORDERING_AND_DECISIONS.md.
