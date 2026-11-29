@@ -10,7 +10,7 @@ The hardware the firmware relies on:
 - **Supplies:** DVDD = +3V3 is final about 1 ms after the isolated +5V. AVDD/AVSS = ±2.5 V reach 99 % at about 125 ms and 184 ms, because of the large NR caps C24/C25 (kept for low noise). These times are estimates, so measure them at bring-up.
 - **VCAP1 has a 100 µF cap (C43).** Its charge to 1.1 V is estimated at 1.5–2.4 s. A test point is planned on VCAP1 so this can be measured.
 
-## STM32 pin map (remapped 2026-11-28, matches the KiCad schematic and `hardware/MX_Files/MX_Files.ioc`)
+## STM32 pin map (remapped 2026-11-28, matches the KiCad schematic and `firmware/firmware.ioc`)
 
 | Function | Pin | Mode / AF | Notes |
 |---|---|---|---|
