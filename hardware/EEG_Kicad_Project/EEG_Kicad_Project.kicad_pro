@@ -52,7 +52,32 @@
         }
       },
       "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "lib_footprint_mismatch|103965000|130000000|9844725c-0e72-478c-92a8-9da756f5f4ae|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "lib_footprint_mismatch|145900000|127600000|c1a429ea-4c20-4214-baef-aded84cb64ef|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "lib_footprint_mismatch|172552500|125040000|996036ec-652e-4aac-9a21-18cb01de1df8|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "lib_footprint_mismatch|172552500|135200000|2b53f156-61f4-4e63-af54-6be32e5818d9|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "lib_footprint_mismatch|172647500|140280000|63f081e0-d5da-4ad4-84bd-bb52ed3a33c0|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "silk_edge_clearance|120500000|140715000|cb785802-f59e-4b7d-8475-cc537114465d|2ccb7d8d-a744-49ea-aab7-cbf9b04b7676",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },
