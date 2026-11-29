@@ -9,6 +9,7 @@ for f in $R/place_step[4-9].txt; do [ -f $f ] && python3 $R/scripts/place.py $OU
 python3 $R/scripts/padnets.py $OUT $NET | tail -1
 python3 $R/scripts/restore_zones.py $OUT $R/../snapshots/pre-ripup-2026-11-28/EEG_Kicad_Project.kicad_pcb
 for f in $R/route_step*.txt; do echo -n "$(basename $f): "; python3 $R/scripts/route.py $OUT $f; done
+python3 $R/scripts/tp_silk.py $OUT
 python3 $R/scripts/unfill.py $OUT
 python3 -c "import sys;sys.path.insert(0,'$R/scripts');from zonelib import balanced;s=open('$OUT').read();assert balanced(s);import re;print('balanced; footprints',len(re.findall(r'\n\t\(footprint',s)),'zones',len(re.findall(r'\n\t\(zone',s)))"
 # optional: LABELS=1 re-places F.SilkS reference labels (needs kicad-cli; run from the repo root)
