@@ -3292,10 +3292,6 @@
 		(uuid "fa0fee2d-e98b-4328-a002-33b4f144f0ad")
 	)
 	(no_connect
-		(at 207.01 52.07)
-		(uuid "275ca6f4-b41a-41c9-997e-e9763ccd1266")
-	)
-	(no_connect
 		(at 204.47 123.19)
 		(uuid "3fe075f3-61c3-44f6-9ebe-8ab43003472d")
 	)
@@ -4012,6 +4008,16 @@
 			(justify right bottom)
 		)
 		(uuid "25f89d06-ab97-4a35-aa89-c9e257f194ee")
+	)
+	(label "E_BIAS"
+		(at 207.01 52.07 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ee36848d-57c0-4c7d-92d9-ec0e1b845fa2")
 	)
 	(label "BIASOUT"
 		(at 240.03 35.56 0)

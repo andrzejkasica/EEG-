@@ -111,6 +111,7 @@ Order spares of the small parts: at least 2 extra of U10–U12 and Y1.
 ### 2.4 Analog front end (Step 3)
 - **Electrode inputs:** 4.99 kΩ series resistors plus 4.7 nF C0G to SRB1_F, with TPD4E1B06 ESD protection.
 - **Shared reference:** IN1N–IN8N are tied to SRB1.
+- **BIASIN (U3.62) is tied to the bias electrode E_BIAS** (electrode side of R35, so the 100 kΩ patient-current limit stays in every path; added 2026-11-29). It lets firmware measure the bias electrode on a channel (CONFIG3.BIAS_MEAS = 1, CHnSET.MUX = 010) and reroute the bias drive to another electrode if the bias electrode falls off (MUX = 110/111). Leave BIAS_MEAS = 0 and avoid those MUX codes in normal use.
 - **BIAS drive:** 1 MΩ with 10 nF in feedback, and 100 kΩ in series.
 - **C41 VREFP: 22 µF.** The datasheet gives a 10 µF minimum and no maximum; 22 µF keeps at least 10 µF effective at 4.5 V bias. After enabling the reference, firmware waits about 300 ms.
 - **C43 VCAP1: 100 µF**, with τ about 1 s. Firmware must wait until VCAP1 > 1.1 V before RESET; TP7 is there to measure it. See `docs/firmware/ads1299-power-up.md`.
@@ -160,7 +161,7 @@ Reason: with the old pin assignment, the J2/J5 header lines and the ADS control 
 - **ADS1299:** PWDN PB12→**PB2** (BOOT1, held low by R18). CS PA4→**PC4**. DRDY PC4→**PA3**. RESET PB1, START PB0 and SPI1 PA5/6/7 are unchanged.
 - **J2 (debug UART):** USART3 PB10/PC5 → **USART1 PA9 TX / PA10 RX**. **J2.1 = RX, J2.2 = TX** (swapped).
 - **J5:** I2C1 PB6/PB7 → **I2C3 PA8 SCL / PC9 SDA**. USART2 PA2/PA3 → **USART6 PC6 TX / PC7 RX**, with **J5.5 = RX and J5.6 = TX** (swapped). PA0_WKUP is unchanged.
-- **Firmware and CubeMX (`hardware/MX_Files/MX_Files.ioc`, `firmware/`) still use the old pins and must be updated.** `docs/firmware/ads1299-power-up.md` is already updated.
+- **Firmware and CubeMX updated 2026-11-29:** `firmware/firmware.ioc` (the only .ioc; the old `hardware/MX_Files` copy and the empty `firmware/Stm32Project` template were removed) uses the new pins; code regenerated into `firmware/` (STM32CubeIDE project, FW_F4 1.28.3). Added: SWD on PA13/PA14, HAL timebase on TIM6 (SysTick left to FreeRTOS), SPI1 TX DMA (DMA2 Stream3; HAL needs it for master RX DMA). `docs/firmware/ads1299-power-up.md` is already updated.
 - **SPI routing:**
   - MOSI and MISO hop to the bottom layer at U1 and come back up at U3 (4 vias). STM32 SPI1 has MISO between MOSI and SCK, while the ADS1299 has SCK between MOSI and MISO, so one crossing is unavoidable.
   - Pull resistors are kept. R15–R17, R38 and R14 form a via ladder on the bottom side. R39 and R40 sit at the MOSI/MISO hops. R18 and R12 are on top.
