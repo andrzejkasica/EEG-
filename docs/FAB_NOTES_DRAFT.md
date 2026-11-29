@@ -38,6 +38,7 @@ For JLCPCB most of these become order-form options; keep this file as the record
 15. 100 % bare-board electrical test (JLC default for multilayer).
 16. Fab marking (order number) only on the bottom side away from text and pads ("specify location" option), or none.
 17. No added copper/thieving inside the board outline without approval.
+18. Assembly (2026-11-29): JLC **Economic** PCBA, top side, SMD only (98 parts). Everything else is hand-soldered; see `docs/ORDERING_AND_DECISIONS.md` 1.0 and `hardware/fab/`.
 
 ## Open layout items that affect fab (from the review, 2026-11-26)
 - C1: 97 vias with 0.10 mm ring (0.5/0.3), 42 at 0.6/0.3 (count 2026-11-29). Within JLC multilayer capability (verify on the current capability page); upsize to 0.6 mm where space allows if you want ≥ 0.125 mm.

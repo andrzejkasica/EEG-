@@ -15200,7 +15200,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/5cf2ba4e2f88a55d9b784cbce2ed47a0.pdf?productCode=C7501280"
 			(at 27.94 63.5 0)
 			(effects
 				(font
@@ -15218,7 +15218,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C7501280"
 			(at 27.94 63.5 0)
 			(effects
 				(font
@@ -15227,7 +15227,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD 2x10 2.54mm vertical male header"
+		(property "MPN" "ZX-PZ2.54-2-10PZZ"
 			(at 27.94 63.5 0)
 			(effects
 				(font
@@ -15236,7 +15236,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Megastar"
 			(at 27.94 63.5 0)
 			(effects
 				(font

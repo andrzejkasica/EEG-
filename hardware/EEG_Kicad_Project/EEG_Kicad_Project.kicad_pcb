@@ -3597,7 +3597,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/f561434f78d3b0bc4bb578492d55b729.pdf?productCode=C159064"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C270625"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3634,7 +3634,7 @@
 				)
 			)
 		)
-		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey"
+		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). C159064 Ralec out of stock 2026-11-29; UNI-ROYAL C270625 used"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3647,7 +3647,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C159064"
+		(property "LCSC" "C270625"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3660,7 +3660,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Ralec"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3673,7 +3673,7 @@
 				)
 			)
 		)
-		(property "MPN" "RTT0224R0FTH"
+		(property "MPN" "0402WGF240JTCE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10622,7 +10622,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/5cf2ba4e2f88a55d9b784cbce2ed47a0.pdf?productCode=C7501280"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10646,7 +10646,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C7501280"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10659,7 +10659,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD 2x10 2.54mm vertical male header"
+		(property "MPN" "ZX-PZ2.54-2-10PZZ"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10672,7 +10672,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Megastar"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13718,7 +13718,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/f561434f78d3b0bc4bb578492d55b729.pdf?productCode=C159064"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C270625"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13755,7 +13755,7 @@
 				)
 			)
 		)
-		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey"
+		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). C159064 Ralec out of stock 2026-11-29; UNI-ROYAL C270625 used"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13768,7 +13768,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C159064"
+		(property "LCSC" "C270625"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13781,7 +13781,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Ralec"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13794,7 +13794,7 @@
 				)
 			)
 		)
-		(property "MPN" "RTT0224R0FTH"
+		(property "MPN" "0402WGF240JTCE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15349,7 +15349,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/f561434f78d3b0bc4bb578492d55b729.pdf?productCode=C159064"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C270625"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15386,7 +15386,7 @@
 				)
 			)
 		)
-		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey"
+		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). C159064 Ralec out of stock 2026-11-29; UNI-ROYAL C270625 used"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15399,7 +15399,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C159064"
+		(property "LCSC" "C270625"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15412,7 +15412,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Ralec"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15425,7 +15425,7 @@
 				)
 			)
 		)
-		(property "MPN" "RTT0224R0FTH"
+		(property "MPN" "0402WGF240JTCE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20013,7 +20013,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/f561434f78d3b0bc4bb578492d55b729.pdf?productCode=C159064"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C270625"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20050,7 +20050,7 @@
 				)
 			)
 		)
-		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey"
+		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). C159064 Ralec out of stock 2026-11-29; UNI-ROYAL C270625 used"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20063,7 +20063,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C159064"
+		(property "LCSC" "C270625"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20076,7 +20076,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Ralec"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20089,7 +20089,7 @@
 				)
 			)
 		)
-		(property "MPN" "RTT0224R0FTH"
+		(property "MPN" "0402WGF240JTCE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")

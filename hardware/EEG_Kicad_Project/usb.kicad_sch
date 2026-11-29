@@ -3748,7 +3748,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/f561434f78d3b0bc4bb578492d55b729.pdf?productCode=C159064"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C270625"
 			(at 201.93 50.8 0)
 			(effects
 				(font
@@ -3775,7 +3775,7 @@
 				(hide yes)
 			)
 		)
-		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey"
+		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). C159064 Ralec out of stock 2026-11-29; UNI-ROYAL C270625 used"
 			(at 0 0 0)
 			(effects
 				(font
@@ -3784,7 +3784,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C159064"
+		(property "LCSC" "C270625"
 			(at 0 0 0)
 			(effects
 				(font
@@ -3793,7 +3793,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Ralec"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(effects
 				(font
@@ -3802,7 +3802,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RTT0224R0FTH"
+		(property "MPN" "0402WGF240JTCE"
 			(at 0 0 0)
 			(effects
 				(font
@@ -4582,7 +4582,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/f561434f78d3b0bc4bb578492d55b729.pdf?productCode=C159064"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C270625"
 			(at 250.19 50.8 0)
 			(effects
 				(font
@@ -4609,7 +4609,7 @@
 				(hide yes)
 			)
 		)
-		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey"
+		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). C159064 Ralec out of stock 2026-11-29; UNI-ROYAL C270625 used"
 			(at 0 0 0)
 			(effects
 				(font
@@ -4618,7 +4618,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C159064"
+		(property "LCSC" "C270625"
 			(at 0 0 0)
 			(effects
 				(font
@@ -4627,7 +4627,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Ralec"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(effects
 				(font
@@ -4636,7 +4636,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RTT0224R0FTH"
+		(property "MPN" "0402WGF240JTCE"
 			(at 0 0 0)
 			(effects
 				(font
@@ -5301,7 +5301,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/f561434f78d3b0bc4bb578492d55b729.pdf?productCode=C159064"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C270625"
 			(at 205.74 50.8 0)
 			(effects
 				(font
@@ -5328,7 +5328,7 @@
 				(hide yes)
 			)
 		)
-		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey"
+		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). C159064 Ralec out of stock 2026-11-29; UNI-ROYAL C270625 used"
 			(at 0 0 0)
 			(effects
 				(font
@@ -5337,7 +5337,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C159064"
+		(property "LCSC" "C270625"
 			(at 0 0 0)
 			(effects
 				(font
@@ -5346,7 +5346,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Ralec"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(effects
 				(font
@@ -5355,7 +5355,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RTT0224R0FTH"
+		(property "MPN" "0402WGF240JTCE"
 			(at 0 0 0)
 			(effects
 				(font
@@ -6098,7 +6098,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/f561434f78d3b0bc4bb578492d55b729.pdf?productCode=C159064"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C270625"
 			(at 245.11 50.8 0)
 			(effects
 				(font
@@ -6125,7 +6125,7 @@
 				(hide yes)
 			)
 		)
-		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). LCSC stock low (97 on 2026-11-18); fallback DigiKey"
+		(property "BOM Comments" "Must be 24R 1% (ADuM3160 p.12). C159064 Ralec out of stock 2026-11-29; UNI-ROYAL C270625 used"
 			(at 0 0 0)
 			(effects
 				(font
@@ -6134,7 +6134,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C159064"
+		(property "LCSC" "C270625"
 			(at 0 0 0)
 			(effects
 				(font
@@ -6143,7 +6143,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Ralec"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(effects
 				(font
@@ -6152,7 +6152,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RTT0224R0FTH"
+		(property "MPN" "0402WGF240JTCE"
 			(at 0 0 0)
 			(effects
 				(font

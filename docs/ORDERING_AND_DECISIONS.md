@@ -2,13 +2,26 @@
 
 This is the record of what to order where, what must not be substituted, and why the key design choices were made. **Read it before placing any order and before changing a part.**
 
-- **Last updated:** 2026-11-18, at the end of Task 3 (commit `cac1f62` plus the follow-up commit).
+- **Last updated:** 2026-11-29 (fab files and assembly split, section 1.0).
 - **Source of truth for part numbers:** the schematic symbol fields `MPN`, `Manufacturer`, `LCSC` and `BOM Comments`.
 - **Evidence trail:** `.kicad-review/` (rounds 1–7) and `docs/superpowers/plans/2026-11-18-task3-bom-gaps.md`.
 
 ---
 
 ## 1. Ordering
+
+### 1.0 Current split (2026-11-29, supersedes 1.1 where they differ)
+- **JLCPCB Economic PCBA, top side, SMD only.** Files: `hardware/fab/EEG_JLC_BOM.csv` and `EEG_JLC_CPL.csv` (98 parts, 33 lines). Gerbers: `hardware/fab/EEG_gerbers.zip`. Regenerate with `hardware/fab/jlc_bom_cpl.py`.
+- **The user hand-solders the rest:** `hardware/fab/EEG_HAND_SOLDER.csv` (32 parts), i.e.:
+  - U3 ADS1299 (LCSC stock 0 on 2026-11-29: buy at DigiKey/Mouser);
+  - J1 USB4105-GF-A (all USB4105 variants at stock 0 at LCSC: buy at DigiKey/Mouser);
+  - all bottom-side parts (C31–C37, C39, C74, R9–R11, R14–R17, R38–R40, U10–U12);
+  - through-hole parts U7, J2, J3, J4, J5 (Economic PCBA places SMD only);
+  - U2, U6, Y1 (not at LCSC, see 1.1).
+- **Parts to buy yourself:** the LCSC-coded hand-solder parts can go in the same LCSC order (as loose parts); U2, U3, U6, U10–U12, Y1 and J1 come from DigiKey/Mouser.
+- **Part changes on 2026-11-29 (schematic updated):** R21–R24 → UNI-ROYAL 0402WGF240JTCE, LCSC C270625 (Ralec C159064 out of stock; still 24 Ω ±1%). J4 → Megastar ZX-PZ2.54-2-10PZZ, LCSC C7501280 (2×10 straight male, gold).
+- **Before ordering:** check the part rotations in JLC's placement preview (U1, U4, U5, U8, U9, D1–D4, SW1), and choose the surface finish (ENIG or LF-HASL).
+
 
 ### 1.1 Split: JLCPCB assembly vs DigiKey (consigned)
 - **JLCPCB/LCSC** covers 40 of the 44 active BOM lines. They have LCSC codes in the schematic.
@@ -39,7 +52,7 @@ Order spares of the small parts: at least 2 extra of U10–U12 and Y1.
 | C11, C15, C16, C23, C73 | 10 µF, **≥ 16 V (25 V chosen), 0805** | These sit on 5 V-class rails. A 6.3 V/10 V 0603 part loses most of its capacitance at that bias (S6-002). |
 
 ### 1.3 Low-stock and lead-time watch (stock as of 2026-11-18; re-check before ordering)
-- **R21–R24, Ralec C159064:** only 97 at LCSC, about 24 boards' worth. Fallback: buy 24 Ω 1% 0402 at DigiKey and consign.
+- **R21–R24:** Ralec C159064 went to 0; replaced by UNI-ROYAL C270625 (33,600 on 2026-11-29).
 - **U7, C7465212:** about 150 at LCSC.
 - **U3 ADS1299IPAGR, C476817:** about 222 at LCSC, at about $47 each. It is the biggest cost item.
 - **U1 STM32F446RET6, C69336:** about 341.
@@ -135,7 +148,7 @@ Decision: extend the `U7_ESCAPE` rule area north (strip x 116.9–117.6, y 138.2
 
 ### 4.4 Re-layout around the ADS1299 (2026-11-28)
 Reviewed against the ADS1299 datasheet (§11, §12) and two reference designs in `docs/reference_designs` (TI ADS1299EEG-FE SLAU443B, OpenBCI Cyton).
-- **J4 is now a 2×10 header** (`PinHeader_2x10_P2.54mm_Vertical`). Odd pins 1–15 = CH1–CH8, 17 = REF, 19 = BIAS; all even pins = GND, which matches TI J6's GND-interleaved connector and gives cable shields a return. MPN/LCSC still to source: the old 1×10 part numbers were removed.
+- **J4 is now a 2×10 header** (`PinHeader_2x10_P2.54mm_Vertical`). Odd pins 1–15 = CH1–CH8, 17 = REF, 19 = BIAS; all even pins = GND, which matches TI J6's GND-interleaved connector and gives cable shields a return. MPN/LCSC: Megastar ZX-PZ2.54-2-10PZZ, C7501280 (2026-11-29).
 - **Supply decoupling caps sit on the bottom, directly under U3**, as both reference designs do: C31–C37 and C39. ESD parts U10–U12 are also on the bottom, next to the J4 pads. **These 11 parts are hand-soldered by the user.** Exclude them from the JLC assembly order and CPL, or order bottom-side assembly.
 - **On top, without vias:** the VCAP1, VCAP2, VCAP4 and VREFP caps face their pins on the north side. The VCAP3 caps, the bias feedback parts and the CLKSEL resistor are on the south side.
 - **In2 under U3 is one solid AVSS (−2V5) area** (x 152–164.9, y 116.5–143). +2V5 under the chip is fed from a B.Cu pour (`B_U3_2V5`). The input section east of x 164.9 has GND on both inner layers.
