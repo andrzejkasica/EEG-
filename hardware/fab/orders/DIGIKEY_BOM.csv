@@ -4,4 +4,5 @@ Quantity,Manufacturer Part Number,Manufacturer,DigiKey Part Number,Customer Refe
 2,TPS60403DBVR,Texas Instruments,,U2,TPS60403DBVR SOT-23-5,
 2,TPS72325DBVRM3,Texas Instruments,,U6,TPS72325DBVRM3 SOT-23-5,"must be the M3 orderable (TPS72325DBVRM3), not plain DBVR"
 2,7V-8.000MDDQ-T,TXC,887-7V-8.000MDDQ-TCT-ND,Y1,8MHz Crystal_SMD_3225-4Pin_3.2x2.5mm,
+2,USB4105-GF-A,GCT,,J1,USB_C_Receptacle_USB2.0_14P USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,exact USB4105-GF-A (LCSC had ~10 left); -120 variant fits too (1.2 mm stakes)
 1,ADS1299IPAGR,Texas Instruments,,U3,ADS1299 TQFP-64_10x10mm_P0.5mm,ADS1299IPAG (tray) is also fine; only 1 bought (user decision)

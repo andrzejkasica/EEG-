@@ -7,9 +7,9 @@ usage: shopping_list.py [BOARDS] [OUTDIR]       (defaults: 2, hardware/fab/order
          DIGIKEY_BOM.csv  -> upload at DigiKey BOM Manager (matches on Manufacturer Part Number)
 
 Where a part is bought (docs/ORDERING_AND_DECISIONS.md 1.0-1.2):
-  LCSC    : every hand-solder line with an LCSC code, except U1 and U3
+  LCSC    : every hand-solder line with an LCSC code, except J1, U1 and U3
   DigiKey : U1 (STM32F446: ~$6-8 vs ~$12 at LCSC, 2026-12-17), U3 (LCSC price/stock unusable),
-            U2, U6, U10-U12 (genuine TI only), Y1
+            U2, U6, U10-U12 (genuine TI only), Y1, J1 (USB4105-GF-A out at LCSC 2026-12-17)
 Spares: passives +5 per line, LEDs +3; ICs, crystal and connectors none (exactly 2 for 2 boards,
 user decision 2026-12-17). LCSC rounds up to its minimum pack by itself. TOTAL_OVERRIDE fixes a total regardless of BOARDS.
 """
@@ -19,10 +19,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 boards = int(sys.argv[1]) if len(sys.argv) > 1 else 2
 out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'orders')
 
-DIGIKEY = {'U1', 'U2', 'U3', 'U6', 'U10', 'U11', 'U12', 'Y1'}
+DIGIKEY = {'J1', 'U1', 'U2', 'U3', 'U6', 'U10', 'U11', 'U12', 'Y1'}
 DIGIKEY_PN = {'Y1': '887-7V-8.000MDDQ-TCT-ND'}          # known DigiKey PNs; others match by MPN
 TOTAL_OVERRIDE = {'U3': 1}                              # user decision 2026-12-17: one ADS1299 only
 NOTES = {
+    'J1': 'exact USB4105-GF-A (LCSC had ~10 left); -120 variant fits too (1.2 mm stakes)',
     'U1': 'STM32F446RET6 tray or STM32F446RET6TR cut tape, whichever is cheaper',
     'U3': 'ADS1299IPAG (tray) is also fine; only 1 bought (user decision)',
     'U6': 'must be the M3 orderable (TPS72325DBVRM3), not plain DBVR',
