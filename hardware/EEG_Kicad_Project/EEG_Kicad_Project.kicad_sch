@@ -4,6 +4,9 @@
 	(generator_version "9.0")
 	(uuid "f077bb96-fdd8-4d67-8482-ecc439e899e7")
 	(paper "A4")
+	(title_block
+		(rev "A")
+	)
 	(lib_symbols)
 	(text "USB C"
 		(exclude_from_sim no)

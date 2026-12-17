@@ -48,17 +48,13 @@
         "silk_text_thickness": 0.1,
         "silk_text_upright": false,
         "zones": {
-          "min_clearance": 0.5
+          "min_clearance": 0.25
         }
       },
       "diff_pair_dimensions": [],
       "drc_exclusions": [
         [
           "lib_footprint_mismatch|103965000|130000000|9844725c-0e72-478c-92a8-9da756f5f4ae|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "lib_footprint_mismatch|145900000|127600000|c1a429ea-4c20-4214-baef-aded84cb64ef|00000000-0000-0000-0000-000000000000",
           ""
         ],
         [

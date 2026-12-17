@@ -4,6 +4,9 @@
 	(generator_version "9.0")
 	(uuid "07c60467-ede2-4465-af35-c7295e3dbbe2")
 	(paper "A4")
+	(title_block
+		(rev "A")
+	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
 			(pin_numbers
@@ -2582,9 +2585,9 @@
 		)
 		(uuid "519546f9-a0c2-4980-a000-dfc373294b0a")
 	)
-	(text "Place GND connection point in one place\n"
+	(text "Place GND connection \npoint in one place\n"
 		(exclude_from_sim no)
-		(at 114.046 46.228 0)
+		(at 114.554 57.912 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2676,6 +2679,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "52283acc-3012-42f0-bd27-60f9962d941c")
+	)
+	(junction
+		(at 43.18 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "522a89e7-0a83-46ba-bbc1-73e1de3f9f2d")
 	)
 	(junction
 		(at 168.91 62.23)
@@ -3199,7 +3208,7 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 113.03) (xy 48.26 100.33)
+			(xy 43.18 113.03) (xy 43.18 100.33)
 		)
 		(stroke
 			(width 0)
@@ -3539,7 +3548,7 @@
 	)
 	(wire
 		(pts
-			(xy 36.83 113.03) (xy 48.26 113.03)
+			(xy 36.83 113.03) (xy 43.18 113.03)
 		)
 		(stroke
 			(width 0)
@@ -3636,6 +3645,16 @@
 			(type default)
 		)
 		(uuid "a942ad01-a121-4ed6-91da-dd4271c4d14f")
+	)
+	(wire
+		(pts
+			(xy 43.18 113.03) (xy 48.26 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a998ba43-3f82-4d5c-bd1b-887bb6b3cb87")
 	)
 	(wire
 		(pts
@@ -4139,7 +4158,7 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 100.33) (xy 57.15 100.33)
+			(xy 43.18 100.33) (xy 57.15 100.33)
 		)
 		(stroke
 			(width 0)
@@ -6812,7 +6831,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS72325DBVT"
+		(property "Value" "TPS72325DBVRM3"
 			(at 60.96 107.95 0)
 			(effects
 				(font
@@ -8538,7 +8557,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS60403DBV"
+		(property "Value" "TPS60403DBVR"
 			(at 201.93 57.15 0)
 			(effects
 				(font
