@@ -1,7 +1,7 @@
 # Pre-fab check (2026-12-17)
 
 - Mode: Pre-fab check, REVIEW ONLY. No design file is written by any agent.
-- Project: `hardware/EEG_Kicad_Project/` (KiCad 9.0.9). Fab: JLCPCB, 4-layer JLC04161H, ENIG.
+- Project: `hardware/EEG_Kicad_Project/` (KiCad 9.0.9). Fab: JLCPCB, 4-layer JLC04161H, HASL (user decision 2026-12-17, not ENIG).
 - Board under review: `EEG_Kicad_Project.kicad_pcb` sha256 `029d68dfe2e38ddf2fc621f3bb87317bfc0051b937412b515846b04ca10e2641` (user-saved 13:31 after M-stitch-2 copy + refill + user edits; fills fresh).
 - Schematics = verified iteration-3 sheets (hashes match copy_work3.sh "new").
 - Last verified board: `.kicad-review/stitch/boards/work3.kicad_pcb` (sha 1ba26126…, VERIFY.md iter 3b PASS).

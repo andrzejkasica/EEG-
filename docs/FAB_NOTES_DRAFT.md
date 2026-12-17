@@ -30,9 +30,9 @@ For JLCPCB most of these become order-form options; keep this file as the record
 8. Finished holes per drill file; PTH ± 0.075 mm, NPTH ± 0.05 mm; vias: plating integrity only.
 9. Via treatment: tented/plugged and covered (IPC-4761 Type IV or the fab's "tented vias" option) for all vias.
    **DECIDED 2026-11-29:** standard tented vias. After the re-route no via sits in or touches an SMD pad (vias kept ≥0.15 mm from pads, target 0.2 mm).
-10. Solder mask: LPI green, both sides, ENIG compatible.
+10. Solder mask: LPI green, both sides.
 11. Silkscreen: white, both sides (bottom carries "EEG ADS1299 8CH REV A 2026-11", mirrored).
-12. Surface finish: **ENIG** recommended (U1 LQFP-64 and U3 TQFP-64 at 0.5 mm pitch; HASL crowns pads). **[DECIDE]** ENIG vs LF-HASL (cost).
+12. Surface finish: **HASL** (DECIDED 2026-12-17, cost; lead-free if RoHS is wanted). ENIG would give flatter pads for the 0.5 mm-pitch U1/U3; accepted trade-off.
 13. Outline per Edge.Cuts incl. the 1 mm U7 slot (routed, NPTH); tolerance ± 0.2 mm.
 14. Bow and twist ≤ 0.75 %.
 15. 100 % bare-board electrical test (JLC default for multilayer).

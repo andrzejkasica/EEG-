@@ -20,7 +20,7 @@ This is the record of what to order where, what must not be substituted, and why
   - U2, U6, Y1 (not at LCSC, see 1.1).
 - **Parts to buy yourself:** the LCSC-coded hand-solder parts can go in the same LCSC order (as loose parts); U2, U3, U6, U10–U12, Y1 and J1 come from DigiKey/Mouser.
 - **Part changes on 2026-11-29 (schematic updated):** R21–R24 → UNI-ROYAL 0402WGF240JTCE, LCSC C270625 (Ralec C159064 out of stock; still 24 Ω ±1%). J4 → Megastar ZX-PZ2.54-2-10PZZ, LCSC C7501280 (2×10 straight male, gold).
-- **Before ordering:** check the part rotations in JLC's placement preview (U1, U4, U5, U8, U9, D1–D4, SW1), and choose the surface finish (ENIG or LF-HASL).
+- **Before ordering:** check the part rotations in JLC's placement preview (U1, U4, U5, U8, U9, D1–D4, SW1), and choose **HASL** as the surface finish (decided 2026-12-17: the cheaper option, not ENIG; lead-free HASL if you want RoHS). HASL leaves domed pads on the 0.5 mm-pitch U1/U3: JLC places U1; for hand-soldering U3 use flux and drag-solder, then check for bridges.
 
 
 ### 1.1 Split: JLCPCB assembly vs DigiKey (consigned)
