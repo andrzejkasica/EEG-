@@ -1,0 +1,82 @@
+9a10,12
+> 	(title_block
+> 		(rev "A")
+> 	)
+1679a1683
+> 		(zone_connect 1)
+2008a2013
+> 		(zone_connect 1)
+2258a2264
+> 		(zone_connect 1)
+3102c3108
+< 			(at 0.8 -2.64 0)
+---
+> 			(at 0.35 -2.64 0)
+3189a3196
+> 		(zone_connect 1)
+5790c5797
+< 			(at 2.64 0 0)
+---
+> 			(at 3.54 0 0)
+10690a10698
+> 		(zone_connect 1)
+11974c11982
+< 		(property "Value" "TPS72325DBVT"
+---
+> 		(property "Value" "TPS72325DBVRM3"
+12051a12060
+> 		(zone_connect 1)
+16492a16502
+> 		(zone_connect 1)
+18123c18133
+< 		(property "Value" "TPS60403DBV"
+---
+> 		(property "Value" "TPS60403DBVR"
+18200a18211
+> 		(zone_connect 1)
+23500a23512
+> 		(zone_connect 1)
+24324a24337
+> 			(zone_connect 2)
+25956a25970
+> 		(zone_connect 1)
+26049a26064
+> 			(zone_connect 2)
+35032,35039d35046
+< 		(start 143.4 153.25)
+< 		(end 143.863 153.25)
+< 		(width 0.4)
+< 		(layer "F.Cu")
+< 		(net 2)
+< 		(uuid "f486b900-f6d9-4893-bdcd-d968464ff3ea")
+< 	)
+< 	(segment
+39848c39855
+< 		(start 145.525 121.925)
+---
+> 		(start 145.5 121.9)
+40024,40031d40030
+< 		(start 143.85 121.25)
+< 		(end 143.9 121.3)
+< 		(width 0.2)
+< 		(layer "F.Cu")
+< 		(net 102)
+< 		(uuid "6b60b4bb-3b67-4498-b188-cee1100d1acb")
+< 	)
+< 	(segment
+40048c40047
+< 		(at 143.9 121.3)
+---
+> 		(at 143.85 121.25)
+40064,40072c40063
+< 		(start 143.9 121.3)
+< 		(end 143.85 121.35)
+< 		(width 0.2)
+< 		(layer "B.Cu")
+< 		(net 102)
+< 		(uuid "13b0e1b7-a120-44cc-9f47-9182a2234225")
+< 	)
+< 	(segment
+< 		(start 143.85 121.35)
+---
+> 		(start 143.85 121.25)

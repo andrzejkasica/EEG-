@@ -1,0 +1,141 @@
+== -2V5 via (153.55,123.8) d0.5: nearest other-net copper per layer
+  F.Cu
+    0.2505  fill F_GND GND
+    0.8000  pad C44.1 (154.000,122.300) roundrect /ANALOG_IN/VCAP2
+    0.8000  pad U3.31 (154.750,124.338) roundrect GND
+    0.9401  seg (154.75, 125.2)-(154.75, 124.338) w0.25 F.Cu GND
+  In1.Cu
+    0.2505  fill In1_GND GND
+    1.5846  via (151.625,123) d0.5 GND
+    1.9207  via (155.05,125.7) d0.5 GND
+    3.3003  via (153.6,127.6) d0.5 GND
+  In2.Cu
+    1.3500  fill In2_SPI_GND GND
+    1.5846  via (151.625,123) d0.5 GND
+    1.9207  via (155.05,125.7) d0.5 GND
+    1.9252  fill In2_GND_FILL GND
+  B.Cu
+    0.2505  fill B_GND GND
+    1.5846  via (151.625,123) d0.5 GND
+    1.9207  via (155.05,125.7) d0.5 GND
+    2.1500  seg (151.05, 120.75)-(151.05, 126.75) w0.2 B.Cu SPI1_MOSI
+ same-net items touching via:
+    seg (153.55, 123.8)-(153.712, 123.8) w0.25 F.Cu -2V5
+    seg (153.712, 123.8)-(154.25, 124.338) w0.25 F.Cu -2V5
+ fills containing via centre:
+    In2_PWR_N2V5 -2V5 In2.Cu  centre-to-fill-edge 1.345 (via r 0.25)
+ hole-to-hole nearest: [(1.7846162716433067, 'via (151.625,123) GND'), (2.1207436873820456, 'via (155.05,125.7) GND')]
+== old via location (153.95,125.8): items within 0.6 mm
+== SRB1_F: 37 segs, 19 pads, 0 vias
+    seg (168.16, 130.75)-(170.0, 132.59) w0.2 F.Cu /ANALOG_IN/SRB1_F len 2.602 angle 45.0
+    seg (163.9, 125.6)-(162.8, 125.6) w0.2 F.Cu /ANALOG_IN/SRB1_F len 1.100 angle 180.0
+    seg (163.662, 130.75)-(162.45, 130.75) w0.2 F.Cu /ANALOG_IN/SRB1_F len 1.212 angle 180.0
+    seg (168.0, 138.7)-(168.0, 137.2) w0.2 F.Cu /ANALOG_IN/SRB1_F len 1.500 angle -90.0
+    seg (171.952, 141.17)-(170.47, 141.17) w0.2 F.Cu /ANALOG_IN/SRB1_F len 1.482 angle 180.0
+    seg (162.45, 133.75)-(162.45, 125.95) w0.2 F.Cu /ANALOG_IN/SRB1_F len 7.800 angle -90.0
+    seg (163.662, 128.75)-(162.45, 128.75) w0.2 F.Cu /ANALOG_IN/SRB1_F len 1.212 angle 180.0
+    seg (163.662, 131.75)-(162.45, 131.75) w0.2 F.Cu /ANALOG_IN/SRB1_F len 1.212 angle 180.0
+    seg (165.25, 126.75)-(169.57, 122.43) w0.2 F.Cu /ANALOG_IN/SRB1_F len 6.109 angle -45.0
+    seg (163.662, 127.75)-(162.45, 127.75) w0.2 F.Cu /ANALOG_IN/SRB1_F len 1.212 angle 180.0
+    seg (166.62, 131.75)-(170.0, 135.13) w0.2 F.Cu /ANALOG_IN/SRB1_F len 4.780 angle 45.0
+    seg (169.61, 119.89)-(170.0, 119.89) w0.2 F.Cu /ANALOG_IN/SRB1_F len 0.390 angle 0.0
+    seg (163.662, 131.75)-(166.62, 131.75) w0.2 F.Cu /ANALOG_IN/SRB1_F len 2.958 angle 0.0
+    seg (165.55, 132.75)-(170.0, 137.2) w0.2 F.Cu /ANALOG_IN/SRB1_F len 6.293 angle 45.0
+    seg (163.662, 128.75)-(168.45, 128.75) w0.2 F.Cu /ANALOG_IN/SRB1_F len 4.788 angle 0.0
+    seg (166.91, 127.75)-(169.69, 124.97) w0.2 F.Cu /ANALOG_IN/SRB1_F len 3.932 angle -45.0
+    seg (169.69, 127.51)-(170.0, 127.51) w0.2 F.Cu /ANALOG_IN/SRB1_F len 0.310 angle 0.0
+    seg (163.662, 132.75)-(162.45, 132.75) w0.2 F.Cu /ANALOG_IN/SRB1_F len 1.212 angle 180.0
+    seg (169.57, 122.43)-(170.0, 122.43) w0.2 F.Cu /ANALOG_IN/SRB1_F len 0.430 angle 0.0
+    seg (168.0, 137.2)-(164.55, 133.75) w0.2 F.Cu /ANALOG_IN/SRB1_F len 4.879 angle -135.0
+    seg (163.9, 125.6)-(169.61, 119.89) w0.2 F.Cu /ANALOG_IN/SRB1_F len 8.075 angle -45.0
+    seg (170.47, 141.17)-(168.0, 138.7) w0.2 F.Cu /ANALOG_IN/SRB1_F len 3.493 angle -135.0
+    seg (163.662, 130.75)-(168.16, 130.75) w0.2 F.Cu /ANALOG_IN/SRB1_F len 4.498 angle 0.0
+    seg (162.8, 125.6)-(162.45, 125.95) w0.2 F.Cu /ANALOG_IN/SRB1_F len 0.495 angle 135.0
+    seg (168.45, 128.75)-(169.69, 127.51) w0.2 F.Cu /ANALOG_IN/SRB1_F len 1.754 angle -45.0
+    seg (170.0, 137.2)-(170.0, 137.67) w0.2 F.Cu /ANALOG_IN/SRB1_F len 0.470 angle 90.0
+    seg (169.7, 129.75)-(170.0, 130.05) w0.2 F.Cu /ANALOG_IN/SRB1_F len 0.424 angle 45.0
+    seg (164.55, 133.75)-(162.45, 133.75) w0.2 F.Cu /ANALOG_IN/SRB1_F len 2.100 angle 180.0
+    seg (163.662, 126.75)-(162.45, 126.75) w0.2 F.Cu /ANALOG_IN/SRB1_F len 1.212 angle 180.0
+    seg (162.45, 125.95)-(161.75, 125.25) w0.2 F.Cu /ANALOG_IN/SRB1_F len 0.990 angle -135.0
+    seg (169.69, 124.97)-(170.0, 124.97) w0.2 F.Cu /ANALOG_IN/SRB1_F len 0.310 angle 0.0
+    seg (161.75, 125.25)-(161.75, 124.3375) w0.2 F.Cu /ANALOG_IN/SRB1_F len 0.912 angle -90.0
+    seg (163.662, 126.75)-(165.25, 126.75) w0.2 F.Cu /ANALOG_IN/SRB1_F len 1.588 angle 0.0
+    seg (163.662, 129.75)-(162.45, 129.75) w0.2 F.Cu /ANALOG_IN/SRB1_F len 1.212 angle 180.0
+    seg (163.662, 129.75)-(169.7, 129.75) w0.2 F.Cu /ANALOG_IN/SRB1_F len 6.038 angle 0.0
+    seg (163.662, 127.75)-(166.91, 127.75) w0.2 F.Cu /ANALOG_IN/SRB1_F len 3.248 angle 0.0
+    seg (163.662, 132.75)-(165.55, 132.75) w0.2 F.Cu /ANALOG_IN/SRB1_F len 1.888 angle 0.0
+    pad C61.2 (170.000,135.130) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad C62.2 (170.000,137.670) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad C58.2 (170.000,127.510) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad C59.2 (170.000,130.050) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad C57.2 (170.000,124.970) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad C72.1 (170.950,141.170) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad C56.2 (170.000,122.430) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad R33.2 (171.953,141.170) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad C60.2 (170.000,132.590) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad U3.1 (163.662,133.750) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad U3.3 (163.662,132.750) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad U3.5 (163.662,131.750) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad U3.7 (163.662,130.750) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad U3.9 (163.662,129.750) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad U3.11 (163.662,128.750) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad U3.13 (163.662,127.750) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad U3.15 (163.662,126.750) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad U3.17 (161.750,124.338) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+    pad C55.2 (170.000,119.890) roundrect /ANALOG_IN/SRB1_F ['F.Cu']
+ endpoint analysis:
+    (162.45, 130.75) T-JUNCTION  shared ends 0 mid-seg ['seg (162.45, 133.75)-(162.45, 125.95) w0.2 F.Cu /ANALOG_IN/SRB1_F'] pads [] vias []
+    (162.45, 125.95) OK shared ends 2 mid-seg [] pads [] vias []
+    (162.45, 128.75) T-JUNCTION  shared ends 0 mid-seg ['seg (162.45, 133.75)-(162.45, 125.95) w0.2 F.Cu /ANALOG_IN/SRB1_F'] pads [] vias []
+    (162.45, 131.75) T-JUNCTION  shared ends 0 mid-seg ['seg (162.45, 133.75)-(162.45, 125.95) w0.2 F.Cu /ANALOG_IN/SRB1_F'] pads [] vias []
+    (162.45, 127.75) T-JUNCTION  shared ends 0 mid-seg ['seg (162.45, 133.75)-(162.45, 125.95) w0.2 F.Cu /ANALOG_IN/SRB1_F'] pads [] vias []
+    (162.45, 132.75) T-JUNCTION  shared ends 0 mid-seg ['seg (162.45, 133.75)-(162.45, 125.95) w0.2 F.Cu /ANALOG_IN/SRB1_F'] pads [] vias []
+    (162.45, 125.95) OK shared ends 2 mid-seg [] pads [] vias []
+    (162.45, 126.75) T-JUNCTION  shared ends 0 mid-seg ['seg (162.45, 133.75)-(162.45, 125.95) w0.2 F.Cu /ANALOG_IN/SRB1_F'] pads [] vias []
+    (162.45, 125.95) OK shared ends 2 mid-seg [] pads [] vias []
+    (161.75, 125.25) OK shared ends 1 mid-seg [] pads [] vias []
+    (161.75, 125.25) OK shared ends 1 mid-seg [] pads [] vias []
+    (161.75, 124.3375) OK shared ends 0 mid-seg [] pads ['pad U3.17 (161.750,124.338) roundrect /ANALOG_IN/SRB1_F'] vias []
+    (162.45, 129.75) T-JUNCTION  shared ends 0 mid-seg ['seg (162.45, 133.75)-(162.45, 125.95) w0.2 F.Cu /ANALOG_IN/SRB1_F'] pads [] vias []
+ connected groups (track/pad/via, no zones): 3
+    ['pad C61.2 (170.000,135.130) roundrect /ANALOG_IN/SRB1_F', 'pad C62.2 (170.000,137.670) roundrect /ANALOG_IN/SRB1_F', 'pad C58.2 (170.000,127.510) roundrect /ANALOG_IN/SRB1_F', 'pad C59.2 (170.000,130.050) roundrect /ANALOG_IN/SRB1_F', 'pad C57.2 (170.000,124.970) roundrect /ANALOG_IN/SRB1_F', 'pad C56.2 (170.000,122.430) roundrect /ANALOG_IN/SRB1_F', 'pad R33.2 (171.953,141.170) roundrect /ANALOG_IN/SRB1_F', 'pad C60.2 (170.000,132.590) roundrect /ANALOG_IN/SRB1_F', 'pad U3.3 (163.662,132.750) roundrect /ANALOG_IN/SRB1_F', 'pad U3.5 (163.662,131.750) roundrect /ANALOG_IN/SRB1_F', 'pad U3.7 (163.662,130.750) roundrect /ANALOG_IN/SRB1_F', 'pad U3.9 (163.662,129.750) roundrect /ANALOG_IN/SRB1_F', 'pad U3.11 (163.662,128.750) roundrect /ANALOG_IN/SRB1_F', 'pad U3.13 (163.662,127.750) roundrect /ANALOG_IN/SRB1_F', 'pad U3.15 (163.662,126.750) roundrect /ANALOG_IN/SRB1_F', 'pad U3.17 (161.750,124.338) roundrect /ANALOG_IN/SRB1_F', 'pad C55.2 (170.000,119.890) roundrect /ANALOG_IN/SRB1_F'] segs 37 vias 0
+    ['pad C72.1 (170.950,141.170) roundrect /ANALOG_IN/SRB1_F'] segs 0 vias 0
+    ['pad U3.1 (163.662,133.750) roundrect /ANALOG_IN/SRB1_F'] segs 0 vias 0
+ SRB1_F segment clearances (min other-net, incl. fills on its layer):
+   seg (168.16, 130.75)-(170.0, 132.59) w0.2 F.Cu /ANALOG_IN/SRB1_F       0.2505 fill F_GND GND
+   seg (163.9, 125.6)-(162.8, 125.6) w0.2 F.Cu /ANALOG_IN/SRB1_F          0.2505 fill F_GND GND
+   seg (163.662, 130.75)-(162.45, 130.75) w0.2 F.Cu /ANALOG_IN/SRB1_F     0.2500 pad U3.6 (163.662,131.250) roundrect /ANALOG_IN/CH6
+   seg (168.0, 138.7)-(168.0, 137.2) w0.2 F.Cu /ANALOG_IN/SRB1_F          0.2505 fill F_GND GND
+   seg (171.952, 141.17)-(170.47, 141.17) w0.2 F.Cu /ANALOG_IN/SRB1_F     0.2505 fill F_GND GND
+   seg (162.45, 133.75)-(162.45, 125.95) w0.2 F.Cu /ANALOG_IN/SRB1_F      0.2505 fill F_GND GND
+   seg (163.662, 128.75)-(162.45, 128.75) w0.2 F.Cu /ANALOG_IN/SRB1_F     0.2500 pad U3.10 (163.662,129.250) roundrect /ANALOG_IN/CH4
+   seg (163.662, 131.75)-(162.45, 131.75) w0.2 F.Cu /ANALOG_IN/SRB1_F     0.2500 pad U3.4 (163.662,132.250) roundrect /ANALOG_IN/CH7
+   seg (165.25, 126.75)-(169.57, 122.43) w0.2 F.Cu /ANALOG_IN/SRB1_F      0.3000 seg (166.14, 127.25)-(163.662, 127.25) w0.2 F.Cu /ANALOG_IN/CH2
+   seg (163.662, 127.75)-(162.45, 127.75) w0.2 F.Cu /ANALOG_IN/SRB1_F     0.2500 pad U3.12 (163.662,128.250) roundrect /ANALOG_IN/CH3
+   seg (166.62, 131.75)-(170.0, 135.13) w0.2 F.Cu /ANALOG_IN/SRB1_F       0.2505 fill F_GND GND
+   seg (169.61, 119.89)-(170.0, 119.89) w0.2 F.Cu /ANALOG_IN/SRB1_F       0.2505 fill F_GND GND
+   seg (163.662, 131.75)-(166.62, 131.75) w0.2 F.Cu /ANALOG_IN/SRB1_F     0.2500 pad U3.4 (163.662,132.250) roundrect /ANALOG_IN/CH7
+   seg (165.55, 132.75)-(170.0, 137.2) w0.2 F.Cu /ANALOG_IN/SRB1_F        0.2505 fill F_GND GND
+   seg (163.662, 128.75)-(168.45, 128.75) w0.2 F.Cu /ANALOG_IN/SRB1_F     0.2500 pad U3.10 (163.662,129.250) roundrect /ANALOG_IN/CH4
+   seg (166.91, 127.75)-(169.69, 124.97) w0.2 F.Cu /ANALOG_IN/SRB1_F      0.3000 seg (167.68, 128.25)-(163.662, 128.25) w0.2 F.Cu /ANALOG_IN/CH3
+   seg (169.69, 127.51)-(170.0, 127.51) w0.2 F.Cu /ANALOG_IN/SRB1_F       0.4057 fill F_GND GND
+   seg (163.662, 132.75)-(162.45, 132.75) w0.2 F.Cu /ANALOG_IN/SRB1_F     0.2500 pad U3.2 (163.662,133.250) roundrect /ANALOG_IN/CH8
+   seg (169.57, 122.43)-(170.0, 122.43) w0.2 F.Cu /ANALOG_IN/SRB1_F       0.3525 fill F_GND GND
+   seg (168.0, 137.2)-(164.55, 133.75) w0.2 F.Cu /ANALOG_IN/SRB1_F        0.2505 fill F_GND GND
+   seg (163.9, 125.6)-(169.61, 119.89) w0.2 F.Cu /ANALOG_IN/SRB1_F        0.2505 fill F_GND GND
+   seg (170.47, 141.17)-(168.0, 138.7) w0.2 F.Cu /ANALOG_IN/SRB1_F        0.2505 fill F_GND GND
+   seg (163.662, 130.75)-(168.16, 130.75) w0.2 F.Cu /ANALOG_IN/SRB1_F     0.2500 pad U3.6 (163.662,131.250) roundrect /ANALOG_IN/CH6
+   seg (162.8, 125.6)-(162.45, 125.95) w0.2 F.Cu /ANALOG_IN/SRB1_F        0.2505 fill F_GND GND
+   seg (168.45, 128.75)-(169.69, 127.51) w0.2 F.Cu /ANALOG_IN/SRB1_F      0.3000 seg (169.22, 129.25)-(163.662, 129.25) w0.2 F.Cu /ANALOG_IN/CH4
+   seg (170.0, 137.2)-(170.0, 137.67) w0.2 F.Cu /ANALOG_IN/SRB1_F         0.2505 fill F_GND GND
+   seg (169.7, 129.75)-(170.0, 130.05) w0.2 F.Cu /ANALOG_IN/SRB1_F        0.2505 fill F_GND GND
+   seg (164.55, 133.75)-(162.45, 133.75) w0.2 F.Cu /ANALOG_IN/SRB1_F      0.2500 pad U3.2 (163.662,133.250) roundrect /ANALOG_IN/CH8
+   seg (163.662, 126.75)-(162.45, 126.75) w0.2 F.Cu /ANALOG_IN/SRB1_F     0.2500 pad U3.14 (163.662,127.250) roundrect /ANALOG_IN/CH2
+   seg (162.45, 125.95)-(161.75, 125.25) w0.2 F.Cu /ANALOG_IN/SRB1_F      0.2505 fill F_GND GND
+   seg (169.69, 124.97)-(170.0, 124.97) w0.2 F.Cu /ANALOG_IN/SRB1_F       0.4057 fill F_GND GND
+   seg (161.75, 125.25)-(161.75, 124.3375) w0.2 F.Cu /ANALOG_IN/SRB1_F    0.2500 pad U3.18 (161.250,124.338) roundrect unconnected-(U3-SRB2-Pad18)
+   seg (163.662, 126.75)-(165.25, 126.75) w0.2 F.Cu /ANALOG_IN/SRB1_F     0.2500 pad U3.14 (163.662,127.250) roundrect /ANALOG_IN/CH2
+   seg (163.662, 129.75)-(162.45, 129.75) w0.2 F.Cu /ANALOG_IN/SRB1_F     0.2500 pad U3.10 (163.662,129.250) roundrect /ANALOG_IN/CH4
+   seg (163.662, 129.75)-(169.7, 129.75) w0.2 F.Cu /ANALOG_IN/SRB1_F      0.2500 pad U3.10 (163.662,129.250) roundrect /ANALOG_IN/CH4
+   seg (163.662, 127.75)-(166.91, 127.75) w0.2 F.Cu /ANALOG_IN/SRB1_F     0.2500 pad U3.12 (163.662,128.250) roundrect /ANALOG_IN/CH3
+   seg (163.662, 132.75)-(165.55, 132.75) w0.2 F.Cu /ANALOG_IN/SRB1_F     0.2500 pad U3.2 (163.662,133.250) roundrect /ANALOG_IN/CH8

@@ -1,0 +1,40 @@
+1682a1683
+> 		(zone_connect 1)
+2011a2013
+> 		(zone_connect 1)
+2261a2264
+> 		(zone_connect 1)
+3192a3196
+> 		(zone_connect 1)
+10693a10698
+> 		(zone_connect 1)
+11977c11982
+< 		(property "Value" "TPS72325DBVT"
+---
+> 		(property "Value" "TPS72325DBVRM3"
+12054a12060
+> 		(zone_connect 1)
+16495a16502
+> 		(zone_connect 1)
+18126c18133
+< 		(property "Value" "TPS60403DBV"
+---
+> 		(property "Value" "TPS60403DBVR"
+18203a18211
+> 		(zone_connect 1)
+23503a23512
+> 		(zone_connect 1)
+24327a24337
+> 			(zone_connect 2)
+25959a25970
+> 		(zone_connect 1)
+26052a26064
+> 			(zone_connect 2)
+40842c40854
+< 		(connect_pads
+---
+> 		(connect_pads yes
+44598c44610
+< 		(connect_pads
+---
+> 		(connect_pads yes

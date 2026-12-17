@@ -1,0 +1,176 @@
+===== schematic.json 74 {'info': 71, 'warning': 3}
+ - info AD-DET | ADC U3 (ADS1299)
+ - info DC-DET | Decoupling on +3V3
+ - info DC-DET | Decoupling on +5V
+ - info DC-DET | Decoupling on 5V_REG
+ - info DC-DET | Decoupling on -5V
+ - info DC-DET | Decoupling on +2V5
+ - info DC-DET | Decoupling on -2V5
+ - info DC-DET | Decoupling on +5V_PRI
+ - info DC-DET | Decoupling on VDD1_ISO1
+ - info DI-DET | Debug interface J3 (swd): pass
+ - info DO-DET | Decoupling coverage on +3V3
+ - info DO-DET | Decoupling coverage on +5V
+ - info DO-DET | Decoupling coverage on 5V_REG
+ - info DO-DET | Decoupling coverage on -5V
+ - info DO-DET | Decoupling coverage on +2V5
+ - info DO-DET | Decoupling coverage on -2V5
+ - info DO-DET | Decoupling coverage on +5V_PRI
+ - info DO-DET | Decoupling coverage on VDD1_ISO1
+ - info DO-DET | USB data line D+
+ - info DO-DET | USB data line D-
+ - info DO-DET | I2C SCL bus on I2C3_SCL
+ - info DO-DET | I2C SDA bus on I2C3_SDA
+ - info DO-DET | Reset pin on U1 (NRST)
+ - info DO-DET | Regulator U2 missing capacitors
+ - info DO-DET | Reset pin on U3 (~{RESET})
+ - info DO-DET | Regulator U4 missing capacitors
+ - info DO-DET | Regulator U6 missing capacitors
+ - info DO-DET | Crystal load cap Y1 = 8.0pF
+ - warning DS-002 | No datasheets directory found (130/130 parts have MPNs). Sync datasheets before making pin-level claims.
+ - info EP-AUD | ESD audit J1 (generic): partial coverage
+ - info EP-AUD | ESD audit J2 (uart): none coverage
+ - info EP-AUD | ESD audit J3 (header): none coverage
+ - info EP-AUD | ESD audit J4 (header): full coverage
+ - info EP-AUD | ESD audit J5 (header): none coverage
+ - info IB-DET | Isolation barrier: 2 ground domains, 1 isolation component(s)
+ - info LA-AUD | LED D1 (LED_RED) [resistor_limited]
+ - info LA-AUD | LED D2 (LED_RED) [resistor_limited]
+ - info LA-AUD | LED D4 (LED_GRN) [resistor_limited]
+ - info LC-DET | LC filter at 26415.99Hz
+ - info LC-DET | LC filter at 24981.05Hz
+ - info LC-DET | LC filter at 25083.22Hz
+ - info PD-DET | Protection U10 esd_ic
+ - info PD-DET | Protection U11 esd_ic
+ - info PD-DET | Protection U12 esd_ic
+ - info PD-DET | Protection U8 esd_ic
+ - info PR-DET | Regulator U1 ic_with_internal_regulator
+ - info PR-DET | Regulator U2 charge_pump
+ - info PR-DET | Regulator U4 LDO
+ - info PR-DET | Regulator U5 LDO
+ - info PR-DET | Regulator U6 LDO
+ - info PS-001 | Regulator U5: PG status unknown for TLV75733PDBVR (no datasheet extraction)
+ - info RC-DET | RC filter R25/C55 at 6786.12Hz
+ - info RC-DET | RC filter R26/C56 at 6786.12Hz
+ - info RC-DET | RC filter R27/C57 at 6786.12Hz
+ - info RC-DET | RC filter R28/C58 at 6786.12Hz
+ - info RC-DET | RC filter R29/C59 at 6786.12Hz
+ - info RC-DET | RC filter R30/C60 at 6786.12Hz
+ - info RC-DET | RC filter R31/C61 at 6786.12Hz
+ - info RC-DET | RC filter R32/C62 at 6786.12Hz
+ - info RC-DET | RC filter R35/C63 at 159.15Hz
+ - info RC-DET | RC filter R25/C64 at 67861.23Hz
+ - info RC-DET | RC filter R26/C65 at 67861.23Hz
+ - info RC-DET | RC filter R27/C66 at 67861.23Hz
+ - info RC-DET | RC filter R28/C67 at 67861.23Hz
+ - info RC-DET | RC filter R29/C68 at 67861.23Hz
+ - info RC-DET | RC filter R30/C69 at 67861.23Hz
+ - info RC-DET | RC filter R1/C7 at 159.15Hz
+ - info RC-DET | RC filter R31/C70 at 67861.23Hz
+ - info RC-DET | RC filter R32/C71 at 67861.23Hz
+ - warning RS-001 | 5V_L1 has no declared source
+ - info RS-DET | RC reset network on NRST (1.0 ms)
+ - warning SJ-DET | JP1 (Jumper_2_Open) — open by default, between BOOT0 ↔ +3V3
+ - info XL-DET | Crystal Y1 at 8000000.0Hz
+ - info LC-007 | Lifecycle audit not run — --lifecycle flag not passed
+===== pcb.json 76 {'warning': 6, 'info': 63, 'error': 7}
+ - warning CC-002 | Narrow signal: /ANALOG_IN/E_BIAS min 0.15mm
+ - info CC-DET | Power net +2V5: 0.25mm min trace
+ - info CC-DET | Power net +3V3: 0.2mm min trace
+ - info CC-DET | Power net +5V: 0.4mm min trace
+ - info CC-DET | Power net +5V_PRI: 0.3mm min trace
+ - info CC-DET | Power net -2V5: 0.25mm min trace
+ - info CC-DET | Power net -5V: 0.4mm min trace
+ - info CC-DET | Power net /POWER_SUPPLY/5V_L1: 0.4mm min trace
+ - info CC-DET | Power net /POWER_SUPPLY/5V_REG: 0.4mm min trace
+ - info CC-DET | Power net /USBC/VDD1_ISO1: 0.3mm min trace
+ - info CC-DET | Power net GND: 0.25mm min trace
+ - info CC-DET | Power net GND_PRI: 0.25mm min trace
+ - info CP-002 | No opposite-layer copper under H1
+ - info CP-002 | No opposite-layer copper under H2
+ - info CP-002 | No opposite-layer copper under H3
+ - info CP-002 | No opposite-layer copper under H4
+ - info CP-002 | No opposite-layer copper under J2
+ - info CP-002 | No opposite-layer copper under J3
+ - info CP-002 | No opposite-layer copper under J4
+ - info CP-002 | No opposite-layer copper under J5
+ - info CP-002 | No opposite-layer copper under U7
+ - warning DFM-001 | Annular ring 0.1mm requires advanced process (standard: 0.125mm)
+ - warning DFM-002 | Via annular ring 0.1mm below IPC Class 2 minimum 0.125mm
+ - warning FD-001 | No fiducials on B.Cu (23 SMD components) (finest pad dim 0.40mm — medium-pitch part present)
+ - error KO-001 | Keepout violation: via at (125.0, 139.3) inside keepout U7_ESCAPE
+ - error KO-001 | Keepout violation: H1 inside keepout zone H1_KEEPOUT
+ - error KO-001 | Keepout violation: H2 inside keepout zone H2_KEEPOUT
+ - error KO-001 | Keepout violation: H3 inside keepout zone H3_KEEPOUT
+ - error KO-001 | Keepout violation: H4 inside keepout zone H4_KEEPOUT
+ - error KO-001 | Keepout violation: U9 inside keepout zone ISO_BARRIER
+ - info OR-001 | Orientation: 48 passives on F.Cu deviate from 0 deg majority
+ - info OR-001 | Orientation: 8 passives on B.Cu deviate from 0 deg majority
+ - warning PM-002 | FID2 is 0.75mm from board edge
+ - info PM-002 | H2 is 0.55mm from board edge (edge-mount footprint — by-design at board edge)
+ - info PM-002 | H4 is 0.55mm from board edge (edge-mount footprint — by-design at board edge)
+ - info PM-002 | J1 courtyard overhangs board edge by 0.5mm
+ - error PM-002 | J4 is 0.23mm from board edge
+ - info TB-001 | C2 (0402) tombstoning risk: medium
+ - info TB-001 | C3 (0402) tombstoning risk: medium
+ - info TB-001 | C30 (0402) tombstoning risk: medium
+ - info TB-001 | C4 (0402) tombstoning risk: medium
+ - info TB-001 | C5 (0402) tombstoning risk: medium
+ - info TB-001 | C50 (0402) tombstoning risk: medium
+ - info TB-001 | C51 (0402) tombstoning risk: medium
+ - info TB-001 | C52 (0402) tombstoning risk: medium
+ - info TB-001 | C6 (0402) tombstoning risk: medium
+ - info TB-001 | C7 (0402) tombstoning risk: medium
+ - info TB-001 | C8 (0402) tombstoning risk: medium
+ - info TB-001 | R1 (0402) tombstoning risk: medium
+ - info TB-001 | R10 (0402) tombstoning risk: medium
+ - info TB-001 | R11 (0402) tombstoning risk: medium
+ - info TB-001 | R12 (0402) tombstoning risk: medium
+ - info TB-001 | R13 (0402) tombstoning risk: medium
+ - info TB-001 | R14 (0402) tombstoning risk: medium
+ - info TB-001 | R15 (0402) tombstoning risk: medium
+ - info TB-001 | R16 (0402) tombstoning risk: medium
+ - info TB-001 | R17 (0402) tombstoning risk: medium
+ - info TB-001 | R18 (0402) tombstoning risk: medium
+ - info TB-001 | R2 (0402) tombstoning risk: medium
+ - info TB-001 | R36 (0402) tombstoning risk: medium
+ - info TB-001 | R37 (0402) tombstoning risk: medium
+ - info TB-001 | R38 (0402) tombstoning risk: medium
+ - info TB-001 | R39 (0402) tombstoning risk: medium
+ - info TB-001 | R40 (0402) tombstoning risk: medium
+ - info TB-001 | R42 (0402) tombstoning risk: medium
+ - info TB-001 | R7 (0402) tombstoning risk: medium
+ - info TB-001 | R8 (0402) tombstoning risk: medium
+ - info TB-001 | R9 (0402) tombstoning risk: medium
+ - warning TE-001 | Test point coverage: 4/121 nets (3%)
+ - info TS-DET | Zone stitching: +2V5 5 vias
+ - info TS-DET | Zone stitching: +3V3 17 vias
+ - info TS-DET | Zone stitching: +5V 5 vias
+ - info TS-DET | Zone stitching: +5V_PRI 6 vias
+ - info TS-DET | Zone stitching: -2V5 13 vias
+ - info TS-DET | Zone stitching: GND 59 vias
+ - info TS-DET | Zone stitching: GND_PRI 11 vias
+===== gerbers.json 1 {'warning': 1}
+ - warning GR-004 | B paste layer: 56 flashes vs 241 copper (23%)
+===== emc.json 21 {'info': 6, 'warning': 12, 'error': 3}
+ - info GP-001 | Return path analysis data not available
+ - warning GP-004 | Low ground plane fill ratio
+ - warning GP-005 | 2 ground domains detected
+ - info IO-001 | No EMC filtering near J5
+ - info IO-001 | No EMC filtering near J2
+ - info IO-001 | No EMC filtering near J3
+ - info IO-002 | Insufficient ground pins on J3
+ - warning CK-001 | Clock /STM32/RCC_OSC_IN on outer layer
+ - warning CK-001 | Clock /STM32/RCC_OSC_OUT on outer layer
+ - warning CK-001 | Clock /STM32/SWCLK on outer layer
+ - warning CK-001 | Clock Net-(U3-CLK) on outer layer
+ - warning CK-001 | Clock Net-(U3-CLKSEL) on outer layer
+ - warning CK-001 | Clock SPI1_SCK on outer layer
+ - error SU-001 | Adjacent signal layers: F.Cu, In1.Cu
+ - error SU-001 | Adjacent signal layers: In1.Cu, In2.Cu
+ - error SU-001 | Adjacent signal layers: In2.Cu, B.Cu
+ - info EE-001 | Board cavity resonance frequencies
+ - warning BE-002 | Incomplete ground pour at board edges
+ - warning ES-001 | ESD device U12 far from connector J4
+ - warning DP-004 | USB diff pair on outer layer
+ - warning DP-004 | USB diff pair on outer layer

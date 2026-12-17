@@ -1,0 +1,42 @@
+============================================================
+FABRICATION RELEASE GATE — FAIL — Issues must be resolved
+============================================================
+
+  9 pass  1 warn  1 fail  1 skip
+
+  Trust: MIXED — 80% deterministic, 20% heuristic (171 findings)
+  Provenance: 32.4% of findings carry detector provenance
+
+--- ROUTING ---
+  [PASS] All nets routed (127/127)
+
+--- BOM ---
+  [PASS] All components have MPNs (130/130)
+  [PASS] All components have footprints assigned
+
+--- DFM ---
+  [WARN] Design requires advanced process tier (33 violation(s))
+         dfm_tier: advanced
+         violations: {'parameter': 'annular_ring', 'actual_mm': 0.1, 'limit_mm': 0.125}, {'parameter': 'annular_ring_via', 'actual_mm': 0.1, 'limit_mm': None}, {'parameter': 'TB-001', 'actual_mm': None, 'limit_mm': None}, {'parameter': 'TB-001', 'actual_mm': None, 'limit_mm': None}, {'parameter': 'TB-001', 'actual_mm': None, 'limit_mm': None}
+
+--- DOCUMENTATION ---
+  [PASS] Revision marking found
+  [PASS] Board name found on silkscreen
+
+--- CONSISTENCY ---
+  [FAIL] Component count mismatch: schematic 139 vs PCB 156 (diff 17, 12%)
+         schematic_placeable: 139
+         pcb_footprints: 156
+         difference: 17
+  [PASS] Net counts match (127)
+
+--- GERBERS ---
+  [PASS] All expected layers present
+  [PASS] Layer coordinate ranges consistent
+
+--- THERMAL ---
+  [SKIP] Thermal analysis not provided
+
+--- EMC ---
+  [PASS] EMC score 38.5/100 — no critical findings
+

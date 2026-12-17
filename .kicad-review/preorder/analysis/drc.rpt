@@ -1,0 +1,30 @@
+** Drc report for EEG_Kicad_Project.kicad_pcb **
+** Created on 2026-12-02T20:30:23+0100 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 6 DRC violations **
+[lib_footprint_mismatch]: Footprint 'USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal' does not match copy in library 'Connector_USB'.
+    Local override; warning (excluded)
+    @(103.6750 mm, 130.0000 mm): Footprint J1
+[lib_footprint_mismatch]: Footprint 'SOT-363_SC-70-6' does not match copy in library 'Package_TO_SOT_SMD'.
+    Local override; warning (excluded)
+    @(172.6000 mm, 135.2000 mm): Footprint U11
+[lib_footprint_mismatch]: Footprint 'SOT-363_SC-70-6' does not match copy in library 'Package_TO_SOT_SMD'.
+    Local override; warning (excluded)
+    @(172.6000 mm, 140.2800 mm): Footprint U12
+[lib_footprint_mismatch]: Footprint 'SOT-363_SC-70-6' does not match copy in library 'Package_TO_SOT_SMD'.
+    Local override; warning (excluded)
+    @(172.6000 mm, 125.0400 mm): Footprint U10
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.0mm' does not match copy in library 'TestPoint'.
+    Local override; warning (excluded)
+    @(145.9000 mm, 127.6000 mm): Footprint TP6
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning (excluded)
+    @(120.5000 mm, 138.0000 mm): Segment on Edge.Cuts
+    @(113.7100 mm, 140.7150 mm): Segment of U7 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

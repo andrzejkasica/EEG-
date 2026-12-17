@@ -1,0 +1,141 @@
+{
+  "analyzer_type": "cross_analysis",
+  "schema_version": "1.4.0",
+  "inputs": {
+    "source_files": [
+      "/home/andrzej/Documents/Repos/EEG-/.kicad-review/preorder/analysis/schematic.json",
+      "/home/andrzej/Documents/Repos/EEG-/.kicad-review/preorder/analysis/pcb.json"
+    ],
+    "source_hashes": {
+      "/home/andrzej/Documents/Repos/EEG-/.kicad-review/preorder/analysis/schematic.json": "eaf1aab94304ef65f929539d2cb1ef4b72f8f70d9ce31f7be7b4a121526c6401",
+      "/home/andrzej/Documents/Repos/EEG-/.kicad-review/preorder/analysis/pcb.json": "5317a4687d3684b8a604c69580abbe668b2bb18dd155014c3f55d64279a31d24"
+    },
+    "run_id": "20261202T192946Z-43bcda",
+    "config_hash": null,
+    "upstream_artifacts": {
+      "schematic": {
+        "path": "/home/andrzej/Documents/Repos/EEG-/.kicad-review/preorder/analysis/schematic.json",
+        "sha256": "eaf1aab94304ef65f929539d2cb1ef4b72f8f70d9ce31f7be7b4a121526c6401",
+        "schema_version": "1.4.0",
+        "run_id": "20261202T192946Z-43bcda"
+      },
+      "pcb": {
+        "path": "/home/andrzej/Documents/Repos/EEG-/.kicad-review/preorder/analysis/pcb.json",
+        "sha256": "5317a4687d3684b8a604c69580abbe668b2bb18dd155014c3f55d64279a31d24",
+        "schema_version": "1.4.0",
+        "run_id": "20261202T192946Z-43bcda"
+      }
+    }
+  },
+  "compat": {
+    "minimum_consumer_version": "1.4.0",
+    "deprecated_fields": [],
+    "experimental_fields": []
+  },
+  "elapsed_s": 0.058,
+  "summary": {
+    "total_findings": 0,
+    "by_severity": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "findings": [],
+  "assessments": [],
+  "checks_run": [
+    {
+      "check": "CC-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 5,
+      "findings": 0
+    },
+    {
+      "check": "EG-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 5,
+      "findings": 0
+    },
+    {
+      "check": "DA-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "XV-001..003",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 156,
+      "findings": 0
+    },
+    {
+      "check": "NR-001",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "RP-002",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "TW-001",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "PS-002",
+      "ran": false,
+      "reason_skipped": "no connectivity_graph in PCB analysis (--full required)",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "VS-002",
+      "ran": false,
+      "reason_skipped": "no vias in PCB analysis",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "DP-005",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    }
+  ],
+  "trust_summary": {
+    "total_findings": 0,
+    "trust_level": "high",
+    "by_confidence": {
+      "deterministic": 0,
+      "heuristic": 0,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 0,
+      "heuristic_rule": 0,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": null
+  },
+  "capability_mode_ref": {
+    "source": "analysis/capability_mode.json",
+    "run_id": "20261202T192946Z-43bcda"
+  }
+}

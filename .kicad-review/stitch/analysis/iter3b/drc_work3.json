@@ -1,0 +1,193 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T12:32:39+0100",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.9",
+    "schematic_parity": [],
+    "source": "EEG_Kicad_Project.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.1798 mm)",
+            "items": [
+                {
+                    "description": "Via [SPI1_MISO] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 143.85,
+                        "y": 121.25
+                    },
+                    "uuid": "d0c2f636-1b12-4ce5-ba16-19887140888d"
+                },
+                {
+                    "description": "Zone 'B_GND' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 100.0
+                    },
+                    "uuid": "59c9c0db-8f51-4dfd-886d-50fd1c5d8f73"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.1798 mm)",
+            "items": [
+                {
+                    "description": "Via [SPI1_MISO] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 143.85,
+                        "y": 121.25
+                    },
+                    "uuid": "d0c2f636-1b12-4ce5-ba16-19887140888d"
+                },
+                {
+                    "description": "Zone 'In1_GND' [GND] on In1.Cu, priority 0",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 100.0
+                    },
+                    "uuid": "d36ca911-bd4a-4b1d-87b8-b3a537dd4420"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.1798 mm)",
+            "items": [
+                {
+                    "description": "Via [SPI1_MISO] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 143.85,
+                        "y": 121.25
+                    },
+                    "uuid": "d0c2f636-1b12-4ce5-ba16-19887140888d"
+                },
+                {
+                    "description": "Zone 'In2_SPI_GND' [GND] on In2.Cu, priority 3",
+                    "pos": {
+                        "x": 142.85,
+                        "y": 118.75
+                    },
+                    "uuid": "a9680794-103a-4760-982a-5bd2d82a2413"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Footprint 'TestPoint_Pad_D1.0mm' does not match copy in library 'TestPoint'.",
+            "items": [
+                {
+                    "description": "Footprint TP6",
+                    "pos": {
+                        "x": 145.9,
+                        "y": 128.4
+                    },
+                    "uuid": "c1a429ea-4c20-4214-baef-aded84cb64ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "comment": "",
+            "description": "Footprint 'USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal' does not match copy in library 'Connector_USB'.",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 103.675,
+                        "y": 130.0
+                    },
+                    "uuid": "9844725c-0e72-478c-92a8-9da756f5f4ae"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "comment": "",
+            "description": "Footprint 'SOT-363_SC-70-6' does not match copy in library 'Package_TO_SOT_SMD'.",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Footprint U11",
+                    "pos": {
+                        "x": 172.6,
+                        "y": 135.2
+                    },
+                    "uuid": "2b53f156-61f4-4e63-af54-6be32e5818d9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "comment": "",
+            "description": "Footprint 'SOT-363_SC-70-6' does not match copy in library 'Package_TO_SOT_SMD'.",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Footprint U12",
+                    "pos": {
+                        "x": 172.6,
+                        "y": 140.28
+                    },
+                    "uuid": "63f081e0-d5da-4ad4-84bd-bb52ed3a33c0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "comment": "",
+            "description": "Footprint 'SOT-363_SC-70-6' does not match copy in library 'Package_TO_SOT_SMD'.",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Footprint U10",
+                    "pos": {
+                        "x": 172.6,
+                        "y": 125.04
+                    },
+                    "uuid": "996036ec-652e-4aac-9a21-18cb01de1df8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "comment": "",
+            "description": "Silkscreen clipped by board edge",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 120.5,
+                        "y": 138.0
+                    },
+                    "uuid": "cb785802-f59e-4b7d-8475-cc537114465d"
+                },
+                {
+                    "description": "Segment of U7 on F.Silkscreen",
+                    "pos": {
+                        "x": 113.71,
+                        "y": 140.715
+                    },
+                    "uuid": "2ccb7d8d-a744-49ea-aab7-cbf9b04b7676"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        }
+    ]
+}

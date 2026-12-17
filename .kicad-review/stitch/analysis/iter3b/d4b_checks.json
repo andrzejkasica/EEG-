@@ -1,0 +1,294 @@
+{
+ "a_previously_broken": [
+  {
+   "pad": "U1.18",
+   "net": "GND",
+   "fp_zone_connect": null,
+   "pad_zone_connect": null,
+   "effective": "zone(solid on F)",
+   "nearest_thermal_knockout": "Y1.2",
+   "dist_to_knockout_mm": 6.98
+  },
+  {
+   "pad": "C4.2",
+   "net": "GND",
+   "fp_zone_connect": null,
+   "pad_zone_connect": null,
+   "effective": "zone(solid on F)",
+   "nearest_thermal_knockout": "U3.33",
+   "dist_to_knockout_mm": 6.62
+  },
+  {
+   "pad": "C3.2",
+   "net": "GND",
+   "fp_zone_connect": null,
+   "pad_zone_connect": null,
+   "effective": "zone(solid on F)",
+   "nearest_thermal_knockout": "Y1.2",
+   "dist_to_knockout_mm": 1.474
+  },
+  {
+   "pad": "C8.2",
+   "net": "GND",
+   "fp_zone_connect": null,
+   "pad_zone_connect": null,
+   "effective": "zone(solid on F)",
+   "nearest_thermal_knockout": "Y1.2",
+   "dist_to_knockout_mm": 8.18
+  },
+  {
+   "pad": "C14.2",
+   "net": "GND",
+   "fp_zone_connect": null,
+   "pad_zone_connect": null,
+   "effective": "zone(solid on F)",
+   "nearest_thermal_knockout": "U2.4",
+   "dist_to_knockout_mm": 4.327
+  },
+  {
+   "pad": "U9.15",
+   "net": "GND",
+   "fp_zone_connect": null,
+   "pad_zone_connect": null,
+   "effective": "zone(solid on F)",
+   "nearest_thermal_knockout": "J3.5",
+   "dist_to_knockout_mm": 13.354
+  },
+  {
+   "pad": "C6.2",
+   "net": "GND",
+   "fp_zone_connect": null,
+   "pad_zone_connect": null,
+   "effective": "zone(solid on F)",
+   "nearest_thermal_knockout": "J3.5",
+   "dist_to_knockout_mm": 8.831
+  }
+ ],
+ "b_solid_near_knockout": [
+  {
+   "pad": "C7.2",
+   "effective": "zone(solid on F)",
+   "ring_fill_base3": 0.364,
+   "ring_fill_est": 0.364,
+   "ring_knocked_out": 0.0
+  },
+  {
+   "pad": "C22.2",
+   "effective": "zone(solid on F)",
+   "ring_fill_base3": 0.117,
+   "ring_fill_est": 0.117,
+   "ring_knocked_out": 0.0
+  },
+  {
+   "pad": "U3.51",
+   "effective": "solid",
+   "ring_fill_base3": 0.12,
+   "ring_fill_est": 0.12,
+   "ring_knocked_out": 0.0
+  },
+  {
+   "pad": "Y1.4",
+   "effective": "solid",
+   "ring_fill_base3": 0.082,
+   "ring_fill_est": 0.082,
+   "ring_knocked_out": 0.0
+  },
+  {
+   "pad": "U1.18",
+   "effective": "zone(solid on F)",
+   "ring_fill_base3": 0.059,
+   "ring_fill_est": 0.059,
+   "ring_knocked_out": 0.0
+  },
+  {
+   "pad": "C4.2",
+   "effective": "zone(solid on F)",
+   "ring_fill_base3": 0.0,
+   "ring_fill_est": 0.0,
+   "ring_knocked_out": 0.0
+  },
+  {
+   "pad": "C3.2",
+   "effective": "zone(solid on F)",
+   "ring_fill_base3": 0.181,
+   "ring_fill_est": 0.181,
+   "ring_knocked_out": 0.0
+  },
+  {
+   "pad": "C8.2",
+   "effective": "zone(solid on F)",
+   "ring_fill_base3": 0.182,
+   "ring_fill_est": 0.182,
+   "ring_knocked_out": 0.0
+  },
+  {
+   "pad": "C14.2",
+   "effective": "zone(solid on F)",
+   "ring_fill_base3": 0.235,
+   "ring_fill_est": 0.235,
+   "ring_knocked_out": 0.0
+  },
+  {
+   "pad": "U9.15",
+   "effective": "zone(solid on F)",
+   "ring_fill_base3": 0.072,
+   "ring_fill_est": 0.072,
+   "ring_knocked_out": 0.0
+  }
+ ],
+ "c_U7": [
+  {
+   "pad": "U7.2",
+   "net": "GND_PRI",
+   "type": "thru_hole",
+   "layers": [
+    "*.Cu",
+    "*.Mask"
+   ],
+   "size": [
+    1.5,
+    1.5
+   ],
+   "shape": "circle",
+   "drill": [
+    "1"
+   ],
+   "per_layer": {
+    "F.Cu": {
+     "zones": [
+      [
+       "F_GND_PRI",
+       "solid",
+       0.4,
+       0.4
+      ]
+     ],
+     "ring_contact_frac": 0.0,
+     "contact_arcs": 0,
+     "nearest_fill_mm": 1.121,
+     "tracks": [
+      "7193a03e"
+     ]
+    },
+    "In1.Cu": {
+     "zones": [
+      [
+       "In1_GND_PRI",
+       "thermal",
+       0.3,
+       0.4
+      ]
+     ],
+     "ring_contact_frac": 0.0,
+     "contact_arcs": 0,
+     "nearest_fill_mm": 1.121,
+     "tracks": []
+    },
+    "In2.Cu": {
+     "zones": [],
+     "ring_contact_frac": 0.0,
+     "contact_arcs": 0,
+     "nearest_fill_mm": null,
+     "tracks": []
+    },
+    "B.Cu": {
+     "zones": [
+      [
+       "B_GND_PRI",
+       "thermal",
+       0.4,
+       0.4
+      ]
+     ],
+     "ring_contact_frac": 0.0,
+     "contact_arcs": 0,
+     "nearest_fill_mm": 1.121,
+     "tracks": []
+    }
+   },
+   "vias_in_pad": []
+  },
+  {
+   "pad": "U7.4",
+   "net": "GND",
+   "type": "thru_hole",
+   "layers": [
+    "*.Cu",
+    "*.Mask"
+   ],
+   "size": [
+    1.5,
+    1.5
+   ],
+   "shape": "circle",
+   "drill": [
+    "1"
+   ],
+   "per_layer": {
+    "F.Cu": {
+     "zones": [
+      [
+       "F_GND",
+       "solid",
+       0.4,
+       0.4
+      ]
+     ],
+     "ring_contact_frac": 0.0,
+     "contact_arcs": 0,
+     "nearest_fill_mm": 0.923,
+     "tracks": []
+    },
+    "In1.Cu": {
+     "zones": [
+      [
+       "In1_GND",
+       "thermal",
+       0.3,
+       0.4
+      ]
+     ],
+     "ring_contact_frac": 0.0,
+     "contact_arcs": 0,
+     "nearest_fill_mm": 0.923,
+     "tracks": []
+    },
+    "In2.Cu": {
+     "zones": [
+      [
+       "In2_GND_FILL",
+       "thermal",
+       0.3,
+       0.4
+      ],
+      [
+       "In2_SPI_GND",
+       "thermal",
+       0.3,
+       0.4
+      ]
+     ],
+     "ring_contact_frac": 0.0,
+     "contact_arcs": 0,
+     "nearest_fill_mm": 1.953,
+     "tracks": []
+    },
+    "B.Cu": {
+     "zones": [
+      [
+       "B_GND",
+       "thermal",
+       0.4,
+       0.4
+      ]
+     ],
+     "ring_contact_frac": 0.0,
+     "contact_arcs": 0,
+     "nearest_fill_mm": 0.923,
+     "tracks": []
+    }
+   },
+   "vias_in_pad": []
+  }
+ ]
+}

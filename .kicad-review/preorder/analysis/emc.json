@@ -1,0 +1,1509 @@
+{
+  "analyzer_type": "emc",
+  "schema_version": "1.4.0",
+  "inputs": {
+    "source_files": [
+      "/home/andrzej/Documents/Repos/EEG-/.kicad-review/preorder/analysis/schematic.json",
+      "/home/andrzej/Documents/Repos/EEG-/.kicad-review/preorder/analysis/pcb.json"
+    ],
+    "source_hashes": {
+      "/home/andrzej/Documents/Repos/EEG-/.kicad-review/preorder/analysis/schematic.json": "eaf1aab94304ef65f929539d2cb1ef4b72f8f70d9ce31f7be7b4a121526c6401",
+      "/home/andrzej/Documents/Repos/EEG-/.kicad-review/preorder/analysis/pcb.json": "5317a4687d3684b8a604c69580abbe668b2bb18dd155014c3f55d64279a31d24"
+    },
+    "run_id": "20261202T192946Z-43bcda",
+    "config_hash": null,
+    "upstream_artifacts": {
+      "schematic": {
+        "path": "/home/andrzej/Documents/Repos/EEG-/.kicad-review/preorder/analysis/schematic.json",
+        "sha256": "eaf1aab94304ef65f929539d2cb1ef4b72f8f70d9ce31f7be7b4a121526c6401",
+        "schema_version": "1.4.0",
+        "run_id": "20261202T192946Z-43bcda"
+      },
+      "pcb": {
+        "path": "/home/andrzej/Documents/Repos/EEG-/.kicad-review/preorder/analysis/pcb.json",
+        "sha256": "5317a4687d3684b8a604c69580abbe668b2bb18dd155014c3f55d64279a31d24",
+        "schema_version": "1.4.0",
+        "run_id": "20261202T192946Z-43bcda"
+      }
+    }
+  },
+  "compat": {
+    "minimum_consumer_version": "1.4.0",
+    "deprecated_fields": [],
+    "experimental_fields": []
+  },
+  "summary": {
+    "total_findings": 21,
+    "categories_checked": 8,
+    "active": 21,
+    "suppressed": 0,
+    "by_severity": {
+      "error": 3,
+      "warning": 12,
+      "info": 6
+    },
+    "emc_risk_score": 38.5
+  },
+  "target_standard": "fcc-class-b",
+  "findings": [
+    {
+      "category": "ground_plane",
+      "severity": "info",
+      "rule_id": "GP-001",
+      "confidence": "deterministic",
+      "title": "Return path analysis data not available",
+      "description": "PCB analysis did not include return path continuity data. Run the PCB analyzer with --full flag to enable GP-001 reference plane coverage checking.",
+      "components": [],
+      "nets": [],
+      "recommendation": "Re-run PCB analysis with: python3 analyze_pcb.py <file> --full",
+      "detector": "emc_ground_plane",
+      "summary": "Return path analysis data not available",
+      "pins": [],
+      "evidence_source": "topology",
+      "report_context": {
+        "section": "Ground Plane",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "emc:GP-001:c6f889950823"
+    },
+    {
+      "category": "ground_plane",
+      "severity": "warning",
+      "rule_id": "GP-004",
+      "confidence": "deterministic",
+      "title": "Low ground plane fill ratio",
+      "description": "Ground zone on In2.Cu has 28% fill ratio. Excessive routing or thermal relief patterns may be reducing ground plane effectiveness.",
+      "components": [],
+      "nets": [
+        "GND"
+      ],
+      "recommendation": "Reduce routing density on this layer or move signals to other layers.",
+      "detector": "emc_ground_plane",
+      "summary": "Low ground plane fill ratio",
+      "pins": [],
+      "evidence_source": "topology",
+      "report_context": {
+        "section": "Ground Plane",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "layer": "In2.Cu",
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "emc:GP-004:gnd"
+    },
+    {
+      "category": "ground_plane",
+      "severity": "warning",
+      "rule_id": "GP-005",
+      "confidence": "deterministic",
+      "title": "2 ground domains detected",
+      "description": "Board has 2 separate ground domains: ?, ?. Multiple ground domains require careful single-point connection to avoid ground loops and EMI.",
+      "components": [],
+      "nets": [
+        "?",
+        "?"
+      ],
+      "recommendation": "Verify ground domains connect at a single, intentional point (typically near the ADC for analog/digital split). Ensure no signal traces cross the domain boundary.",
+      "detector": "emc_ground_plane",
+      "summary": "2 ground domains detected",
+      "pins": [],
+      "evidence_source": "topology",
+      "report_context": {
+        "section": "Ground Plane",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "emc:GP-005:x"
+    },
+    {
+      "category": "io_filtering",
+      "severity": "info",
+      "rule_id": "IO-001",
+      "confidence": "heuristic",
+      "title": "No EMC filtering near J5",
+      "description": "Connector J5 (EXP) has no ferrite bead, CM choke, or ESD protection within 25mm. Unfiltered I/O cables are the dominant source of radiated emissions \u2014 common-mode current as low as 5 \u00b5A can exceed FCC Class B.",
+      "components": [
+        "J5"
+      ],
+      "nets": [],
+      "recommendation": "Add a ferrite bead (e.g., BLM18AG601SN1D, 600\u03a9@100MHz) on signal lines near J5. Add ESD/TVS protection for external interfaces.",
+      "detector": "emc_io_filtering",
+      "summary": "No EMC filtering near J5",
+      "pins": [],
+      "evidence_source": "heuristic_rule",
+      "report_context": {
+        "section": "Io Filtering",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "fix_params": {
+        "type": "add_component",
+        "components": [
+          {
+            "type": "ferrite_bead"
+          }
+        ],
+        "basis": "EMI filter on external I/O"
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "pre_fab"
+      ],
+      "finding_id": "emc:IO-001:j5"
+    },
+    {
+      "category": "io_filtering",
+      "severity": "info",
+      "rule_id": "IO-001",
+      "confidence": "heuristic",
+      "title": "No EMC filtering near J2",
+      "description": "Connector J2 (UART) has no ferrite bead, CM choke, or ESD protection within 25mm. Unfiltered I/O cables are the dominant source of radiated emissions \u2014 common-mode current as low as 5 \u00b5A can exceed FCC Class B.",
+      "components": [
+        "J2"
+      ],
+      "nets": [],
+      "recommendation": "Add a ferrite bead (e.g., BLM18AG601SN1D, 600\u03a9@100MHz) on signal lines near J2. Add ESD/TVS protection for external interfaces.",
+      "detector": "emc_io_filtering",
+      "summary": "No EMC filtering near J2",
+      "pins": [],
+      "evidence_source": "heuristic_rule",
+      "report_context": {
+        "section": "Io Filtering",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "fix_params": {
+        "type": "add_component",
+        "components": [
+          {
+            "type": "ferrite_bead"
+          }
+        ],
+        "basis": "EMI filter on external I/O"
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "pre_fab"
+      ],
+      "finding_id": "emc:IO-001:j2"
+    },
+    {
+      "category": "io_filtering",
+      "severity": "info",
+      "rule_id": "IO-001",
+      "confidence": "heuristic",
+      "title": "No EMC filtering near J3",
+      "description": "Connector J3 (SWD) has no ferrite bead, CM choke, or ESD protection within 25mm. Unfiltered I/O cables are the dominant source of radiated emissions \u2014 common-mode current as low as 5 \u00b5A can exceed FCC Class B.",
+      "components": [
+        "J3"
+      ],
+      "nets": [],
+      "recommendation": "Add a ferrite bead (e.g., BLM18AG601SN1D, 600\u03a9@100MHz) on signal lines near J3. Add ESD/TVS protection for external interfaces.",
+      "detector": "emc_io_filtering",
+      "summary": "No EMC filtering near J3",
+      "pins": [],
+      "evidence_source": "heuristic_rule",
+      "report_context": {
+        "section": "Io Filtering",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "fix_params": {
+        "type": "add_component",
+        "components": [
+          {
+            "type": "ferrite_bead"
+          }
+        ],
+        "basis": "EMI filter on external I/O"
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "pre_fab"
+      ],
+      "finding_id": "emc:IO-001:j3"
+    },
+    {
+      "category": "io_filtering",
+      "severity": "info",
+      "rule_id": "IO-002",
+      "confidence": "heuristic",
+      "title": "Insufficient ground pins on J3",
+      "description": "J3 (SWD) has 1 ground pin(s) for 3 signal pins. Recommended: at least 2 ground pins for adequate return current path and cable shielding.",
+      "components": [
+        "J3"
+      ],
+      "nets": [],
+      "recommendation": "Ensure J3 has sufficient ground pins. For high-speed interfaces, ground pins should be distributed among signal pins, not grouped at one end.",
+      "detector": "emc_io_filtering",
+      "summary": "Insufficient ground pins on J3",
+      "pins": [],
+      "evidence_source": "heuristic_rule",
+      "report_context": {
+        "section": "Io Filtering",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "pre_fab"
+      ],
+      "finding_id": "emc:IO-002:j3"
+    },
+    {
+      "category": "clock_routing",
+      "severity": "warning",
+      "rule_id": "CK-001",
+      "confidence": "deterministic",
+      "title": "Clock /STM32/RCC_OSC_IN on outer layer",
+      "description": "Clock net /STM32/RCC_OSC_IN is 100% routed on outer layers (microstrip). Inner stripline layers provide better shielding from radiation.",
+      "components": [],
+      "nets": [
+        "/STM32/RCC_OSC_IN"
+      ],
+      "recommendation": "Route clock signals on inner layers (stripline) when possible.",
+      "detector": "emc_clock_routing",
+      "summary": "Clock /STM32/RCC_OSC_IN on outer layer",
+      "pins": [],
+      "evidence_source": "topology",
+      "report_context": {
+        "section": "Clock Routing",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "emc:CK-001:/stm32/rcc_osc_in"
+    },
+    {
+      "category": "clock_routing",
+      "severity": "warning",
+      "rule_id": "CK-001",
+      "confidence": "deterministic",
+      "title": "Clock /STM32/RCC_OSC_OUT on outer layer",
+      "description": "Clock net /STM32/RCC_OSC_OUT is 100% routed on outer layers (microstrip). Inner stripline layers provide better shielding from radiation.",
+      "components": [],
+      "nets": [
+        "/STM32/RCC_OSC_OUT"
+      ],
+      "recommendation": "Route clock signals on inner layers (stripline) when possible.",
+      "detector": "emc_clock_routing",
+      "summary": "Clock /STM32/RCC_OSC_OUT on outer layer",
+      "pins": [],
+      "evidence_source": "topology",
+      "report_context": {
+        "section": "Clock Routing",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "emc:CK-001:/stm32/rcc_osc_out"
+    },
+    {
+      "category": "clock_routing",
+      "severity": "warning",
+      "rule_id": "CK-001",
+      "confidence": "deterministic",
+      "title": "Clock /STM32/SWCLK on outer layer",
+      "description": "Clock net /STM32/SWCLK is 100% routed on outer layers (microstrip). Inner stripline layers provide better shielding from radiation.",
+      "components": [],
+      "nets": [
+        "/STM32/SWCLK"
+      ],
+      "recommendation": "Route clock signals on inner layers (stripline) when possible.",
+      "detector": "emc_clock_routing",
+      "summary": "Clock /STM32/SWCLK on outer layer",
+      "pins": [],
+      "evidence_source": "topology",
+      "report_context": {
+        "section": "Clock Routing",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "emc:CK-001:/stm32/swclk"
+    },
+    {
+      "category": "clock_routing",
+      "severity": "warning",
+      "rule_id": "CK-001",
+      "confidence": "deterministic",
+      "title": "Clock Net-(U3-CLK) on outer layer",
+      "description": "Clock net Net-(U3-CLK) is 100% routed on outer layers (microstrip). Inner stripline layers provide better shielding from radiation.",
+      "components": [],
+      "nets": [
+        "Net-(U3-CLK)"
+      ],
+      "recommendation": "Route clock signals on inner layers (stripline) when possible.",
+      "detector": "emc_clock_routing",
+      "summary": "Clock Net-(U3-CLK) on outer layer",
+      "pins": [],
+      "evidence_source": "topology",
+      "report_context": {
+        "section": "Clock Routing",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "emc:CK-001:net--u3-clk"
+    },
+    {
+      "category": "clock_routing",
+      "severity": "warning",
+      "rule_id": "CK-001",
+      "confidence": "deterministic",
+      "title": "Clock Net-(U3-CLKSEL) on outer layer",
+      "description": "Clock net Net-(U3-CLKSEL) is 100% routed on outer layers (microstrip). Inner stripline layers provide better shielding from radiation.",
+      "components": [],
+      "nets": [
+        "Net-(U3-CLKSEL)"
+      ],
+      "recommendation": "Route clock signals on inner layers (stripline) when possible.",
+      "detector": "emc_clock_routing",
+      "summary": "Clock Net-(U3-CLKSEL) on outer layer",
+      "pins": [],
+      "evidence_source": "topology",
+      "report_context": {
+        "section": "Clock Routing",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "emc:CK-001:net--u3-clksel"
+    },
+    {
+      "category": "clock_routing",
+      "severity": "warning",
+      "rule_id": "CK-001",
+      "confidence": "deterministic",
+      "title": "Clock SPI1_SCK on outer layer",
+      "description": "Clock net SPI1_SCK is 100% routed on outer layers (microstrip). Inner stripline layers provide better shielding from radiation.",
+      "components": [],
+      "nets": [
+        "SPI1_SCK"
+      ],
+      "recommendation": "Route clock signals on inner layers (stripline) when possible.",
+      "detector": "emc_clock_routing",
+      "summary": "Clock SPI1_SCK on outer layer",
+      "pins": [],
+      "evidence_source": "topology",
+      "report_context": {
+        "section": "Clock Routing",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "emc:CK-001:spi1_sck"
+    },
+    {
+      "category": "stackup",
+      "severity": "error",
+      "rule_id": "SU-001",
+      "confidence": "deterministic",
+      "title": "Adjacent signal layers: F.Cu, In1.Cu",
+      "description": "Signal layers F.Cu and In1.Cu are adjacent without a reference plane between them. This causes high crosstalk and poor return path control for signals on both layers.",
+      "components": [],
+      "nets": [],
+      "recommendation": "Reorder stackup to place a ground or power plane between every pair of signal layers.",
+      "detector": "emc_stackup",
+      "summary": "Adjacent signal layers: F.Cu, In1.Cu",
+      "pins": [],
+      "evidence_source": "topology",
+      "report_context": {
+        "section": "Stackup",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "schematic"
+      ],
+      "finding_id": "emc:SU-001:e2cd8b639afb"
+    },
+    {
+      "category": "stackup",
+      "severity": "error",
+      "rule_id": "SU-001",
+      "confidence": "deterministic",
+      "title": "Adjacent signal layers: In1.Cu, In2.Cu",
+      "description": "Signal layers In1.Cu and In2.Cu are adjacent without a reference plane between them. This causes high crosstalk and poor return path control for signals on both layers.",
+      "components": [],
+      "nets": [],
+      "recommendation": "Reorder stackup to place a ground or power plane between every pair of signal layers.",
+      "detector": "emc_stackup",
+      "summary": "Adjacent signal layers: In1.Cu, In2.Cu",
+      "pins": [],
+      "evidence_source": "topology",
+      "report_context": {
+        "section": "Stackup",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "schematic"
+      ],
+      "finding_id": "emc:SU-001:43b5f55aee53"
+    },
+    {
+      "category": "stackup",
+      "severity": "error",
+      "rule_id": "SU-001",
+      "confidence": "deterministic",
+      "title": "Adjacent signal layers: In2.Cu, B.Cu",
+      "description": "Signal layers In2.Cu and B.Cu are adjacent without a reference plane between them. This causes high crosstalk and poor return path control for signals on both layers.",
+      "components": [],
+      "nets": [],
+      "recommendation": "Reorder stackup to place a ground or power plane between every pair of signal layers.",
+      "detector": "emc_stackup",
+      "summary": "Adjacent signal layers: In2.Cu, B.Cu",
+      "pins": [],
+      "evidence_source": "topology",
+      "report_context": {
+        "section": "Stackup",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "schematic"
+      ],
+      "finding_id": "emc:SU-001:e1587101804c"
+    },
+    {
+      "category": "emission_estimate",
+      "severity": "info",
+      "rule_id": "EE-001",
+      "confidence": "heuristic",
+      "title": "Board cavity resonance frequencies",
+      "description": "Board (80\u00d760mm, \u03b5r=4.4) cavity resonances: (1,0) at 893 MHz; (0,1) at 1191 MHz; (1,1) at 1489 MHz; (2,0) at 1787 MHz; (2,1) at 2147 MHz. PDN impedance spikes at these frequencies. Ensure adequate decoupling at and around these frequencies.",
+      "components": [],
+      "nets": [],
+      "recommendation": "Add decoupling capacitors with SRF near these frequencies.",
+      "detector": "emc_emission_estimate",
+      "summary": "Board cavity resonance frequencies",
+      "pins": [],
+      "evidence_source": "heuristic_rule",
+      "report_context": {
+        "section": "Emission Estimate",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "schematic"
+      ],
+      "finding_id": "emc:EE-001:14ba23cdf0dc"
+    },
+    {
+      "category": "board_edge",
+      "severity": "warning",
+      "rule_id": "BE-002",
+      "confidence": "deterministic",
+      "title": "Incomplete ground pour at board edges",
+      "description": "Ground pour covers ~69% of the board perimeter (9/29 sample points lack nearby ground zone). A continuous ground guard ring around the board perimeter reduces edge radiation. (Note: uses bounding box approximation.)",
+      "components": [],
+      "nets": [],
+      "recommendation": "Add ground pour on outer layers extending to within 2mm of all board edges, connected by stitching vias.",
+      "detector": "emc_board_edge",
+      "summary": "Incomplete ground pour at board edges",
+      "pins": [],
+      "evidence_source": "topology",
+      "report_context": {
+        "section": "Board Edge",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "emc:BE-002:2a3e0d8b96e2"
+    },
+    {
+      "category": "esd_path",
+      "severity": "warning",
+      "rule_id": "ES-001",
+      "confidence": "heuristic",
+      "title": "ESD device U12 far from connector J4",
+      "description": "U12 (esd_ic) is 19.6mm from J4. Estimated pre-TVS trace inductance: ~14nH \u2192 ~515V overshoot during 8kV ESD strike (dI/dt = 37.5 GA/s). Recommended: <10mm.",
+      "components": [
+        "U12",
+        "J4"
+      ],
+      "nets": [],
+      "recommendation": "Move U12 closer to J4. The ESD current path from connector to TVS should be as short as possible.",
+      "detector": "emc_esd_path",
+      "summary": "ESD device U12 far from connector J4",
+      "pins": [],
+      "evidence_source": "heuristic_rule",
+      "report_context": {
+        "section": "Esd Path",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "fix_params": {
+        "type": "add_protection",
+        "components": [
+          {
+            "type": "tvs_diode"
+          }
+        ],
+        "basis": "ESD protection on external pins"
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "pre_fab"
+      ],
+      "finding_id": "emc:ES-001:u12"
+    },
+    {
+      "category": "diff_pair",
+      "severity": "warning",
+      "rule_id": "DP-004",
+      "confidence": "deterministic",
+      "title": "USB diff pair on outer layer",
+      "description": "Net USB_OTG_FS_DP (USB diff pair) is 100% routed on outer layers. Inner stripline layers provide better shielding and lower radiation for high-speed differential pairs.",
+      "components": [
+        "U1"
+      ],
+      "nets": [
+        "USB_OTG_FS_DP"
+      ],
+      "recommendation": "Route differential pairs on inner stripline layers when possible for reduced EMI.",
+      "detector": "emc_diff_pair",
+      "summary": "USB diff pair on outer layer",
+      "pins": [],
+      "evidence_source": "topology",
+      "report_context": {
+        "section": "Diff Pair",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "emc:DP-004:u1"
+    },
+    {
+      "category": "diff_pair",
+      "severity": "warning",
+      "rule_id": "DP-004",
+      "confidence": "deterministic",
+      "title": "USB diff pair on outer layer",
+      "description": "Net USB_OTG_FS_DM (USB diff pair) is 100% routed on outer layers. Inner stripline layers provide better shielding and lower radiation for high-speed differential pairs.",
+      "components": [
+        "U1"
+      ],
+      "nets": [
+        "USB_OTG_FS_DM"
+      ],
+      "recommendation": "Route differential pairs on inner stripline layers when possible for reduced EMI.",
+      "detector": "emc_diff_pair",
+      "summary": "USB diff pair on outer layer",
+      "pins": [],
+      "evidence_source": "topology",
+      "report_context": {
+        "section": "Diff Pair",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "suppressed": false,
+      "suppression_reason": "",
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "emc:DP-004:u1#1"
+    }
+  ],
+  "assessments": [],
+  "per_net_scores": [
+    {
+      "net": "?",
+      "score": 94.0,
+      "finding_count": 2,
+      "rules": [
+        "GP-005"
+      ]
+    },
+    {
+      "net": "GND",
+      "score": 97.0,
+      "finding_count": 1,
+      "rules": [
+        "GP-004"
+      ]
+    },
+    {
+      "net": "/STM32/RCC_OSC_IN",
+      "score": 97.0,
+      "finding_count": 1,
+      "rules": [
+        "CK-001"
+      ]
+    },
+    {
+      "net": "/STM32/RCC_OSC_OUT",
+      "score": 97.0,
+      "finding_count": 1,
+      "rules": [
+        "CK-001"
+      ]
+    },
+    {
+      "net": "/STM32/SWCLK",
+      "score": 97.0,
+      "finding_count": 1,
+      "rules": [
+        "CK-001"
+      ]
+    },
+    {
+      "net": "Net-(U3-CLK)",
+      "score": 97.0,
+      "finding_count": 1,
+      "rules": [
+        "CK-001"
+      ]
+    },
+    {
+      "net": "Net-(U3-CLKSEL)",
+      "score": 97.0,
+      "finding_count": 1,
+      "rules": [
+        "CK-001"
+      ]
+    },
+    {
+      "net": "SPI1_SCK",
+      "score": 97.0,
+      "finding_count": 1,
+      "rules": [
+        "CK-001"
+      ]
+    },
+    {
+      "net": "USB_OTG_FS_DP",
+      "score": 97.0,
+      "finding_count": 1,
+      "rules": [
+        "DP-004"
+      ]
+    },
+    {
+      "net": "USB_OTG_FS_DM",
+      "score": 97.0,
+      "finding_count": 1,
+      "rules": [
+        "DP-004"
+      ]
+    }
+  ],
+  "test_plan": {
+    "frequency_bands": [
+      {
+        "band": "30-88 MHz",
+        "freq_min_hz": 30000000.0,
+        "freq_max_hz": 88000000.0,
+        "risk_level": "medium",
+        "source_count": 2,
+        "sources": [
+          "Y1 8.0MHz harmonic 4 (32.0MHz)",
+          "Y1 8.0MHz harmonic 5 (40.0MHz)"
+        ]
+      },
+      {
+        "band": "88-216 MHz",
+        "freq_min_hz": 88000000.0,
+        "freq_max_hz": 216000000.0,
+        "risk_level": "none",
+        "source_count": 0,
+        "sources": []
+      },
+      {
+        "band": "216-960 MHz",
+        "freq_min_hz": 216000000.0,
+        "freq_max_hz": 960000000.0,
+        "risk_level": "none",
+        "source_count": 0,
+        "sources": []
+      },
+      {
+        "band": "960-40000 MHz",
+        "freq_min_hz": 960000000.0,
+        "freq_max_hz": 40000000000.0,
+        "risk_level": "none",
+        "source_count": 0,
+        "sources": []
+      }
+    ],
+    "interface_risks": [
+      {
+        "connector": "J5",
+        "value": "EXP",
+        "protocol": "unknown",
+        "risk_score": 5,
+        "reasons": [
+          "No EMC filtering detected"
+        ]
+      },
+      {
+        "connector": "J2",
+        "value": "UART",
+        "protocol": "unknown",
+        "risk_score": 5,
+        "reasons": [
+          "No EMC filtering detected"
+        ]
+      },
+      {
+        "connector": "J3",
+        "value": "SWD",
+        "protocol": "unknown",
+        "risk_score": 5,
+        "reasons": [
+          "No EMC filtering detected"
+        ]
+      },
+      {
+        "connector": "J4",
+        "value": "ELECTRODES",
+        "protocol": "unknown",
+        "risk_score": 3,
+        "reasons": [
+          "General I/O"
+        ]
+      },
+      {
+        "connector": "J1",
+        "value": "USB_C_Receptacle_USB2.0_14P",
+        "protocol": "unknown",
+        "risk_score": 3,
+        "reasons": [
+          "General I/O"
+        ]
+      }
+    ],
+    "probe_points": [
+      {
+        "x": 153.2,
+        "y": 152.6,
+        "type": "inductor",
+        "ref": "L4",
+        "reason": "Switching inductor \u2014 highest dI/dt source"
+      },
+      {
+        "x": 137.5,
+        "y": 144.5,
+        "type": "inductor",
+        "ref": "L1",
+        "reason": "Switching inductor \u2014 highest dI/dt source"
+      },
+      {
+        "x": 136.9,
+        "y": 154.2,
+        "type": "inductor",
+        "ref": "L2",
+        "reason": "Switching inductor \u2014 highest dI/dt source"
+      },
+      {
+        "x": 153.0,
+        "y": 147.5,
+        "type": "inductor",
+        "ref": "L3",
+        "reason": "Switching inductor \u2014 highest dI/dt source"
+      },
+      {
+        "x": 135.5,
+        "y": 128.8,
+        "type": "crystal",
+        "ref": "Y1",
+        "reason": "Crystal/oscillator \u2014 clock harmonics source"
+      },
+      {
+        "x": 150.2,
+        "y": 103.0,
+        "type": "unfiltered_connector",
+        "ref": "J5",
+        "reason": "Unfiltered I/O \u2014 cable radiation risk"
+      },
+      {
+        "x": 141.4,
+        "y": 103.0,
+        "type": "unfiltered_connector",
+        "ref": "J2",
+        "reason": "Unfiltered I/O \u2014 cable radiation risk"
+      },
+      {
+        "x": 127.5,
+        "y": 103.0,
+        "type": "unfiltered_connector",
+        "ref": "J3",
+        "reason": "Unfiltered I/O \u2014 cable radiation risk"
+      }
+    ]
+  },
+  "regulatory_coverage": {
+    "market": "medical",
+    "applicable_standards": [
+      "EN 55032 + EN 60601-1-2",
+      "EN 55032 + EN 60601-1-2",
+      "IEC 61000-4-2 Level 4",
+      "IEC 61000-4-3 (10 V/m)",
+      "IEC 61000-4-5 Level 4"
+    ],
+    "coverage_matrix": [
+      {
+        "standard": "EN 55032 + EN 60601-1-2",
+        "test_type": "radiated",
+        "coverage": "minimal",
+        "checked_rules": [
+          "GP-001",
+          "GP-004",
+          "GP-005",
+          "CK-001",
+          "SU-001",
+          "IO-001",
+          "DP-004",
+          "BE-002",
+          "EE-001"
+        ],
+        "total_applicable_rules": 23,
+        "note": "Design rule checks identify common radiation sources. Cannot predict absolute emission levels."
+      },
+      {
+        "standard": "EN 55032 + EN 60601-1-2",
+        "test_type": "conducted",
+        "coverage": "indirect",
+        "checked_rules": [],
+        "total_applicable_rules": 4,
+        "note": "Switching harmonic analysis and decoupling checks. EMI filter verification not yet implemented."
+      },
+      {
+        "standard": "IEC 61000-4-2 Level 4",
+        "test_type": "esd",
+        "coverage": "partial",
+        "checked_rules": [
+          "IO-001"
+        ],
+        "total_applicable_rules": 1,
+        "note": "Checks for ESD/TVS presence near connectors. Does not verify protection path routing or clamping voltage."
+      },
+      {
+        "standard": "IEC 61000-4-3 (10 V/m)",
+        "test_type": "radiated_immunity",
+        "coverage": "lab_only",
+        "checked_rules": [],
+        "total_applicable_rules": 0,
+        "note": "Radiated RF immunity requires lab testing. Ground plane and decoupling quality help."
+      },
+      {
+        "standard": "IEC 61000-4-5 Level 4",
+        "test_type": "surge",
+        "coverage": "lab_only",
+        "checked_rules": [],
+        "total_applicable_rules": 0,
+        "note": "Surge immunity requires lab testing. TVS/MOV placement checks provide indirect coverage."
+      }
+    ]
+  },
+  "category_summary": {
+    "ground_plane": {
+      "count": 3,
+      "max_severity": "warning",
+      "severities": {
+        "error": 0,
+        "warning": 2,
+        "info": 1
+      },
+      "suppressed_count": 0
+    },
+    "io_filtering": {
+      "count": 4,
+      "max_severity": "info",
+      "severities": {
+        "error": 0,
+        "warning": 0,
+        "info": 4
+      },
+      "suppressed_count": 0
+    },
+    "clock_routing": {
+      "count": 6,
+      "max_severity": "warning",
+      "severities": {
+        "error": 0,
+        "warning": 6,
+        "info": 0
+      },
+      "suppressed_count": 0
+    },
+    "stackup": {
+      "count": 3,
+      "max_severity": "error",
+      "severities": {
+        "error": 3,
+        "warning": 0,
+        "info": 0
+      },
+      "suppressed_count": 0
+    },
+    "emission_estimate": {
+      "count": 1,
+      "max_severity": "info",
+      "severities": {
+        "error": 0,
+        "warning": 0,
+        "info": 1
+      },
+      "suppressed_count": 0
+    },
+    "board_edge": {
+      "count": 1,
+      "max_severity": "warning",
+      "severities": {
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "suppressed_count": 0
+    },
+    "esd_path": {
+      "count": 1,
+      "max_severity": "warning",
+      "severities": {
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "suppressed_count": 0
+    },
+    "diff_pair": {
+      "count": 2,
+      "max_severity": "warning",
+      "severities": {
+        "error": 0,
+        "warning": 2,
+        "info": 0
+      },
+      "suppressed_count": 0
+    }
+  },
+  "board_info": {
+    "board_width_mm": 80.0,
+    "board_height_mm": 60.0,
+    "layer_count": 4,
+    "footprint_count": 156,
+    "via_count": 140,
+    "has_stackup": true,
+    "board_thickness_mm": 1.6,
+    "total_components": 149,
+    "total_nets": 127,
+    "highest_frequency_hz": 8000000.0,
+    "crystal_frequencies_hz": [
+      8000000.0
+    ]
+  },
+  "elapsed_s": 0.006,
+  "audience_summary": {
+    "designer": {
+      "total_findings": 21,
+      "by_severity": {
+        "error": 3,
+        "warning": 12,
+        "info": 6
+      },
+      "by_category": {
+        "ground_plane": 3,
+        "io_filtering": 4,
+        "clock_routing": 6,
+        "stackup": 3,
+        "emission_estimate": 1,
+        "board_edge": 1,
+        "esd_path": 1,
+        "diff_pair": 2
+      },
+      "top_issues": [
+        {
+          "category": "stackup",
+          "severity": "error",
+          "rule_id": "SU-001",
+          "confidence": "deterministic",
+          "title": "Adjacent signal layers: F.Cu, In1.Cu",
+          "description": "Signal layers F.Cu and In1.Cu are adjacent without a reference plane between them. This causes high crosstalk and poor return path control for signals on both layers.",
+          "components": [],
+          "nets": [],
+          "recommendation": "Reorder stackup to place a ground or power plane between every pair of signal layers.",
+          "detector": "emc_stackup",
+          "summary": "Adjacent signal layers: F.Cu, In1.Cu",
+          "pins": [],
+          "evidence_source": "topology",
+          "report_context": {
+            "section": "Stackup",
+            "impact": "",
+            "standard_ref": ""
+          },
+          "suppressed": false,
+          "suppression_reason": "",
+          "stages": [
+            "schematic"
+          ],
+          "finding_id": "emc:SU-001:e2cd8b639afb"
+        },
+        {
+          "category": "stackup",
+          "severity": "error",
+          "rule_id": "SU-001",
+          "confidence": "deterministic",
+          "title": "Adjacent signal layers: In1.Cu, In2.Cu",
+          "description": "Signal layers In1.Cu and In2.Cu are adjacent without a reference plane between them. This causes high crosstalk and poor return path control for signals on both layers.",
+          "components": [],
+          "nets": [],
+          "recommendation": "Reorder stackup to place a ground or power plane between every pair of signal layers.",
+          "detector": "emc_stackup",
+          "summary": "Adjacent signal layers: In1.Cu, In2.Cu",
+          "pins": [],
+          "evidence_source": "topology",
+          "report_context": {
+            "section": "Stackup",
+            "impact": "",
+            "standard_ref": ""
+          },
+          "suppressed": false,
+          "suppression_reason": "",
+          "stages": [
+            "schematic"
+          ],
+          "finding_id": "emc:SU-001:43b5f55aee53"
+        },
+        {
+          "category": "stackup",
+          "severity": "error",
+          "rule_id": "SU-001",
+          "confidence": "deterministic",
+          "title": "Adjacent signal layers: In2.Cu, B.Cu",
+          "description": "Signal layers In2.Cu and B.Cu are adjacent without a reference plane between them. This causes high crosstalk and poor return path control for signals on both layers.",
+          "components": [],
+          "nets": [],
+          "recommendation": "Reorder stackup to place a ground or power plane between every pair of signal layers.",
+          "detector": "emc_stackup",
+          "summary": "Adjacent signal layers: In2.Cu, B.Cu",
+          "pins": [],
+          "evidence_source": "topology",
+          "report_context": {
+            "section": "Stackup",
+            "impact": "",
+            "standard_ref": ""
+          },
+          "suppressed": false,
+          "suppression_reason": "",
+          "stages": [
+            "schematic"
+          ],
+          "finding_id": "emc:SU-001:e1587101804c"
+        },
+        {
+          "category": "ground_plane",
+          "severity": "warning",
+          "rule_id": "GP-004",
+          "confidence": "deterministic",
+          "title": "Low ground plane fill ratio",
+          "description": "Ground zone on In2.Cu has 28% fill ratio. Excessive routing or thermal relief patterns may be reducing ground plane effectiveness.",
+          "components": [],
+          "nets": [
+            "GND"
+          ],
+          "recommendation": "Reduce routing density on this layer or move signals to other layers.",
+          "detector": "emc_ground_plane",
+          "summary": "Low ground plane fill ratio",
+          "pins": [],
+          "evidence_source": "topology",
+          "report_context": {
+            "section": "Ground Plane",
+            "impact": "",
+            "standard_ref": ""
+          },
+          "layer": "In2.Cu",
+          "suppressed": false,
+          "suppression_reason": "",
+          "stages": [
+            "layout"
+          ],
+          "finding_id": "emc:GP-004:gnd"
+        },
+        {
+          "category": "ground_plane",
+          "severity": "warning",
+          "rule_id": "GP-005",
+          "confidence": "deterministic",
+          "title": "2 ground domains detected",
+          "description": "Board has 2 separate ground domains: ?, ?. Multiple ground domains require careful single-point connection to avoid ground loops and EMI.",
+          "components": [],
+          "nets": [
+            "?",
+            "?"
+          ],
+          "recommendation": "Verify ground domains connect at a single, intentional point (typically near the ADC for analog/digital split). Ensure no signal traces cross the domain boundary.",
+          "detector": "emc_ground_plane",
+          "summary": "2 ground domains detected",
+          "pins": [],
+          "evidence_source": "topology",
+          "report_context": {
+            "section": "Ground Plane",
+            "impact": "",
+            "standard_ref": ""
+          },
+          "suppressed": false,
+          "suppression_reason": "",
+          "stages": [
+            "layout"
+          ],
+          "finding_id": "emc:GP-005:x"
+        },
+        {
+          "category": "clock_routing",
+          "severity": "warning",
+          "rule_id": "CK-001",
+          "confidence": "deterministic",
+          "title": "Clock /STM32/RCC_OSC_IN on outer layer",
+          "description": "Clock net /STM32/RCC_OSC_IN is 100% routed on outer layers (microstrip). Inner stripline layers provide better shielding from radiation.",
+          "components": [],
+          "nets": [
+            "/STM32/RCC_OSC_IN"
+          ],
+          "recommendation": "Route clock signals on inner layers (stripline) when possible.",
+          "detector": "emc_clock_routing",
+          "summary": "Clock /STM32/RCC_OSC_IN on outer layer",
+          "pins": [],
+          "evidence_source": "topology",
+          "report_context": {
+            "section": "Clock Routing",
+            "impact": "",
+            "standard_ref": ""
+          },
+          "suppressed": false,
+          "suppression_reason": "",
+          "stages": [
+            "layout"
+          ],
+          "finding_id": "emc:CK-001:/stm32/rcc_osc_in"
+        },
+        {
+          "category": "clock_routing",
+          "severity": "warning",
+          "rule_id": "CK-001",
+          "confidence": "deterministic",
+          "title": "Clock /STM32/RCC_OSC_OUT on outer layer",
+          "description": "Clock net /STM32/RCC_OSC_OUT is 100% routed on outer layers (microstrip). Inner stripline layers provide better shielding from radiation.",
+          "components": [],
+          "nets": [
+            "/STM32/RCC_OSC_OUT"
+          ],
+          "recommendation": "Route clock signals on inner layers (stripline) when possible.",
+          "detector": "emc_clock_routing",
+          "summary": "Clock /STM32/RCC_OSC_OUT on outer layer",
+          "pins": [],
+          "evidence_source": "topology",
+          "report_context": {
+            "section": "Clock Routing",
+            "impact": "",
+            "standard_ref": ""
+          },
+          "suppressed": false,
+          "suppression_reason": "",
+          "stages": [
+            "layout"
+          ],
+          "finding_id": "emc:CK-001:/stm32/rcc_osc_out"
+        },
+        {
+          "category": "clock_routing",
+          "severity": "warning",
+          "rule_id": "CK-001",
+          "confidence": "deterministic",
+          "title": "Clock /STM32/SWCLK on outer layer",
+          "description": "Clock net /STM32/SWCLK is 100% routed on outer layers (microstrip). Inner stripline layers provide better shielding from radiation.",
+          "components": [],
+          "nets": [
+            "/STM32/SWCLK"
+          ],
+          "recommendation": "Route clock signals on inner layers (stripline) when possible.",
+          "detector": "emc_clock_routing",
+          "summary": "Clock /STM32/SWCLK on outer layer",
+          "pins": [],
+          "evidence_source": "topology",
+          "report_context": {
+            "section": "Clock Routing",
+            "impact": "",
+            "standard_ref": ""
+          },
+          "suppressed": false,
+          "suppression_reason": "",
+          "stages": [
+            "layout"
+          ],
+          "finding_id": "emc:CK-001:/stm32/swclk"
+        },
+        {
+          "category": "clock_routing",
+          "severity": "warning",
+          "rule_id": "CK-001",
+          "confidence": "deterministic",
+          "title": "Clock Net-(U3-CLK) on outer layer",
+          "description": "Clock net Net-(U3-CLK) is 100% routed on outer layers (microstrip). Inner stripline layers provide better shielding from radiation.",
+          "components": [],
+          "nets": [
+            "Net-(U3-CLK)"
+          ],
+          "recommendation": "Route clock signals on inner layers (stripline) when possible.",
+          "detector": "emc_clock_routing",
+          "summary": "Clock Net-(U3-CLK) on outer layer",
+          "pins": [],
+          "evidence_source": "topology",
+          "report_context": {
+            "section": "Clock Routing",
+            "impact": "",
+            "standard_ref": ""
+          },
+          "suppressed": false,
+          "suppression_reason": "",
+          "stages": [
+            "layout"
+          ],
+          "finding_id": "emc:CK-001:net--u3-clk"
+        },
+        {
+          "category": "clock_routing",
+          "severity": "warning",
+          "rule_id": "CK-001",
+          "confidence": "deterministic",
+          "title": "Clock Net-(U3-CLKSEL) on outer layer",
+          "description": "Clock net Net-(U3-CLKSEL) is 100% routed on outer layers (microstrip). Inner stripline layers provide better shielding from radiation.",
+          "components": [],
+          "nets": [
+            "Net-(U3-CLKSEL)"
+          ],
+          "recommendation": "Route clock signals on inner layers (stripline) when possible.",
+          "detector": "emc_clock_routing",
+          "summary": "Clock Net-(U3-CLKSEL) on outer layer",
+          "pins": [],
+          "evidence_source": "topology",
+          "report_context": {
+            "section": "Clock Routing",
+            "impact": "",
+            "standard_ref": ""
+          },
+          "suppressed": false,
+          "suppression_reason": "",
+          "stages": [
+            "layout"
+          ],
+          "finding_id": "emc:CK-001:net--u3-clksel"
+        }
+      ]
+    },
+    "reviewer": {
+      "total_findings": 15,
+      "by_category": {
+        "ground_plane": 2,
+        "clock_routing": 6,
+        "stackup": 3,
+        "board_edge": 1,
+        "esd_path": 1,
+        "diff_pair": 2
+      },
+      "top_issues": [
+        {
+          "rule_id": "SU-001",
+          "severity": "error",
+          "summary": "Adjacent signal layers: F.Cu, In1.Cu",
+          "recommendation": "Reorder stackup to place a ground or power plane between every pair of signal layers.",
+          "category": "stackup"
+        },
+        {
+          "rule_id": "SU-001",
+          "severity": "error",
+          "summary": "Adjacent signal layers: In1.Cu, In2.Cu",
+          "recommendation": "Reorder stackup to place a ground or power plane between every pair of signal layers.",
+          "category": "stackup"
+        },
+        {
+          "rule_id": "SU-001",
+          "severity": "error",
+          "summary": "Adjacent signal layers: In2.Cu, B.Cu",
+          "recommendation": "Reorder stackup to place a ground or power plane between every pair of signal layers.",
+          "category": "stackup"
+        },
+        {
+          "rule_id": "GP-004",
+          "severity": "warning",
+          "summary": "Low ground plane fill ratio",
+          "recommendation": "Reduce routing density on this layer or move signals to other layers.",
+          "category": "ground_plane"
+        },
+        {
+          "rule_id": "GP-005",
+          "severity": "warning",
+          "summary": "2 ground domains detected",
+          "recommendation": "Verify ground domains connect at a single, intentional point (typically near the ADC for analog/digital split). Ensure no signal traces cross the domain boundary.",
+          "category": "ground_plane"
+        },
+        {
+          "rule_id": "CK-001",
+          "severity": "warning",
+          "summary": "Clock /STM32/RCC_OSC_IN on outer layer",
+          "recommendation": "Route clock signals on inner layers (stripline) when possible.",
+          "category": "clock_routing"
+        },
+        {
+          "rule_id": "CK-001",
+          "severity": "warning",
+          "summary": "Clock /STM32/RCC_OSC_OUT on outer layer",
+          "recommendation": "Route clock signals on inner layers (stripline) when possible.",
+          "category": "clock_routing"
+        },
+        {
+          "rule_id": "CK-001",
+          "severity": "warning",
+          "summary": "Clock /STM32/SWCLK on outer layer",
+          "recommendation": "Route clock signals on inner layers (stripline) when possible.",
+          "category": "clock_routing"
+        },
+        {
+          "rule_id": "CK-001",
+          "severity": "warning",
+          "summary": "Clock Net-(U3-CLK) on outer layer",
+          "recommendation": "Route clock signals on inner layers (stripline) when possible.",
+          "category": "clock_routing"
+        },
+        {
+          "rule_id": "CK-001",
+          "severity": "warning",
+          "summary": "Clock Net-(U3-CLKSEL) on outer layer",
+          "recommendation": "Route clock signals on inner layers (stripline) when possible.",
+          "category": "clock_routing"
+        },
+        {
+          "rule_id": "CK-001",
+          "severity": "warning",
+          "summary": "Clock SPI1_SCK on outer layer",
+          "recommendation": "Route clock signals on inner layers (stripline) when possible.",
+          "category": "clock_routing"
+        },
+        {
+          "rule_id": "BE-002",
+          "severity": "warning",
+          "summary": "Incomplete ground pour at board edges",
+          "recommendation": "Add ground pour on outer layers extending to within 2mm of all board edges, connected by stitching vias.",
+          "category": "board_edge"
+        },
+        {
+          "rule_id": "ES-001",
+          "severity": "warning",
+          "summary": "ESD device U12 far from connector J4",
+          "recommendation": "Move U12 closer to J4. The ESD current path from connector to TVS should be as short as possible.",
+          "category": "esd_path"
+        },
+        {
+          "rule_id": "DP-004",
+          "severity": "warning",
+          "summary": "USB diff pair on outer layer",
+          "recommendation": "Route differential pairs on inner stripline layers when possible for reduced EMI.",
+          "category": "diff_pair"
+        },
+        {
+          "rule_id": "DP-004",
+          "severity": "warning",
+          "summary": "USB diff pair on outer layer",
+          "recommendation": "Route differential pairs on inner stripline layers when possible for reduced EMI.",
+          "category": "diff_pair"
+        }
+      ]
+    },
+    "manager": {
+      "risk_level": "moderate",
+      "blocker_count": 3,
+      "warning_count": 12,
+      "stage_readiness": {
+        "schematic": "needs_work",
+        "layout": "needs_review",
+        "pre_fab": "needs_review",
+        "bring_up": "pass"
+      },
+      "one_liner": "3 errors, 12 warnings across 6 categories. Schematic stage has blockers."
+    }
+  },
+  "trust_summary": {
+    "total_findings": 21,
+    "trust_level": "mixed",
+    "by_confidence": {
+      "deterministic": 15,
+      "heuristic": 6,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 15,
+      "heuristic_rule": 6,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": 0.0
+  },
+  "capability_mode_ref": {
+    "source": "analysis/capability_mode.json",
+    "run_id": "20261202T192946Z-43bcda"
+  }
+}

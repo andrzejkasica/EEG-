@@ -1,0 +1,8 @@
+130c130
+< "U2","TPS60403DBV","Package_TO_SOT_SMD:SOT-23-5","1",""
+---
+> "U2","TPS60403DBVR","Package_TO_SOT_SMD:SOT-23-5","1",""
+134c134
+< "U6","TPS72325DBVT","Package_TO_SOT_SMD:SOT-23-5","1",""
+---
+> "U6","TPS72325DBVRM3","Package_TO_SOT_SMD:SOT-23-5","1",""

@@ -1,0 +1,202 @@
+[
+ {
+  "zone": "F_GND",
+  "pad": "U3.33",
+  "dir": 0,
+  "raster_in": false,
+  "raster_dist": 0.023,
+  "depth_eps005": -0.0427,
+  "depth_eps040": -0.0212,
+  "depth_eps045": -0.0199
+ },
+ {
+  "zone": "F_GND",
+  "pad": "U3.33",
+  "dir": 90,
+  "raster_in": false,
+  "raster_dist": 0.968,
+  "depth_eps005": -0.467,
+  "depth_eps040": -0.5015,
+  "depth_eps045": -0.5064
+ },
+ {
+  "zone": "F_GND",
+  "pad": "U3.33",
+  "dir": 180,
+  "raster_in": true,
+  "raster_dist": 0.002,
+  "depth_eps005": 0.0001,
+  "depth_eps040": 0.0196,
+  "depth_eps045": 0.0203
+ },
+ {
+  "zone": "F_GND",
+  "pad": "U3.33",
+  "dir": 270,
+  "raster_in": true,
+  "raster_dist": 0.0,
+  "depth_eps005": 0.005,
+  "depth_eps040": 0.04,
+  "depth_eps045": 0.045
+ },
+ {
+  "zone": "F_GND",
+  "pad": "U3.49",
+  "dir": 0,
+  "raster_in": true,
+  "raster_dist": 0.0,
+  "depth_eps005": 0.005,
+  "depth_eps040": 0.04,
+  "depth_eps045": 0.045
+ },
+ {
+  "zone": "F_GND",
+  "pad": "U3.49",
+  "dir": 90,
+  "raster_in": false,
+  "raster_dist": 0.617,
+  "depth_eps005": -0.5971,
+  "depth_eps040": -0.6134,
+  "depth_eps045": -0.6159
+ },
+ {
+  "zone": "F_GND",
+  "pad": "U3.49",
+  "dir": 180,
+  "raster_in": false,
+  "raster_dist": 1.14,
+  "depth_eps005": -0.3455,
+  "depth_eps040": -0.3253,
+  "depth_eps045": -0.3253
+ },
+ {
+  "zone": "F_GND",
+  "pad": "U3.49",
+  "dir": 270,
+  "raster_in": false,
+  "raster_dist": 0.009,
+  "depth_eps005": -0.0197,
+  "depth_eps040": -0.0062,
+  "depth_eps045": -0.0044
+ },
+ {
+  "zone": "F_GND",
+  "pad": "U3.51",
+  "dir": 0,
+  "raster_in": false,
+  "raster_dist": 0.96,
+  "depth_eps005": -0.3455,
+  "depth_eps040": -0.3253,
+  "depth_eps045": -0.3253
+ },
+ {
+  "zone": "F_GND",
+  "pad": "U3.51",
+  "dir": 90,
+  "raster_in": true,
+  "raster_dist": 0.002,
+  "depth_eps005": 0.0005,
+  "depth_eps040": 0.0253,
+  "depth_eps045": 0.0253
+ },
+ {
+  "zone": "F_GND",
+  "pad": "U3.51",
+  "dir": 180,
+  "raster_in": false,
+  "raster_dist": 0.992,
+  "depth_eps005": -0.4555,
+  "depth_eps040": -0.4905,
+  "depth_eps045": -0.4955
+ },
+ {
+  "zone": "F_GND",
+  "pad": "U3.51",
+  "dir": 270,
+  "raster_in": false,
+  "raster_dist": 0.009,
+  "depth_eps005": -0.0197,
+  "depth_eps040": -0.0062,
+  "depth_eps045": -0.0044
+ },
+ {
+  "zone": "F_GND",
+  "pad": "U1.18",
+  "dir": 0,
+  "raster_in": false,
+  "raster_dist": 1.121,
+  "depth_eps005": -0.4668,
+  "depth_eps040": -0.5012,
+  "depth_eps045": -0.5061
+ },
+ {
+  "zone": "F_GND",
+  "pad": "U1.18",
+  "dir": 90,
+  "raster_in": false,
+  "raster_dist": 0.011,
+  "depth_eps005": -0.0247,
+  "depth_eps040": -0.0094,
+  "depth_eps045": -0.0079
+ },
+ {
+  "zone": "F_GND",
+  "pad": "U1.18",
+  "dir": 180,
+  "raster_in": false,
+  "raster_dist": 0.313,
+  "depth_eps005": -0.3455,
+  "depth_eps040": -0.3105,
+  "depth_eps045": -0.3055
+ },
+ {
+  "zone": "F_GND",
+  "pad": "U1.18",
+  "dir": 270,
+  "raster_in": false,
+  "raster_dist": 0.967,
+  "depth_eps005": -0.9503,
+  "depth_eps040": -0.9635,
+  "depth_eps045": -0.9655
+ },
+ {
+  "zone": "F_GND",
+  "pad": "C22.2",
+  "dir": 0,
+  "raster_in": true,
+  "raster_dist": 0.003,
+  "depth_eps005": 0.005,
+  "depth_eps040": 0.04,
+  "depth_eps045": 0.045
+ },
+ {
+  "zone": "F_GND",
+  "pad": "C22.2",
+  "dir": 90,
+  "raster_in": false,
+  "raster_dist": 0.363,
+  "depth_eps005": -0.3591,
+  "depth_eps040": -0.3536,
+  "depth_eps045": -0.3529
+ },
+ {
+  "zone": "F_GND",
+  "pad": "C22.2",
+  "dir": 180,
+  "raster_in": false,
+  "raster_dist": 0.507,
+  "depth_eps005": -0.4969,
+  "depth_eps040": -0.4958,
+  "depth_eps045": -0.4959
+ },
+ {
+  "zone": "F_GND",
+  "pad": "C22.2",
+  "dir": 270,
+  "raster_in": false,
+  "raster_dist": 0.034,
+  "depth_eps005": -0.0526,
+  "depth_eps040": -0.035,
+  "depth_eps045": -0.0334
+ }
+]

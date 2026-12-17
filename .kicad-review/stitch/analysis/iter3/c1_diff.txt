@@ -1,0 +1,81 @@
+{
+ "base3_balance": [
+  0,
+  0
+ ],
+ "base3_counts": {
+  "footprint": 156,
+  "zone": 20,
+  "segment": 630,
+  "arc": 0,
+  "via": 189,
+  "gr_line": 53,
+  "gr_arc": 2,
+  "gr_rect": 1,
+  "gr_text": 14,
+  "title_block": 0,
+  "net": 128
+ },
+ "base3_filled_polygon": 105,
+ "base3_uuids": 3743,
+ "work3_balance": [
+  0,
+  0
+ ],
+ "work3_counts": {
+  "footprint": 156,
+  "zone": 20,
+  "segment": 627,
+  "arc": 0,
+  "via": 189,
+  "gr_line": 53,
+  "gr_arc": 2,
+  "gr_rect": 1,
+  "gr_text": 14,
+  "title_block": 1,
+  "net": 128
+ },
+ "work3_filled_polygon": 105,
+ "work3_uuids": 3740
+}
+net names equal: True 128
+CHANGED ('footprint', '12025780-7ce8-462b-9d2d-d9898a1325bd') 1 hunks
+    replace: [0.8] -> [0.35]
+      ctx_old: "Through hole straight pin header, 1x05, 2.54mm pitch, single row" ) ( tags "Through hole pin header THT 1x05 2.54mm single row" ) ( property "Reference" "J3" ( at 0.8 -2.64 0
+      ctx_new: "Through hole straight pin header, 1x05, 2.54mm pitch, single row" ) ( tags "Through hole pin header THT 1x05 2.54mm single row" ) ( property "Reference" "J3" ( at 0.35 -2.64 0
+CHANGED ('footprint', '3135384a-fea1-4bd1-a2d4-445994a10ae0') 1 hunks
+    replace: [2.64] -> [3.54]
+      ctx_old: "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator" ) ( tags "resistor handsolder" ) ( property "Reference" "R34" ( at 2.64 0 0
+      ctx_new: "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator" ) ( tags "resistor handsolder" ) ( property "Reference" "R34" ( at 3.54 0 0
+REMOVED ('segment', '13b0e1b7-a120-44cc-9f47-9182a2234225') (segment (start 143.9 121.3) (end 143.85 121.35) (width 0.2) (layer "B.Cu") (net SPI1_MISO) (uuid "13b0e1b7-a120-44cc-9f47-9182a2234225"))
+CHANGED ('segment', '2bafefaf-c58d-4dd0-8906-b8e899f5f84d') 1 hunks
+    replace: [121.35] -> [121.25]
+      ctx_old: ( segment ( start 143.85 121.35 ) (
+      ctx_new: ( segment ( start 143.85 121.25 ) (
+CHANGED ('segment', '69fdc362-cf87-4f63-a10d-7b9c0a93ad2c') 1 hunks
+    replace: [145.525 121.925] -> [145.5 121.9]
+      ctx_old: ( segment ( start 145.525 121.925 ) (
+      ctx_new: ( segment ( start 145.5 121.9 ) (
+REMOVED ('segment', '6b60b4bb-3b67-4498-b188-cee1100d1acb') (segment (start 143.85 121.25) (end 143.9 121.3) (width 0.2) (layer "F.Cu") (net SPI1_MISO) (uuid "6b60b4bb-3b67-4498-b188-cee1100d1acb"))
+REMOVED ('segment', 'f486b900-f6d9-4893-bdcd-d968464ff3ea') (segment (start 143.4 153.25) (end 143.863 153.25) (width 0.4) (layer "F.Cu") (net GND) (uuid "f486b900-f6d9-4893-bdcd-d968464ff3ea"))
+ADDED ('title_block', None) (title_block (rev "A"))
+CHANGED ('via', 'd0c2f636-1b12-4ce5-ba16-19887140888d') 1 hunks
+    replace: [143.9 121.3] -> [143.85 121.25]
+      ctx_old: ( via ( at 143.9 121.3 ) (
+      ctx_new: ( via ( at 143.85 121.25 ) (
+CHANGED ('zone', 'd312853f-86d5-44ea-98f3-d8e0dd26bb57') 1 hunks
+    replace: [yes] -> []
+      ctx_old: ) ( name "F_GND" ) ( hatch edge 0.5 ) ( connect_pads yes ( clearance
+      ctx_new: ) ( name "F_GND" ) ( hatch edge 0.5 ) ( connect_pads ( clearance
+CHANGED ('zone', 'e0b979b7-3878-4f1c-9b93-6cbdf81e8e3c') 1 hunks
+    replace: [yes] -> []
+      ctx_old: ) ( name "F_GND_PRI" ) ( hatch edge 0.5 ) ( connect_pads yes ( clearance
+      ctx_new: ) ( name "F_GND_PRI" ) ( hatch edge 0.5 ) ( connect_pads ( clearance
+ZONE MODE F_GND GND ['F.Cu'] solid -> F_GND thermal gap 0.4 bridge 0.4 min_th 0.2 clr 0.25
+ZONE MODE F_GND_PRI GND_PRI ['F.Cu'] solid -> F_GND_PRI thermal gap 0.4 bridge 0.4 min_th 0.2 clr 0.25
+zone modes work3: Counter({'thermal': 13})
+pad C3 2 138.52 127.25 expected (138.52, 127.25)
+pad U1 18 142.675 123.25 expected (142.675, 123.25)
+pad Y1 4 134.4 127.9 expected (134.4, 127.9)
+J3 fp at 127.5 103.0 90.0 F.Cu ref prop at ['0.35', '-2.64', '0'] layer ['F.SilkS']
+R34 fp at 161.0 137.7 0.0 F.Cu ref prop at ['3.54', '0', '0'] layer ['F.SilkS']

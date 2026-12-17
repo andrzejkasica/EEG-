@@ -1,0 +1,1550 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-07T22:46:47+0100",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.9",
+    "schematic_parity": [],
+    "source": "EEG_Kicad_Project.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+            "items": [
+                {
+                    "description": "Zone 'B_GND' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 100.0
+                    },
+                    "uuid": "59c9c0db-8f51-4dfd-886d-50fd1c5d8f73"
+                },
+                {
+                    "description": "Pad 2 [GND] of R17 on B.Cu",
+                    "pos": {
+                        "x": 150.1975,
+                        "y": 122.5
+                    },
+                    "uuid": "a7ea9f27-3397-4505-b65f-2fcd080cc6d9"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+            "items": [
+                {
+                    "description": "Zone 'B_GND' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 100.0
+                    },
+                    "uuid": "59c9c0db-8f51-4dfd-886d-50fd1c5d8f73"
+                },
+                {
+                    "description": "Pad 2 [GND] of C39 on B.Cu",
+                    "pos": {
+                        "x": 154.625,
+                        "y": 132.9
+                    },
+                    "uuid": "18552ef9-3431-414f-8af6-1256a8ed90d7"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 111.8
+                    },
+                    "uuid": "438ab97b-e87e-43bb-b1ef-6edbf0f9e066"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 111.8
+                    },
+                    "uuid": "438ab97b-e87e-43bb-b1ef-6edbf0f9e066"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 117.0
+                    },
+                    "uuid": "6097937d-fe2e-44fb-a380-1cd5a7c81e14"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 117.0
+                    },
+                    "uuid": "6097937d-fe2e-44fb-a380-1cd5a7c81e14"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 122.2
+                    },
+                    "uuid": "306440c8-1071-459e-a899-c3930be95751"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 122.2
+                    },
+                    "uuid": "306440c8-1071-459e-a899-c3930be95751"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 137.8
+                    },
+                    "uuid": "dabc9020-a4be-4665-89cb-d667e6cd15d7"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 137.8
+                    },
+                    "uuid": "dabc9020-a4be-4665-89cb-d667e6cd15d7"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 143.0
+                    },
+                    "uuid": "7c7f4158-49ca-4889-9c5f-16c268112676"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 143.0
+                    },
+                    "uuid": "7c7f4158-49ca-4889-9c5f-16c268112676"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 148.2
+                    },
+                    "uuid": "b852ff20-db00-46de-9e3a-8869ec6fb0cb"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 148.2
+                    },
+                    "uuid": "b852ff20-db00-46de-9e3a-8869ec6fb0cb"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 111.45,
+                        "y": 158.45
+                    },
+                    "uuid": "10db088f-dbed-4ae2-b2fd-edd034b79de4"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 111.45,
+                        "y": 158.45
+                    },
+                    "uuid": "10db088f-dbed-4ae2-b2fd-edd034b79de4"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 116.65,
+                        "y": 158.45
+                    },
+                    "uuid": "250e6f35-38f4-4bc7-a5a8-df291099be08"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 116.65,
+                        "y": 158.45
+                    },
+                    "uuid": "250e6f35-38f4-4bc7-a5a8-df291099be08"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 111.75,
+                        "y": 148.0
+                    },
+                    "uuid": "ac66bc3e-e720-4f44-b0a1-5e769594d9d1"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 111.75,
+                        "y": 148.0
+                    },
+                    "uuid": "ac66bc3e-e720-4f44-b0a1-5e769594d9d1"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 111.75,
+                        "y": 107.0
+                    },
+                    "uuid": "d44f127e-d1b3-4d0a-88d1-cb4020393c0e"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 111.75,
+                        "y": 107.0
+                    },
+                    "uuid": "d44f127e-d1b3-4d0a-88d1-cb4020393c0e"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 107.5,
+                        "y": 137.5
+                    },
+                    "uuid": "10ae7a4e-a322-4f6b-b99d-663808ab5495"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 107.5,
+                        "y": 137.5
+                    },
+                    "uuid": "10ae7a4e-a322-4f6b-b99d-663808ab5495"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 111.75,
+                        "y": 151.0
+                    },
+                    "uuid": "58bc470c-761f-410c-b806-cdecddf23aae"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 125.15,
+                        "y": 101.5
+                    },
+                    "uuid": "9065af59-a808-4d20-9365-2f911e3ed610"
+                },
+                {
+                    "description": "Zone 'In2_PWR_3V3' [+3V3] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 100.0
+                    },
+                    "uuid": "3b404707-103a-4c5b-9bc9-19276c10ecf3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 111.75,
+                        "y": 151.0
+                    },
+                    "uuid": "58bc470c-761f-410c-b806-cdecddf23aae"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 106.5,
+                        "y": 113.75
+                    },
+                    "uuid": "d3483ffa-0515-4a74-8d60-64485aaf455b"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 106.5,
+                        "y": 113.75
+                    },
+                    "uuid": "d3483ffa-0515-4a74-8d60-64485aaf455b"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 125.15,
+                        "y": 101.5
+                    },
+                    "uuid": "9065af59-a808-4d20-9365-2f911e3ed610"
+                },
+                {
+                    "description": "Zone 'In2_PWR_3V3' [+3V3] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 100.0
+                    },
+                    "uuid": "3b404707-103a-4c5b-9bc9-19276c10ecf3"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 150.95,
+                        "y": 158.45
+                    },
+                    "uuid": "7467b985-b034-4242-8102-1b4e2d42f895"
+                },
+                {
+                    "description": "Zone 'In2_PWR_5V' [+5V] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 135.0
+                    },
+                    "uuid": "6e37db55-3139-4434-94cf-d0bc70af0a84"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 150.95,
+                        "y": 158.45
+                    },
+                    "uuid": "7467b985-b034-4242-8102-1b4e2d42f895"
+                },
+                {
+                    "description": "Zone 'In2_PWR_5V' [+5V] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 135.0
+                    },
+                    "uuid": "6e37db55-3139-4434-94cf-d0bc70af0a84"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 140.6,
+                        "y": 158.45
+                    },
+                    "uuid": "44199814-c7f3-4e11-8f85-d157ab6cc192"
+                },
+                {
+                    "description": "Zone 'In2_PWR_5V' [+5V] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 135.0
+                    },
+                    "uuid": "6e37db55-3139-4434-94cf-d0bc70af0a84"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 140.6,
+                        "y": 158.45
+                    },
+                    "uuid": "44199814-c7f3-4e11-8f85-d157ab6cc192"
+                },
+                {
+                    "description": "Zone 'In2_PWR_5V' [+5V] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 135.0
+                    },
+                    "uuid": "6e37db55-3139-4434-94cf-d0bc70af0a84"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 135.6,
+                        "y": 158.25
+                    },
+                    "uuid": "d0fdc093-cae2-41e9-9784-5ccb99a0044c"
+                },
+                {
+                    "description": "Zone 'In2_PWR_5V' [+5V] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 135.0
+                    },
+                    "uuid": "6e37db55-3139-4434-94cf-d0bc70af0a84"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 135.6,
+                        "y": 158.25
+                    },
+                    "uuid": "d0fdc093-cae2-41e9-9784-5ccb99a0044c"
+                },
+                {
+                    "description": "Zone 'In2_PWR_5V' [+5V] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 135.0
+                    },
+                    "uuid": "6e37db55-3139-4434-94cf-d0bc70af0a84"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.5,
+                        "y": 158.45
+                    },
+                    "uuid": "d80d4aa3-7fe8-44b4-96f2-94fa0f36f3c9"
+                },
+                {
+                    "description": "Zone 'In2_PWR_5V' [+5V] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 135.0
+                    },
+                    "uuid": "6e37db55-3139-4434-94cf-d0bc70af0a84"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.5,
+                        "y": 158.45
+                    },
+                    "uuid": "d80d4aa3-7fe8-44b4-96f2-94fa0f36f3c9"
+                },
+                {
+                    "description": "Zone 'In2_PWR_5V' [+5V] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 135.0
+                    },
+                    "uuid": "6e37db55-3139-4434-94cf-d0bc70af0a84"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 125.35,
+                        "y": 158.45
+                    },
+                    "uuid": "050b5cf6-1f96-44dd-bdea-13fb5de2e898"
+                },
+                {
+                    "description": "Zone 'In2_PWR_5V' [+5V] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 135.0
+                    },
+                    "uuid": "6e37db55-3139-4434-94cf-d0bc70af0a84"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 125.35,
+                        "y": 158.45
+                    },
+                    "uuid": "050b5cf6-1f96-44dd-bdea-13fb5de2e898"
+                },
+                {
+                    "description": "Zone 'In2_PWR_5V' [+5V] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 135.0
+                    },
+                    "uuid": "6e37db55-3139-4434-94cf-d0bc70af0a84"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 163.75,
+                        "y": 115.5
+                    },
+                    "uuid": "dfbb8167-3702-47fe-81a6-580500aa6136"
+                },
+                {
+                    "description": "Zone 'In2_PWR_N2V5' [-2V5] on In2.Cu, priority 2",
+                    "pos": {
+                        "x": 152.0,
+                        "y": 114.5
+                    },
+                    "uuid": "6e45d110-7c03-4b47-b866-5877779458e4"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 163.75,
+                        "y": 115.5
+                    },
+                    "uuid": "dfbb8167-3702-47fe-81a6-580500aa6136"
+                },
+                {
+                    "description": "Zone 'In2_PWR_N2V5' [-2V5] on In2.Cu, priority 2",
+                    "pos": {
+                        "x": 152.0,
+                        "y": 114.5
+                    },
+                    "uuid": "6e45d110-7c03-4b47-b866-5877779458e4"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 141.75
+                    },
+                    "uuid": "a0c0f111-49ba-4427-b837-d6d311d3a2db"
+                },
+                {
+                    "description": "Zone 'In2_PWR_N2V5' [-2V5] on In2.Cu, priority 2",
+                    "pos": {
+                        "x": 152.0,
+                        "y": 114.5
+                    },
+                    "uuid": "6e45d110-7c03-4b47-b866-5877779458e4"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 141.75
+                    },
+                    "uuid": "a0c0f111-49ba-4427-b837-d6d311d3a2db"
+                },
+                {
+                    "description": "Zone 'In2_PWR_N2V5' [-2V5] on In2.Cu, priority 2",
+                    "pos": {
+                        "x": 152.0,
+                        "y": 114.5
+                    },
+                    "uuid": "6e45d110-7c03-4b47-b866-5877779458e4"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 163.25,
+                        "y": 122.5
+                    },
+                    "uuid": "a5bec165-1743-4584-9b6b-f2028bf6e8c1"
+                },
+                {
+                    "description": "Zone 'In2_PWR_N2V5' [-2V5] on In2.Cu, priority 2",
+                    "pos": {
+                        "x": 152.0,
+                        "y": 114.5
+                    },
+                    "uuid": "6e45d110-7c03-4b47-b866-5877779458e4"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 163.25,
+                        "y": 122.5
+                    },
+                    "uuid": "a5bec165-1743-4584-9b6b-f2028bf6e8c1"
+                },
+                {
+                    "description": "Zone 'In2_PWR_N2V5' [-2V5] on In2.Cu, priority 2",
+                    "pos": {
+                        "x": 152.0,
+                        "y": 114.5
+                    },
+                    "uuid": "6e45d110-7c03-4b47-b866-5877779458e4"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 154.3,
+                        "y": 139.75
+                    },
+                    "uuid": "8c93c237-b9b5-41d3-b36a-057c49a92d6f"
+                },
+                {
+                    "description": "Zone 'In2_PWR_N2V5' [-2V5] on In2.Cu, priority 2",
+                    "pos": {
+                        "x": 152.0,
+                        "y": 114.5
+                    },
+                    "uuid": "6e45d110-7c03-4b47-b866-5877779458e4"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 154.3,
+                        "y": 139.75
+                    },
+                    "uuid": "8c93c237-b9b5-41d3-b36a-057c49a92d6f"
+                },
+                {
+                    "description": "Zone 'In2_PWR_N2V5' [-2V5] on In2.Cu, priority 2",
+                    "pos": {
+                        "x": 152.0,
+                        "y": 114.5
+                    },
+                    "uuid": "6e45d110-7c03-4b47-b866-5877779458e4"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 145.7,
+                        "y": 112.55
+                    },
+                    "uuid": "49fe5ac4-3ec8-4640-aca1-3b6b86266e01"
+                },
+                {
+                    "description": "Zone 'In2_PWR_3V3' [+3V3] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 100.0
+                    },
+                    "uuid": "3b404707-103a-4c5b-9bc9-19276c10ecf3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 145.7,
+                        "y": 112.55
+                    },
+                    "uuid": "49fe5ac4-3ec8-4640-aca1-3b6b86266e01"
+                },
+                {
+                    "description": "Zone 'In2_PWR_3V3' [+3V3] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 100.0
+                    },
+                    "uuid": "3b404707-103a-4c5b-9bc9-19276c10ecf3"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.25,
+                        "y": 115.5
+                    },
+                    "uuid": "0ce30acf-a89d-4550-bdc5-9016d30baeae"
+                },
+                {
+                    "description": "Zone 'In2_PWR_N2V5' [-2V5] on In2.Cu, priority 2",
+                    "pos": {
+                        "x": 152.0,
+                        "y": 114.5
+                    },
+                    "uuid": "6e45d110-7c03-4b47-b866-5877779458e4"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.25,
+                        "y": 115.5
+                    },
+                    "uuid": "0ce30acf-a89d-4550-bdc5-9016d30baeae"
+                },
+                {
+                    "description": "Zone 'In2_PWR_N2V5' [-2V5] on In2.Cu, priority 2",
+                    "pos": {
+                        "x": 152.0,
+                        "y": 114.5
+                    },
+                    "uuid": "6e45d110-7c03-4b47-b866-5877779458e4"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 140.75,
+                        "y": 112.55
+                    },
+                    "uuid": "9e490779-4f81-4ccd-b15d-c51253b5443d"
+                },
+                {
+                    "description": "Zone 'In2_PWR_3V3' [+3V3] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 100.0
+                    },
+                    "uuid": "3b404707-103a-4c5b-9bc9-19276c10ecf3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 140.75,
+                        "y": 112.55
+                    },
+                    "uuid": "9e490779-4f81-4ccd-b15d-c51253b5443d"
+                },
+                {
+                    "description": "Zone 'In2_PWR_3V3' [+3V3] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 100.0
+                    },
+                    "uuid": "3b404707-103a-4c5b-9bc9-19276c10ecf3"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 162.75,
+                        "y": 137.25
+                    },
+                    "uuid": "e92781fe-2b6c-4250-b916-0e12c9ca5178"
+                },
+                {
+                    "description": "Zone 'In2_PWR_N2V5' [-2V5] on In2.Cu, priority 2",
+                    "pos": {
+                        "x": 152.0,
+                        "y": 114.5
+                    },
+                    "uuid": "6e45d110-7c03-4b47-b866-5877779458e4"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 162.75,
+                        "y": 137.25
+                    },
+                    "uuid": "e92781fe-2b6c-4250-b916-0e12c9ca5178"
+                },
+                {
+                    "description": "Zone 'In2_PWR_N2V5' [-2V5] on In2.Cu, priority 2",
+                    "pos": {
+                        "x": 152.0,
+                        "y": 114.5
+                    },
+                    "uuid": "6e45d110-7c03-4b47-b866-5877779458e4"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 148.0,
+                        "y": 105.5
+                    },
+                    "uuid": "4a83e5f9-f5d4-43a6-9aeb-ceda48330944"
+                },
+                {
+                    "description": "Zone 'In2_PWR_3V3' [+3V3] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 100.0
+                    },
+                    "uuid": "3b404707-103a-4c5b-9bc9-19276c10ecf3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 148.0,
+                        "y": 105.5
+                    },
+                    "uuid": "4a83e5f9-f5d4-43a6-9aeb-ceda48330944"
+                },
+                {
+                    "description": "Zone 'In2_PWR_3V3' [+3V3] on In2.Cu, priority 1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 100.0
+                    },
+                    "uuid": "3b404707-103a-4c5b-9bc9-19276c10ecf3"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 116.65,
+                        "y": 101.5
+                    },
+                    "uuid": "07a54c4b-0899-4fff-93d2-8f8277e4f046"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 116.65,
+                        "y": 101.5
+                    },
+                    "uuid": "07a54c4b-0899-4fff-93d2-8f8277e4f046"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 111.45,
+                        "y": 101.5
+                    },
+                    "uuid": "71703261-a210-400e-94a7-46e4dcb53ac8"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND_PRI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 111.45,
+                        "y": 101.5
+                    },
+                    "uuid": "71703261-a210-400e-94a7-46e4dcb53ac8"
+                },
+                {
+                    "description": "Zone 'In2_5V_PRI' [+5V_PRI] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1dd5ce88-a862-4c62-b4a9-47d2f1f98afd"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Footprint 'TestPoint_Pad_D1.0mm' does not match copy in library 'TestPoint'.",
+            "items": [
+                {
+                    "description": "Footprint TP6",
+                    "pos": {
+                        "x": 145.9,
+                        "y": 128.4
+                    },
+                    "uuid": "c1a429ea-4c20-4214-baef-aded84cb64ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "comment": "",
+            "description": "Footprint 'USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal' does not match copy in library 'Connector_USB'.",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 103.675,
+                        "y": 130.0
+                    },
+                    "uuid": "9844725c-0e72-478c-92a8-9da756f5f4ae"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "comment": "",
+            "description": "Footprint 'SOT-363_SC-70-6' does not match copy in library 'Package_TO_SOT_SMD'.",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Footprint U11",
+                    "pos": {
+                        "x": 172.6,
+                        "y": 135.2
+                    },
+                    "uuid": "2b53f156-61f4-4e63-af54-6be32e5818d9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "comment": "",
+            "description": "Footprint 'SOT-363_SC-70-6' does not match copy in library 'Package_TO_SOT_SMD'.",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Footprint U12",
+                    "pos": {
+                        "x": 172.6,
+                        "y": 140.28
+                    },
+                    "uuid": "63f081e0-d5da-4ad4-84bd-bb52ed3a33c0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "comment": "",
+            "description": "Footprint 'SOT-363_SC-70-6' does not match copy in library 'Package_TO_SOT_SMD'.",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Footprint U10",
+                    "pos": {
+                        "x": 172.6,
+                        "y": 125.04
+                    },
+                    "uuid": "996036ec-652e-4aac-9a21-18cb01de1df8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "comment": "",
+            "description": "Silkscreen clipped by board edge",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 120.5,
+                        "y": 138.0
+                    },
+                    "uuid": "cb785802-f59e-4b7d-8475-cc537114465d"
+                },
+                {
+                    "description": "Segment of U7 on F.Silkscreen",
+                    "pos": {
+                        "x": 113.71,
+                        "y": 140.715
+                    },
+                    "uuid": "2ccb7d8d-a744-49ea-aab7-cbf9b04b7676"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        }
+    ]
+}

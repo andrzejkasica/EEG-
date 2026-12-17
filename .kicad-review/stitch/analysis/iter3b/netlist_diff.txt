@@ -1,0 +1,38 @@
+3,4c3,4
+<     (source "/tmp/claude-1000/s/330956248707/scratchpad/verify3b/base3/EEG_Kicad_Project.kicad_sch")
+<     (date "2026-12-17T12:38:12+0100")
+---
+>     (source "/tmp/claude-1000/s/330956248707/scratchpad/verify3b/work3/EEG_Kicad_Project.kicad_sch")
+>     (date "2026-12-17T12:38:18+0100")
+10c10
+<         (rev)
+---
+>         (rev "A")
+26c26
+<         (rev)
+---
+>         (rev "A")
+42c42
+<         (rev)
+---
+>         (rev "A")
+58c58
+<         (rev)
+---
+>         (rev "A")
+74c74
+<         (rev)
+---
+>         (rev "A")
+3309c3309
+<       (value "TPS60403DBV")
+---
+>       (value "TPS60403DBVR")
+3375c3375
+<       (value "TPS72325DBVT")
+---
+>       (value "TPS72325DBVRM3")
+3978c3978
+<       (uri "/tmp/claude-1000/s/330956248707/scratchpad/verify3b/base3/EEG_custom.kicad_sym"))
+---
+>       (uri "/tmp/claude-1000/s/330956248707/scratchpad/verify3b/work3/EEG_custom.kicad_sym"))

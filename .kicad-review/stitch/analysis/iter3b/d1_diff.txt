@@ -1,0 +1,151 @@
+{
+ "base3": {
+  "balance": [
+   0,
+   0
+  ],
+  "counts": {
+   "footprint": 156,
+   "zone": 20,
+   "segment": 630,
+   "arc": 0,
+   "via": 189,
+   "gr_line": 53,
+   "gr_arc": 2,
+   "gr_rect": 1,
+   "gr_text": 14,
+   "title_block": 0,
+   "net": 128
+  },
+  "filled_polygon": 105,
+  "uuids": 3743,
+  "zone_connect_tokens": 3,
+  "connect_pads_yes": 2,
+  "nets": 128
+ },
+ "iter3w": {
+  "balance": [
+   0,
+   0
+  ],
+  "counts": {
+   "footprint": 156,
+   "zone": 20,
+   "segment": 627,
+   "arc": 0,
+   "via": 189,
+   "gr_line": 53,
+   "gr_arc": 2,
+   "gr_rect": 1,
+   "gr_text": 14,
+   "title_block": 1,
+   "net": 128
+  },
+  "filled_polygon": 105,
+  "uuids": 3740,
+  "zone_connect_tokens": 3,
+  "connect_pads_yes": 0,
+  "nets": 128
+ },
+ "work3": {
+  "balance": [
+   0,
+   0
+  ],
+  "counts": {
+   "footprint": 156,
+   "zone": 20,
+   "segment": 627,
+   "arc": 0,
+   "via": 189,
+   "gr_line": 53,
+   "gr_arc": 2,
+   "gr_rect": 1,
+   "gr_text": 14,
+   "title_block": 1,
+   "net": 128
+  },
+  "filled_polygon": 105,
+  "uuids": 3740,
+  "zone_connect_tokens": 15,
+  "connect_pads_yes": 2,
+  "nets": 128
+ }
+}
+net name sets equal base3/work3: True
+
+==== base3 -> work3 ====
+FP J5 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr |  | REST-IDENTICAL
+FP U7 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr |  | REST-IDENTICAL
+FP J2 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr |  | REST-IDENTICAL
+FP J3 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr |  | OTHER-CHANGES [0.8] -> [0.35]
+FP R34 F.Cu fp zc None->None  |  | OTHER-CHANGES [2.64] -> [3.54]
+FP J4 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr |  | REST-IDENTICAL
+FP U6 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr |  | OTHER-CHANGES ["TPS72325DBVT"] -> ["TPS72325DBVRM3"]
+FP J1 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr |  | REST-IDENTICAL
+FP U2 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr |  | OTHER-CHANGES ["TPS60403DBV"] -> ["TPS60403DBVR"]
+FP U3 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr | pad 51 None->['zone_connect', '2'] (after pintype, before uuid) net=GND | REST-IDENTICAL
+FP Y1 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr | pad 4 None->['zone_connect', '2'] (after pintype, before uuid) net=GND | REST-IDENTICAL
+REMOVED ('segment', '13b0e1b7-a120-44cc-9f47-9182a2234225') (segment (start 143.9 121.3) (end 143.85 121.35) (width 0.2) (layer "B.Cu") (net SPI1_MISO) (uuid "13b0e1b7-a120-44cc-9f47-9182a2234225"))
+CHANGED ('segment', '2bafefaf-c58d-4dd0-8906-b8e899f5f84d')  [121.35] -> [121.25]
+CHANGED ('segment', '69fdc362-cf87-4f63-a10d-7b9c0a93ad2c')  [145.525 121.925] -> [145.5 121.9]
+REMOVED ('segment', '6b60b4bb-3b67-4498-b188-cee1100d1acb') (segment (start 143.85 121.25) (end 143.9 121.3) (width 0.2) (layer "F.Cu") (net SPI1_MISO) (uuid "6b60b4bb-3b67-4498-b188-cee1100d1acb"))
+REMOVED ('segment', 'f486b900-f6d9-4893-bdcd-d968464ff3ea') (segment (start 143.4 153.25) (end 143.863 153.25) (width 0.4) (layer "F.Cu") (net GND) (uuid "f486b900-f6d9-4893-bdcd-d968464ff3ea"))
+ADDED ('title_block', None) (title_block (rev "A"))
+CHANGED ('via', 'd0c2f636-1b12-4ce5-ba16-19887140888d')  [143.9 121.3] -> [143.85 121.25]
+
+==== iter3w -> work3 ====
+FP J5 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr |  | REST-IDENTICAL
+FP U7 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr |  | REST-IDENTICAL
+FP J2 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr |  | REST-IDENTICAL
+FP J3 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr |  | REST-IDENTICAL
+FP J4 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr |  | REST-IDENTICAL
+FP U6 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr |  | OTHER-CHANGES ["TPS72325DBVT"] -> ["TPS72325DBVRM3"]
+FP J1 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr |  | REST-IDENTICAL
+FP U2 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr |  | OTHER-CHANGES ["TPS60403DBV"] -> ["TPS60403DBVR"]
+FP U3 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr | pad 51 None->['zone_connect', '2'] (after pintype, before uuid) net=GND | REST-IDENTICAL
+FP Y1 F.Cu fp zc None->['zone_connect', '1'] fp-level zone_connect after sheetfile, before attr | pad 4 None->['zone_connect', '2'] (after pintype, before uuid) net=GND | REST-IDENTICAL
+CHANGED ('zone', 'd312853f-86d5-44ea-98f3-d8e0dd26bb57') F_GND [] -> [yes]
+CHANGED ('zone', 'e0b979b7-3878-4f1c-9b93-6cbdf81e8e3c') F_GND_PRI [] -> [yes]
+
+==== all zone_connect in work3 ====
+J5 F.Cu fp 1 pads []
+U7 F.Cu fp 1 pads []
+J2 F.Cu fp 1 pads []
+J3 F.Cu fp 1 pads []
+J4 F.Cu fp 1 pads []
+U6 F.Cu fp 1 pads []
+JP1 F.Cu fp 1 pads [('1', '2'), ('2', '2')]
+J1 F.Cu fp 1 pads []
+U2 F.Cu fp 1 pads []
+U3 F.Cu fp 1 pads [('51', '2')]
+Y1 F.Cu fp 1 pads [('4', '2')]
+
+zones (work3):
+  F_GND GND ['F.Cu'] solid gap 0.4 bridge 0.4 prio 0
+  F_GND_PRI GND_PRI ['F.Cu'] solid gap 0.4 bridge 0.4 prio 0
+  B_GND GND ['B.Cu'] thermal gap 0.4 bridge 0.4 prio 0
+  B_GND_PRI GND_PRI ['B.Cu'] thermal gap 0.4 bridge 0.4 prio 0
+  B_U3_2V5 +2V5 ['B.Cu'] thermal gap 0.3 bridge 0.4 prio 2
+  In1_GND_PRI GND_PRI ['In1.Cu'] thermal gap 0.3 bridge 0.4 prio 0
+  In1_GND GND ['In1.Cu'] thermal gap 0.3 bridge 0.4 prio 0
+  In2_5V_PRI +5V_PRI ['In2.Cu'] thermal gap 0.3 bridge 0.4 prio 0
+  In2_PWR_3V3 +3V3 ['In2.Cu'] thermal gap 0.3 bridge 0.4 prio 1
+  In2_PWR_5V +5V ['In2.Cu'] thermal gap 0.3 bridge 0.4 prio 1
+  In2_PWR_N2V5 -2V5 ['In2.Cu'] thermal gap 0.3 bridge 0.4 prio 2
+  In2_GND_FILL GND ['In2.Cu'] thermal gap 0.3 bridge 0.4 prio 0
+  In2_SPI_GND GND ['In2.Cu'] thermal gap 0.3 bridge 0.4 prio 3
+U3 F.Cu fp_zc 1 GND-ish pads: [('31', 'GND', 'smd'), ('33', 'GND', 'smd'), ('41', 'GND', 'smd'), ('49', 'GND', 'smd'), ('51', 'GND', 'smd')]
+U2 F.Cu fp_zc 1 GND-ish pads: [('4', 'GND', 'smd')]
+U6 F.Cu fp_zc 1 GND-ish pads: [('1', 'GND', 'smd')]
+Y1 F.Cu fp_zc 1 GND-ish pads: [('2', 'GND', 'smd'), ('4', 'GND', 'smd')]
+U7 F.Cu fp_zc 1 GND-ish pads: [('2', 'GND_PRI', 'thru_hole'), ('4', 'GND', 'thru_hole')]
+U10 B.Cu fp_zc None GND-ish pads: [('3', 'GND', 'smd')]
+U11 B.Cu fp_zc None GND-ish pads: [('3', 'GND', 'smd')]
+U12 B.Cu fp_zc None GND-ish pads: [('3', 'GND', 'smd')]
+J1 F.Cu fp_zc 1 GND-ish pads: [('A1', 'GND_PRI', 'smd'), ('A12', 'GND_PRI', 'smd'), ('B1', 'GND_PRI', 'smd'), ('B12', 'GND_PRI', 'smd'), ('S1', 'GND_PRI', 'thru_hole'), ('S1', 'GND_PRI', 'thru_hole'), ('S1', 'GND_PRI', 'thru_hole'), ('S1', 'GND_PRI', 'thru_hole')]
+J2 F.Cu fp_zc 1 GND-ish pads: [('3', 'GND', 'thru_hole')]
+J3 F.Cu fp_zc 1 GND-ish pads: [('5', 'GND', 'thru_hole')]
+J4 F.Cu fp_zc 1 GND-ish pads: [('2', 'GND', 'thru_hole'), ('4', 'GND', 'thru_hole'), ('6', 'GND', 'thru_hole'), ('8', 'GND', 'thru_hole'), ('10', 'GND', 'thru_hole'), ('12', 'GND', 'thru_hole'), ('14', 'GND', 'thru_hole'), ('16', 'GND', 'thru_hole'), ('18', 'GND', 'thru_hole'), ('20', 'GND', 'thru_hole')]
+J5 F.Cu fp_zc 1 GND-ish pads: [('2', 'GND', 'thru_hole'), ('8', 'GND', 'thru_hole')]
+JP1 F.Cu fp_zc 1 GND-ish pads: []

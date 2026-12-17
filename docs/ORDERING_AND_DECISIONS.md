@@ -2,7 +2,7 @@
 
 This is the record of what to order where, what must not be substituted, and why the key design choices were made. **Read it before placing any order and before changing a part.**
 
-- **Last updated:** 2026-11-29 (fab files and assembly split, section 1.0).
+- **Last updated:** 2026-12-17 (fab files regenerated for revision A, section 1.0; via distances in 4.5).
 - **Source of truth for part numbers:** the schematic symbol fields `MPN`, `Manufacturer`, `LCSC` and `BOM Comments`.
 - **Evidence trail:** `.kicad-review/` (rounds 1–7) and `docs/superpowers/plans/2026-11-18-task3-bom-gaps.md`.
 
@@ -11,10 +11,10 @@ This is the record of what to order where, what must not be substituted, and why
 ## 1. Ordering
 
 ### 1.0 Current split (2026-11-29, supersedes 1.1 where they differ)
-- **JLCPCB Economic PCBA, top side, SMD only.** Files: `hardware/fab/EEG_JLC_BOM.csv` and `EEG_JLC_CPL.csv` (98 parts, 33 lines). Gerbers: `hardware/fab/EEG_gerbers.zip`. Regenerate with `hardware/fab/jlc_bom_cpl.py`.
+- **JLCPCB Economic PCBA, top side, SMD only.** Files: `hardware/fab/EEG_JLC_BOM.csv` and `EEG_JLC_CPL.csv` (98 parts, 33 lines). Gerbers: `hardware/fab/EEG_gerbers.zip`. Regenerate with `hardware/fab/jlc_bom_cpl.py`. Last regenerated 2026-12-17 from the revision A board (GND stitching, thermal reliefs on hand-soldered parts); Gerbers plotted with drill marks off (Edge_Cuts has no flashes). Pre-fab check: `.kicad-review/prefab/REVIEW.md`.
 - **The user hand-solders the rest:** `hardware/fab/EEG_HAND_SOLDER.csv` (32 parts), i.e.:
-  - U3 ADS1299 (LCSC stock 0 on 2026-11-29: buy at DigiKey/Mouser);
-  - J1 USB4105-GF-A (all USB4105 variants at stock 0 at LCSC: buy at DigiKey/Mouser);
+  - U3 ADS1299 (LCSC stock was 0 on 2026-11-29, LCSC's own page showed In-Stock: 1 at $192.55 each on 2026-12-01 (the JLC catalog's 1,262 was wrong). Do not buy it at LCSC: get a TI sample or buy at TI/DigiKey/Mouser);
+  - J1 USB4105-GF-A (LCSC C3020560 was 0 on 2026-11-29, now 12,768 on 2026-12-01; DigiKey/Mouser also fine);
   - all bottom-side parts (C31–C37, C39, C74, R9–R11, R14–R17, R38–R40, U10–U12);
   - through-hole parts U7, J2, J3, J4, J5 (Economic PCBA places SMD only);
   - U2, U6, Y1 (not at LCSC, see 1.1).
@@ -51,11 +51,17 @@ Order spares of the small parts: at least 2 extra of U10–U12 and Y1.
 | C55–C63 | **C0G** | Analog input filter and BIAS loop. X7R adds distortion and microphonics. |
 | C11, C15, C16, C23, C73 | 10 µF, **≥ 16 V (25 V chosen), 0805** | These sit on 5 V-class rails. A 6.3 V/10 V 0603 part loses most of its capacitance at that bias (S6-002). |
 
-### 1.3 Low-stock and lead-time watch (stock as of 2026-11-18; re-check before ordering)
-- **R21–R24:** Ralec C159064 went to 0; replaced by UNI-ROYAL C270625 (33,600 on 2026-11-29).
-- **U7, C7465212:** about 150 at LCSC.
-- **U3 ADS1299IPAGR, C476817:** about 222 at LCSC, at about $47 each. It is the biggest cost item.
-- **U1 STM32F446RET6, C69336:** about 341.
+### 1.3 Low-stock and lead-time watch (stock as of 2026-12-01, from the cdfer in-stock JLCPCB catalog dated 2026-12-01; the catalog can overstate LCSC's live stock, as it did for U3, so confirm on the LCSC page before ordering)
+All 44 LCSC-coded lines in `EEG_JLC_BOM.csv` and `EEG_HAND_SOLDER.csv` were in stock on 2026-12-01. Stock is high except for these parts:
+- **U7, C7465212:** **49** at LCSC (about 150 on 2026-11-18). The lowest on the list: order it with the PCBA, or buy the Mornsun original at DigiKey (see 2.2).
+- **U3 ADS1299IPAGR, C476817:** LCSC page on 2026-12-01: In-Stock 1, $192.55 each ($186.51 at 30+). The JLC catalog said 1,262, which was wrong; the old "about $47" was out of date. Buy elsewhere (TI sample, TI store, DigiKey, Mouser). It is the biggest cost item.
+- **U1 STM32F446RET6, C69336:** 910 (341 on 2026-11-18).
+- **U4 TPS73225DBVR, C2758473:** 749.
+- **L1–L4 MLZ2012M3R3HTD25, C404746:** 2,758.
+- **C0G C55–C62, C1518204:** 282,420. **C63, C432938:** 5,911.
+- **J1 USB4105-GF-A, C3020560:** 12,768 (0 on 2026-11-29).
+- **R21–R24, C270625:** 51,948 (33,600 on 2026-11-29). **J4, C7501280:** 4,382.
+- Not covered by this check: U2, U6, U10–U12 and Y1 have no LCSC code (DigiKey).
 
 ### 1.4 Not fitted (DNP) by default
 - **C64–C72** (470 pF C0G): optional input common-mode caps.
@@ -64,7 +70,7 @@ Order spares of the small parts: at least 2 extra of U10–U12 and Y1.
 ### 1.5 Not on the BOM but needed
 - A USB-C cable.
 - An SWD probe (3.3 V) for J3.
-- An electrode cable that mates with the J4 1×10 2.54 mm header.
+- An electrode cable that mates with the J4 **2×10** (20-pin) 2.54 mm header: odd pins 1–15 = CH1–CH8, 17 = REF, 19 = BIAS, all even pins GND (see the J4 decision below).
 - Mounting hardware for the enclosure.
 
 ---
@@ -169,9 +175,14 @@ Reason: with the old pin assignment, the J2/J5 header lines and the ADS control 
   - Bottom-side hand-solder list is now: C31–C37, C39, C74, U10–U12, R9–R11, R14–R17, R38–R40, TP6.
 - **SPI reference planes (A″, 2026-11-28):**
   - In2 under the SPI area is GND (zone `In2_SPI_GND`, x 142.85–151.95, y 118.75–132.25, priority 3). The bottom-layer MOSI/MISO tracks therefore run over GND, not +3V3.
-  - Non-GND via holes are kept ≥1.0 mm from the SCK/MOSI/MISO centrelines. There are two exceptions:
-    - At the U1 pin escape, the MISO hop is 0.5 mm from SCK and MOSI, which is unavoidable at a 0.5 mm pin pitch.
-    - The CS pull via is 0.9 mm from SCK.
-  - A GND stitching via sits next to MOSI's U3-side hop.
+  - Non-GND via holes are kept ≥1.0 mm from the SCK/MOSI/MISO centrelines. Exceptions (hole centre to track centreline, measured 2026-12-17 on the board with the iteration-3 SPI clean-up):
+    - At the U1 pin escape, the MISO hop (143.85, 121.25) is 0.64 mm from SCK and 0.58 mm from MOSI (0.5 mm before the 2026-12-02 fixes). This is unavoidable at a 0.5 mm pin pitch.
+    - The MOSI hop at U1 (145.05, 120.75) is 0.80 mm from ADS_CS (was 0.5 mm).
+    - The CS pull via (146.8, 124.9) is 0.90 mm from SCK.
+    - The SCK via (145.9, 126.6) is 0.90 mm from ADS_CS.
+  - DRDY no longer passes the SCK via; it is 1.2 mm away.
+  - GND return vias at the layer changes:
+    - U1 side: GND via (146.05, 121.45), 1.22 mm from the MOSI hop and 2.21 mm from the MISO hop.
+    - U3 side: a GND via 0.74 mm from the MISO hop (147.4, 131.25), and one 1.21 mm from the MOSI hop (151.05, 126.75).
   - The R15 CS pull-up is fed +3V3 by a bottom-layer track to a via outside the corridor.
   - C4 is routed straight to U1 pins 19 and 18.

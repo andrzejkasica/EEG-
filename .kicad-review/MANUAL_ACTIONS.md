@@ -58,3 +58,16 @@
   - (a) Delete wire 0fe28947 and connect U9.3 with a `VDD1_ISO1` local label snapped to U9 pin 3 at (208.28,48.26). The column at x=199.39 stays tied to U9.4 and U9.5, and to C50 through the label at C50.1. Check that the junction at (199.39,48.26) still has 2 or more wires.
   - (b) Or do the same move by hand in the schematic editor.
 - **After you're done I will:** confirm that `/USBC/VDD1_ISO1` still equals {C50.1, U9.3, U9.4, U9.5} and that `find_wires_crossing_symbols` on usb returns none.
+
+## M-stitch-1 (P-5, 2026-12-07): write the verified stitching board to the real board
+- Why blocked: the Claude Code permission classifier denied overwriting `hardware/EEG_Kicad_Project/EEG_Kicad_Project.kicad_pcb`.
+- Do this, with KiCad closed, from the repo root:
+  1. `! P=hardware/EEG_Kicad_Project/EEG_Kicad_Project.kicad_pcb; [ "$(sha256sum < $P | cut -d' ' -f1)" = 881cb444d6b1c1bb251c4392825386bbf17ee57aa4ec963fab1c4040523331da ] && cp /tmp/claude-1000/-home-andrzej-Documents-Repos-EEG-/034ceff0-3cc3-4cdf-8d57-8531ba8a1c77/scratchpad/stitch/work2/EEG_Kicad_Project.kicad_pcb $P && sha256sum $P` (expect `b605e653…67cd0`). Alternatively, approve the copy when Claude asks for it.
+  2. Open it in KiCad, press B, save, and run DRC.
+- After that, I will re-run DRC, parity and the via checks on a scratch copy of the saved board.
+
+## M-stitch-2 (2026-12-17): write the verified iteration-3 result to the real project
+- What: board (P-6b thermals on hand-soldered parts, P-7 R34/J3 labels, P-8 rev A, P-10 SPI clean-up, P-12 U2/U6 values) and all 5 sheets (rev A; U2/U6 values in power). Verifier PASS (VERIFY.md iterations 3 and 3b).
+- Do this, with KiCad closed, in the repo root: `! .kicad-review/stitch/scripts/copy_work3.sh` (checks all 6 old hashes, backs up to `.kicad-review/snapshots/pre-iter3-2026-12-17/`, copies, checks new hashes).
+- Then: open the board, press B, save, run DRC. Expect starved_thermal 0 (if any: U3.31/U3.41/U3.49/J1 pads → pad Solid override or exclusion) and the 3 MISO-via clearance items gone. Do not "Update Footprints from Library" on U2, U3, U6, U7, Y1, J1–J5.
+- After: Gerbers (drill marks None) + BOM/CPL from the real board into hardware/fab (staged BOM/CPL in .kicad-review/stitch/fab_staging/).
