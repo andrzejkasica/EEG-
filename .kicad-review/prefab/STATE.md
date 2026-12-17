@@ -12,3 +12,9 @@
 - Tools: kicad-cli 9.0.9 on SCRATCH copies only; `/home/andrzej/Documents/Repos/KiCAD-MCP-Server/.venv/bin/python` (numpy) for `.kicad-review/stitch/scripts/*` and `.kicad-review/ripup/checks/*`; system python3 has no numpy. pcbnew Python / MCP open_board segfault.
 - Phase: 6 done (REVIEW.md). Verdict: ready after fab regen (F-001/F-002) + JLC polarity check (F-003). Next actions need user approval.
 - 13:51 fab package regenerated into hardware/fab from board 029d68df (scratch plot, drill marks none, Edge_Cuts 0 D03, rev A; CSVs = staged). Uncommitted.
+
+## P-13 APPROVED (user, 2026-12-17 "yup, do it"): U6 → TPS72325DBVR
+- Reason: TPS72325DBVRM3 is not an orderable (TI lists TPS72325DBVR / DBVRG4 only). Either die may ship; S5-003 / S5-008 (LOW) accepted, bring-up check on −2V5 with C16 removal as fallback.
+- Change, U6 only: schematic `power.kicad_sch` symbol instance Value TPS72325DBVRM3 → TPS72325DBVR, MPN → TPS72325DBVR, add property `LCSC` "C69932" (hidden, formatted like other symbols' LCSC property), BOM Comments → "TPS72325DBVR: no M3 orderable exists; either TI die may ship (S5-003/S5-008 accepted 2026-12-17). Hand-soldered." Board footprint U6: same Value, MPN, LCSC and BOM Comments.
+- Scripts: `hardware/fab/jlc_bom_cpl.py` add C69932 to EXTENDED_HAND (it is a JLC extended part; U6 stays hand-soldered); drop U6 from NOT_AT_LCSC. `shopping_list.py` drop the U6 ORDER_OVERRIDE. Docs: ORDERING_AND_DECISIONS 1.1 / 1.2 U6 rows.
+- Base hashes: power.kicad_sch 7145f010…, board 029d68df…. Scratch first; real files written only after checks.

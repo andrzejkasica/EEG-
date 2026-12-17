@@ -19,7 +19,7 @@ This is the record of what to order where, what must not be substituted, and why
   - all bottom-side parts (C31–C37, C39, C74, R9–R11, R14–R17, R38–R40, U10–U12);
   - through-hole parts U7, J2, J3, J4, J5 (Economic PCBA places SMD only);
   - U2, U6, Y1 (not at LCSC, see 1.1).
-- **Parts to buy yourself (2026-12-17, 2 boards, 1 ADS1299):** `hardware/fab/orders/` made by `hardware/fab/shopping_list.py`: `LCSC_BOM.csv` (all LCSC-coded hand-solder parts except J1, U1 and U3) and `DIGIKEY_BOM.csv` (J1 USB4105-GF-A, nearly out at LCSC; U1 STM32F446, cheaper there; U3; U2, U6, U10–U12, Y1). ICs, crystal and connectors: no spares (user decision). Summary: `orders/SHOPPING_LIST.md`.
+- **Parts to buy yourself (2026-12-17, 2 boards, 1 ADS1299):** `hardware/fab/orders/`, made by `hardware/fab/shopping_list.py`: one complete file per shop (LCSC, DigiKey, Mouser, TME, Farnell; all 26 hand-solder lines each, Western equivalents for LCSC-only brands) and `COMPARE.csv` to pick the cheapest shop per line. **Recommended split (price/stock check 2026-12-17): `BUY_LCSC.csv` (22 lines incl. STM32, ADS1299 — confirm its price on LCSC's page) + `BUY_DIGIKEY.csv` (U2, U10–U12, Y1, J1).** ICs, crystal and connectors: no spares (user decision). Summary: `orders/SHOPPING_LIST.md`.
 - **Part changes on 2026-11-29 (schematic updated):** R21–R24 → UNI-ROYAL 0402WGF240JTCE, LCSC C270625 (Ralec C159064 out of stock; still 24 Ω ±1%). J4 → Megastar ZX-PZ2.54-2-10PZZ, LCSC C7501280 (2×10 straight male, gold).
 - **Before ordering:** check the part rotations in JLC's placement preview (D1, D2, D3, SW1; U1, U4, U5, U8, U9 and D4 are now hand-soldered: check their pin 1 when you solder them), and choose **HASL** as the surface finish (decided 2026-12-17: the cheaper option, not ENIG; lead-free HASL if you want RoHS). HASL leaves domed pads on the 0.5 mm-pitch U1/U3: JLC places U1; for hand-soldering U3 use flux and drag-solder, then check for bridges.
 
@@ -31,7 +31,7 @@ This is the record of what to order where, what must not be substituted, and why
 | Ref | MPN | Qty per board | Why DigiKey |
 |---|---|---|---|
 | U2 | TPS60403DBVR (TI) | 1 | Not stocked at LCSC at all |
-| U6 | **TPS72325DBVRM3** (TI) | 1 | Only the M3 (new die) orderable has a defined AVSS ramp and input-cap range (review S5-003/S5-008). The plain TPS72325DBVR can ship either die. |
+| U6 | **TPS72325DBVR** (TI; LCSC C69932) | 1 | Changed 2026-12-17: the TPS72325DBV**RM3** (new-die) orderable does not exist (TI lists only DBVR / DBVRG4), so either die may ship. S5-003 (ramp order) and S5-008 (legacy die: input cap 0.1–2.2 µF vs 12.2 µF here) accepted as LOW; see bring-up check in section 3. Now bought at LCSC. |
 | U10, U11, U12 | TPD4E1B06DCKR (**genuine TI**) | 3 | LCSC/JLC list only clones (see 1.2) |
 | Y1 | TXC 7V-8.000MDDQ-T (DigiKey 887-7V-8.000MDDQ-TCT-ND) | 1 | Chosen for oscillator margin; not at LCSC |
 
@@ -45,7 +45,7 @@ Order spares of the small parts: at least 2 extra of U10–U12 and Y1.
 |---|---|---|
 | R21–R24 | **24 Ω ±1% only.** Never 22 Ω or 33 Ω. | ADuM3160 datasheet p.12 requires 24 Ω ±1% series termination on D+/D− on both sides. Its driver impedance is 4–20 Ω, so 24 Ω puts the line exactly in the USB full-speed window of 28–44 Ω. A 33 Ω proposal was rejected in review round 6 (T3F-001). |
 | U10–U12 | **Genuine TI TPD4E1B06DCKR only.** | These are the ESD parts on the patient electrode inputs, where leakage matters: TI specifies 0.5 nA max. Do not accept the TECH PUBLIC "-TP" or UMW parts. The UMW one is **unidirectional**, which is wrong for ±2.5 V electrode signals. |
-| U6 | TPS72325DBV**R M3** | See 1.1. |
+| U6 | TPS72325DBVR (TI only) | −2.5 V fixed negative LDO, pin-compatible SOT-23-5. The M3 suffix is not orderable; see 1.1. |
 | U7 | A **regulated** 5 V-in isolated converter with pinout 1 +Vin / 2 −Vin / 4 −Vout / 6 +Vout | An unregulated module (the old TMU3-0511) can push +5V above the 5.5 V absolute maximum of U2, U4 and U5 at light load (F-002). |
 | Y1 | 8 MHz, CL 10 pF, ESR ≤ 350 Ω, C0 ≤ 3 pF, 3225 4-pad | C48/C49 are sized for CL = 10 pF: C = 2 × (CL − 5 pF) = 10 pF. Any other CL needs new load caps. Check gmcrit < 1 mA/V. |
 | C48, C49 | 10 pF **C0G** | Must match Y1's CL, and the dielectric must be C0G. |
@@ -150,6 +150,7 @@ All 44 LCSC-coded lines in `EEG_JLC_BOM.csv` and `EEG_HAND_SOLDER.csv` were in s
 3. **VCAP1 (TP7):** confirm it passes 1.1 V before the firmware issues RESET to the ADS1299.
 4. **HSE:** confirm HSERDY sets within the firmware timeout across the operating temperature range.
 5. **USB:** check enumeration at full speed through the isolator, on several hosts and cables.
+6. **−2V5 (U6 TPS72325DBVR, either die):** scope −2V5 and +2V5 at power-up (no overshoot past GND, AVDD−AVSS ≤ 5.5 V) and −2V5 under load (no oscillation, ripple). If it misbehaves, remove C16 (10 µF) so U6's input sees only C22 (2.2 µF), the legacy die's range.
 
 ### 4.3a U7.2 escape (Task 4.3, 2026-11-25)
 Decision: extend the `U7_ESCAPE` rule area north (strip x 116.9–117.6, y 138.2–142.7) so the `GND_PRI` escape track from U7.2 may run 5.4 mm (instead of 6 mm) from U7.4 for about 3.6 mm. Reason: pin 1 blocks a westward escape and the fills are carved 6 mm from the opposite pad. Creepage stays above 6 mm around the slot. Rated isolation of IF0505S-2WR3 and ADuM3160 is far above the 5 V rails.

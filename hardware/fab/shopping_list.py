@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""Shopping list for the parts the user solders (everything not on the JLC BOM).
+"""Order files for the parts the user solders (everything not on the JLC BOM), one per shop.
 
 usage: shopping_list.py [BOARDS] [OUTDIR]       (defaults: 2, hardware/fab/orders)
   reads hardware/fab/EEG_HAND_SOLDER.csv (made by jlc_bom_cpl.py)
-  writes LCSC_BOM.csv     -> upload at lcsc.com/bom
-         DIGIKEY_BOM.csv  -> upload at DigiKey BOM Manager (matches on Manufacturer Part Number)
 
-Where a part is bought (docs/ORDERING_AND_DECISIONS.md 1.0-1.2):
-  LCSC    : every hand-solder line with an LCSC code, except J1, U1 and U3
-  DigiKey : U1 (STM32F446: ~$6-8 vs ~$12 at LCSC, 2026-12-17), U3 (LCSC price/stock unusable),
-            U2, U6, U10-U12 (genuine TI only), Y1, J1 (USB4105-GF-A out at LCSC 2026-12-17)
-Spares: passives +5 per line, LEDs +3; ICs, crystal and connectors none (exactly 2 for 2 boards,
-user decision 2026-12-17). LCSC rounds up to its minimum pack by itself. TOTAL_OVERRIDE fixes a total regardless of BOARDS.
+Every shop file holds ALL hand-solder lines, so prices can be compared and the cheapest shop
+chosen per line (user request 2026-12-17). Files:
+  LCSC_BOM.csv     lcsc.com/bom                (LCSC codes; schematic MPNs)
+  DIGIKEY_BOM.csv  DigiKey BOM Manager         (matches on Manufacturer Part Number)
+  MOUSER_BOM.csv   Mouser BOM Tool (FORTE)     (map: Mfr Part Number, Quantity)
+  TME_BOM.csv      TME cart -> import from file (semicolon CSV; map: symbol, quantity)
+  FARNELL_BOM.csv  Farnell BOM upload          (map: Manufacturer Part Number, Quantity)
+  COMPARE.csv      one row per line, empty price columns per shop, to fill in and choose
+
+Western shops (DigiKey, Mouser, TME, Farnell) do not carry the Chinese brands LCSC uses for
+resistors, headers and the U7 clone; WESTERN gives equivalent parts with the same specs.
+Spares: passives +5 per line, LEDs +3; ICs, crystal and connectors none (exactly BOARDS,
+user decision 2026-12-17). TOTAL_OVERRIDE fixes a total regardless of BOARDS.
 """
 import csv, os, sys
 
@@ -19,56 +24,149 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 boards = int(sys.argv[1]) if len(sys.argv) > 1 else 2
 out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'orders')
 
-DIGIKEY = {'J1', 'U1', 'U2', 'U3', 'U6', 'U10', 'U11', 'U12', 'Y1'}
-DIGIKEY_PN = {'Y1': '887-7V-8.000MDDQ-TCT-ND'}          # known DigiKey PNs; others match by MPN
 TOTAL_OVERRIDE = {'U3': 1}                              # user decision 2026-12-17: one ADS1299 only
+
+# Ordering-level part changes (all shops) until the schematic is updated.
+# U6: TPS72325DBVRM3 is not an orderable part (TI lists only TPS72325DBVR / DBVRG4; 2026-12-17).
+ORDER_OVERRIDE = {}   # U6 TPS72325DBVR is in the schematic since 2026-12-17 (P-13)
+
+# Where to buy each line (decided 2026-12-17 from the price/stock check below). Default LCSC.
+CHOSEN = {'U2': 'DigiKey', 'U10': 'DigiKey', 'Y1': 'DigiKey', 'J1': 'DigiKey'}
+
+# Price snapshot 2026-12-17 (unit price at the order quantity). LCSC: USD, JLC catalogue via
+# jlcsearch (the catalogue has been wrong before: confirm on LCSC's page). DigiKey: PLN net,
+# digikey.pl. Mouser, TME, Farnell: not reachable from here (timeout / 403): check in a browser.
+LCSC_USD = {
+    'C15849': 0.0152,
+    'C14663': 0.0141,
+    'C25744': 0.0033,
+    'C25741': 0.0015,
+    'C1518204': 0.0202,
+    'C432938': 0.1089,
+    'C2986030': 0.0155,
+    'C404746': 0.1045,
+    'C270625': 0.0015,
+    'C25903': 0.0021,
+    'C69336': 12.0868,
+    'C2758473': 1.7158,
+    'C485517': 0.2028,
+    'C7519': 0.1781,
+    'C284149': 5.1082,
+    'C69932': 0.7286,
+    'C49257': 0.0284,
+    'C358687': 0.0318,
+    'C7501280': 0.1384,
+    'C358689': 0.0496,
+    'C7465212': 2.2297,
+    'C3020560': 1.0228,
+    'C5184243': 0.916,
+    'C476817': 59.5501,
+}
+DIGIKEY_PLN = {
+    'C31': '0.304 (backorder, Feb 2027)', 'C32': '0.32', 'R9': '0.092', 'R15': '0.092',
+    'U10': '4.24', 'C55': '0.22 (backorder, May 2027)', 'C63': 'not found (CGA3E1C0G2A103J080AC: 0 stock)',
+    'D4': '0.60', 'L1': '0.408', 'R21': '0.092', 'R25': '0.092 (backorder, Feb 2027)', 'U1': '43.96',
+    'U4': '6.49', 'U5': '1.36', 'U8': '2.16', 'U9': '46.97', 'U2': '5.49', 'U6': '17.02 (DBVR)',
+    'Y1': '2.92', 'J2': '0.52', 'J3': '1.00', 'J4': '5.33', 'J5': '1.52', 'U7': 'not found (Mornsun)',
+    'J1': '3.20', 'U3': '401.80 (ADS1299IPAG)',
+}
+
+# first designator of a line -> (MPN, Manufacturer) for the Western shops, where the LCSC part
+# is a brand those shops do not stock. Same value, tolerance, package and rating.
+WESTERN = {
+    'R9':  ('RC0402FR-0710KL', 'YAGEO'),               # 10k 1% 0402      (LCSC: UNI-ROYAL)
+    'R15': ('RC0402FR-07100KL', 'YAGEO'),              # 100k 1% 0402
+    'R21': ('RC0402FR-0724RL', 'YAGEO'),               # 24R 1% 0402 (do not substitute value)
+    'R25': ('RC0402FR-074K99L', 'YAGEO'),              # 4.99k 1% 0402
+    'D4':  ('150060GS75000', 'Wurth Elektronik'),      # green LED 0603   (LCSC: Everlight)
+    'J2':  ('61300311121', 'Wurth Elektronik'),        # 1x3 2.54 mm male, vertical
+    'J3':  ('61300511121', 'Wurth Elektronik'),        # 1x5
+    'J5':  ('61300811121', 'Wurth Elektronik'),        # 1x8
+    'J4':  ('61302021121', 'Wurth Elektronik'),        # 2x10 2.54 mm male, vertical
+    'U7':  ('IF0505S-2WR3', 'MORNSUN'),                # original of the EVISUN clone (ORDERING 2.2)
+    'U9':  ('ADUM3160BRWZ', 'Analog Devices'),         # tube; the -RL reel version is the same part
+    'U3':  ('ADS1299IPAG', 'Texas Instruments'),       # tray; IPAGR (reel) is the same part
+}
 NOTES = {
-    'J1': 'exact USB4105-GF-A (LCSC had ~10 left); -120 variant fits too (1.2 mm stakes)',
-    'U1': 'STM32F446RET6 tray or STM32F446RET6TR cut tape, whichever is cheaper',
-    'U3': 'ADS1299IPAG (tray) is also fine; only 1 bought (user decision)',
-    'U6': 'must be the M3 orderable (TPS72325DBVRM3), not plain DBVR',
-    'U10': 'genuine TI only; no TECH PUBLIC/UMW clones',
-    'U7': 'low LCSC stock (~49 on 2026-12-01): order early',
+    'J1': 'exact USB4105-GF-A (LCSC: only ~10 left); the -120 variant (1.2 mm stakes, LCSC C5184243) fits too',
+    'U6': 'TPS72325DBVR: the M3 orderable does not exist; either die may ship (S5-003/S5-008, check -2V5 at bring-up)',
+    'U1': 'STM32F446RET6 tray or STM32F446RET6TR cut tape',
+    'U3': 'only 1; check LCSC page price (~$60 in catalogue, was $192 on 12-01); else TI.com/Farnell (~$64/~EUR63 net)',
+    'U10': 'genuine TI only; reject TECH PUBLIC/UMW clones',
+    'U7': 'regulated 5V->5V 2W, pinout 1 +Vin / 2 -Vin / 4 -Vout / 6 +Vout (ORDERING 1.2, 2.2)',
+    'U9': 'authorised distributors only (patient isolation)',
     'R21': '24 ohm 1% only (ADuM3160 termination)',
     'C55': 'C0G only',
     'C63': 'C0G only',
+    'Y1': '8 MHz CL 10 pF only (ORDERING 1.2)',
 }
 
-def spare(refs, value):
-    r = refs[0]
-    if r.startswith(('R', 'C', 'L')):
+def spare(first):
+    if first.startswith(('R', 'C', 'L')):
         return 5
-    if r.startswith('D'):
+    if first.startswith('D'):
         return 3
-    return 0                     # ICs, crystal, connectors, U7: exactly 2 (user decision 2026-12-17)
+    return 0                     # ICs, crystal, connectors, U7: exactly BOARDS (user decision 2026-12-17)
 
-rows = list(csv.DictReader(open(os.path.join(HERE, 'EEG_HAND_SOLDER.csv'))))
-os.makedirs(out, exist_ok=True)
-lcsc, dk = [], []
-for r in rows:
+lines = []
+for r in csv.DictReader(open(os.path.join(HERE, 'EEG_HAND_SOLDER.csv'))):
     refs = r['Designator'].split(',')
-    per = int(r['Qty'])
     first = refs[0]
-    qty = TOTAL_OVERRIDE.get(first, per * boards + spare(refs, r['Value']))
-    note = NOTES.get(first, '')
-    line = dict(r, refs=refs, qty=qty, note=note)
-    (dk if first in DIGIKEY else lcsc).append(line)
+    wmpn, wmfr = WESTERN.get(first, (r['MPN'], r['Manufacturer']))
+    o = ORDER_OVERRIDE.get(first, {})
+    if o:
+        r = dict(r, MPN=o['mpn'], LCSC=o['lcsc'])
+        wmpn = o['mpn']
+    lines.append(dict(refs=refs, ref='/'.join(refs), first=first,
+                      qty=TOTAL_OVERRIDE.get(first, int(r['Qty']) * boards + spare(first)),
+                      value=r['Value'], fp=r['Footprint'], mpn=r['MPN'], mfr=r['Manufacturer'],
+                      lcsc=r['LCSC'], wmpn=wmpn, wmfr=wmfr, note=NOTES.get(first, ''),
+                      desc='%s %s' % (r['Value'], r['Footprint']),
+                      shop=CHOSEN.get(first, 'LCSC'),
+                      lcsc_usd=LCSC_USD.get(ORDER_OVERRIDE.get(first, {}).get('lcsc', r['LCSC']), ''),
+                      dk_pln=DIGIKEY_PLN.get(first, '')))
 
-with open(os.path.join(out, 'LCSC_BOM.csv'), 'w', newline='') as fh:
-    w = csv.writer(fh)
-    w.writerow(['Quantity', 'LCSC Part #', 'Manufacturer Part Number', 'Manufacturer', 'Comment',
-                'Designator', 'Footprint', 'Note'])
-    for l in lcsc:
-        w.writerow([l['qty'], l['LCSC'], l['MPN'], l['Manufacturer'], l['Value'], l['Designator'],
-                    l['Footprint'], l['note']])
+os.makedirs(out, exist_ok=True)
 
-with open(os.path.join(out, 'DIGIKEY_BOM.csv'), 'w', newline='') as fh:
-    w = csv.writer(fh)
-    w.writerow(['Quantity', 'Manufacturer Part Number', 'Manufacturer', 'DigiKey Part Number',
-                'Customer Reference', 'Description', 'Note'])
-    for l in dk:
-        w.writerow([l['qty'], l['MPN'], l['Manufacturer'], DIGIKEY_PN.get(l['refs'][0], ''),
-                    '/'.join(l['refs']), '%s %s' % (l['Value'], l['Footprint']), l['note']])
+def write(name, header, row, delim=',', only=None):
+    with open(os.path.join(out, name), 'w', newline='') as fh:
+        w = csv.writer(fh, delimiter=delim)
+        w.writerow(header)
+        for l in lines:
+            if only is None or l['shop'] == only:
+                w.writerow(row(l))
 
-print('boards %d: LCSC %d lines, %d parts; DigiKey %d lines, %d parts -> %s'
-      % (boards, len(lcsc), sum(l['qty'] for l in lcsc), len(dk), sum(l['qty'] for l in dk), out))
+LCSC_HDR = ['Quantity', 'LCSC Part #', 'Manufacturer Part Number', 'Manufacturer', 'Comment', 'Designator',
+            'Footprint', 'Note']
+lcsc_row = lambda l: [l['qty'], l['lcsc'], l['mpn'], l['mfr'], l['value'], l['ref'], l['fp'], l['note']]
+DK_HDR = ['Quantity', 'Manufacturer Part Number', 'Manufacturer', 'Customer Reference', 'Description', 'Note']
+dk_row = lambda l: [l['qty'], l['wmpn'], l['wmfr'], l['ref'], l['desc'], l['note']]
+# recommended split: what to actually buy where
+write('BUY_LCSC.csv', LCSC_HDR, lcsc_row, only='LCSC')
+write('BUY_DIGIKEY.csv', DK_HDR, dk_row, only='DigiKey')
+# complete per-shop files (every line) for comparing
+write('LCSC_BOM.csv', LCSC_HDR, lcsc_row)
+write('DIGIKEY_BOM.csv', DK_HDR, dk_row)
+write('MOUSER_BOM.csv',
+      ['Mfr Part Number', 'Manufacturer', 'Quantity', 'Customer Part Number', 'Description', 'Note'],
+      lambda l: [l['wmpn'], l['wmfr'], l['qty'], l['ref'], l['desc'], l['note']])
+write('TME_BOM.csv',
+      ['Symbol', 'Quantity', 'Manufacturer', 'Comment', 'Note'],
+      lambda l: [l['wmpn'], l['qty'], l['wmfr'], l['ref'], l['note']], delim=';')
+write('FARNELL_BOM.csv',
+      ['Manufacturer Part Number', 'Quantity', 'Manufacturer', 'Line Note', 'Description', 'Note'],
+      lambda l: [l['wmpn'], l['qty'], l['wmfr'], l['ref'], l['desc'], l['note']])
+write('COMPARE.csv',
+      ['Designator', 'Qty', 'Description', 'MPN (DigiKey/Mouser/TME/Farnell)', 'MPN (LCSC)', 'LCSC code',
+       'LCSC unit USD (2026-12-17)', 'DigiKey unit PLN net (2026-12-17)', 'Mouser unit', 'TME unit',
+       'Farnell unit', 'Chosen shop', 'Note'],
+      lambda l: [l['ref'], l['qty'], l['desc'], l['wmpn'], l['mpn'], l['lcsc'],
+                 l['lcsc_usd'], l['dk_pln'], '', '', '', l['shop'], l['note']])
+
+print('boards %d: %d lines, %d parts per shop file -> %s'
+      % (boards, len(lines), sum(l['qty'] for l in lines), out))
+for shop in ('LCSC', 'DigiKey'):
+    ls = [l for l in lines if l['shop'] == shop]
+    print('  buy at %s: %d lines, %d parts' % (shop, len(ls), sum(l['qty'] for l in ls)))
+usd = sum(l['qty'] * l['lcsc_usd'] for l in lines if l['shop'] == 'LCSC' and l['lcsc_usd'])
+print('  LCSC estimate: $%.2f (U3 included: $%.2f)' % (usd, sum(l['lcsc_usd'] for l in lines if l['first'] == 'U3')))

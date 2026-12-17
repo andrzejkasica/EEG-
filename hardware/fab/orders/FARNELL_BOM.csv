@@ -1,0 +1,27 @@
+Manufacturer Part Number,Quantity,Manufacturer,Line Note,Description,Note
+CL10A105KB8NNNC,15,Samsung Electro-Mechanics,C31/C33/C35/C36/C37,1u C_0603_1608Metric,
+CC0603KRX7R9BB104,13,YAGEO,C32/C34/C39/C74,100n C_0603_1608Metric,
+RC0402FR-0710KL,13,YAGEO,R9/R10/R11/R14,10k R_0402_1005Metric_Pad0.72x0.64mm_HandSolder,
+RC0402FR-07100KL,17,YAGEO,R15/R16/R17/R38/R39/R40,100k R_0402_1005Metric_Pad0.72x0.64mm_HandSolder,
+TPD4E1B06DCKR,6,Texas Instruments,U10/U11/U12,TPD4E1B06DCKR SOT-363_SC-70-6,genuine TI only; reject TECH PUBLIC/UMW clones
+GRM1555C1H472JE01D,21,muRata,C55/C56/C57/C58/C59/C60/C61/C62,4.7n C0G C_0402_1005Metric,C0G only
+CGA3E1C0G2A103JT0Y0E,7,TDK,C63,10n C0G C_0603_1608Metric,C0G only
+150060GS75000,5,Wurth Elektronik,D4,LED_GRN LED_0603_1608Metric,
+MLZ2012M3R3HTD25,13,TDK,L1/L2/L3/L4,3.3uH L_0805_2012Metric,
+RC0402FR-0724RL,13,YAGEO,R21/R22/R23/R24,24 R_0402_1005Metric_Pad0.72x0.64mm_HandSolder,24 ohm 1% only (ADuM3160 termination)
+RC0402FR-074K99L,23,YAGEO,R25/R26/R27/R28/R29/R30/R31/R32/R33,4.99k R_0402_1005Metric_Pad0.72x0.64mm_HandSolder,
+STM32F446RET6,2,STMicroelectronics,U1,STM32F446RETx LQFP-64_10x10mm_P0.5mm,STM32F446RET6 tray or STM32F446RET6TR cut tape
+TPS73225DBVR,2,Texas Instruments,U4,TPS73225DBVT SOT-23-5,
+TLV75733PDBVR,2,Texas Instruments,U5,TLV75733PDBV SOT-23-5,
+TPS72325DBVR,2,Texas Instruments,U6,TPS72325DBVR SOT-23-5,"TPS72325DBVR: the M3 orderable does not exist; either die may ship (S5-003/S5-008, check -2V5 at bring-up)"
+USBLC6-2SC6,2,STMicroelectronics,U8,USBLC6-2SC6 SOT-23-6,
+ADUM3160BRWZ,2,Analog Devices,U9,ADUM3160 SOIC-16W_7.5x10.3mm_P1.27mm,authorised distributors only (patient isolation)
+TPS60403DBVR,2,Texas Instruments,U2,TPS60403DBVR SOT-23-5,
+7V-8.000MDDQ-T,2,TXC,Y1,8MHz Crystal_SMD_3225-4Pin_3.2x2.5mm,8 MHz CL 10 pF only (ORDERING 1.2)
+61300311121,2,Wurth Elektronik,J2,UART PinHeader_1x03_P2.54mm_Vertical,
+61300511121,2,Wurth Elektronik,J3,SWD PinHeader_1x05_P2.54mm_Vertical,
+61302021121,2,Wurth Elektronik,J4,ELECTRODES PinHeader_2x10_P2.54mm_Vertical,
+61300811121,2,Wurth Elektronik,J5,EXP PinHeader_1x08_P2.54mm_Vertical,
+IF0505S-2WR3,2,MORNSUN,U7,IF0505S-2WR3 Converter_DCDC_TRACO_TMA-05xxS_12xxS_Single_THT,"regulated 5V->5V 2W, pinout 1 +Vin / 2 -Vin / 4 -Vout / 6 +Vout (ORDERING 1.2, 2.2)"
+USB4105-GF-A,2,GCT,J1,USB_C_Receptacle_USB2.0_14P USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,"exact USB4105-GF-A (LCSC: only ~10 left); the -120 variant (1.2 mm stakes, LCSC C5184243) fits too"
+ADS1299IPAG,1,Texas Instruments,U3,ADS1299 TQFP-64_10x10mm_P0.5mm,"only 1; check LCSC page price (~$60 in catalogue, was $192 on 12-01); else TI.com/Farnell (~$64/~EUR63 net)"

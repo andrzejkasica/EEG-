@@ -1,0 +1,5 @@
+Quantity,Manufacturer Part Number,Manufacturer,Customer Reference,Description,Note
+6,TPD4E1B06DCKR,Texas Instruments,U10/U11/U12,TPD4E1B06DCKR SOT-363_SC-70-6,genuine TI only; reject TECH PUBLIC/UMW clones
+2,TPS60403DBVR,Texas Instruments,U2,TPS60403DBVR SOT-23-5,
+2,7V-8.000MDDQ-T,TXC,Y1,8MHz Crystal_SMD_3225-4Pin_3.2x2.5mm,8 MHz CL 10 pF only (ORDERING 1.2)
+2,USB4105-GF-A,GCT,J1,USB_C_Receptacle_USB2.0_14P USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,"exact USB4105-GF-A (LCSC: only ~10 left); the -120 variant (1.2 mm stakes, LCSC C5184243) fits too"

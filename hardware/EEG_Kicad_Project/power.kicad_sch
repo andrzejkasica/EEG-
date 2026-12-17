@@ -6831,7 +6831,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS72325DBVRM3"
+		(property "Value" "TPS72325DBVR"
 			(at 60.96 107.95 0)
 			(effects
 				(font
@@ -6867,7 +6867,7 @@
 				(hide yes)
 			)
 		)
-		(property "BOM Comments" "Order M3 (new die) orderable at DigiKey (S5-003/S5-008); consign to JLC"
+		(property "BOM Comments" "TPS72325DBVR: no M3 orderable exists; either TI die may ship (S5-003/S5-008 accepted 2026-12-17). Hand-soldered."
 			(at 0 0 0)
 			(effects
 				(font
@@ -6885,7 +6885,16 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TPS72325DBVRM3"
+		(property "MPN" "TPS72325DBVR"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C69932"
 			(at 0 0 0)
 			(effects
 				(font

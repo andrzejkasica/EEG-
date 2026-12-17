@@ -11979,7 +11979,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS72325DBVRM3"
+		(property "Value" "TPS72325DBVR"
 			(at 0 2.4 0)
 			(layer "F.Fab")
 			(uuid "230bb2af-10d5-4318-8fba-18d17a9cceeb")
@@ -12014,7 +12014,7 @@
 				)
 			)
 		)
-		(property "BOM Comments" "Order M3 (new die) orderable at DigiKey (S5-003/S5-008); consign to JLC"
+		(property "BOM Comments" "TPS72325DBVR: no M3 orderable exists; either TI die may ship (S5-003/S5-008 accepted 2026-12-17). Hand-soldered."
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12040,12 +12040,25 @@
 				)
 			)
 		)
-		(property "MPN" "TPS72325DBVRM3"
+		(property "MPN" "TPS72325DBVR"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3f7588fd-4d85-4a01-b5ed-27fa0027f610")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C69932"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a542a79e-05c4-46f3-a820-0f785d1c745a")
 			(effects
 				(font
 					(size 1 1)
