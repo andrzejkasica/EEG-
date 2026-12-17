@@ -19,7 +19,7 @@ This is the record of what to order where, what must not be substituted, and why
   - all bottom-side parts (C31–C37, C39, C74, R9–R11, R14–R17, R38–R40, U10–U12);
   - through-hole parts U7, J2, J3, J4, J5 (Economic PCBA places SMD only);
   - U2, U6, Y1 (not at LCSC, see 1.1).
-- **Parts to buy yourself:** the LCSC-coded hand-solder parts can go in the same LCSC order (as loose parts); U2, U3, U6, U10–U12, Y1 and J1 come from DigiKey/Mouser.
+- **Parts to buy yourself (2026-12-17, 2 boards, 1 ADS1299):** `hardware/fab/orders/` made by `hardware/fab/shopping_list.py`: `LCSC_BOM.csv` (all LCSC-coded hand-solder parts except U1 and U3) and `DIGIKEY_BOM.csv` (U1 STM32F446, cheaper there; U3; U2, U6, U10–U12, Y1). ICs, crystal and connectors: no spares (user decision). Summary: `orders/SHOPPING_LIST.md`.
 - **Part changes on 2026-11-29 (schematic updated):** R21–R24 → UNI-ROYAL 0402WGF240JTCE, LCSC C270625 (Ralec C159064 out of stock; still 24 Ω ±1%). J4 → Megastar ZX-PZ2.54-2-10PZZ, LCSC C7501280 (2×10 straight male, gold).
 - **Before ordering:** check the part rotations in JLC's placement preview (D1, D2, D3, SW1; U1, U4, U5, U8, U9 and D4 are now hand-soldered: check their pin 1 when you solder them), and choose **HASL** as the surface finish (decided 2026-12-17: the cheaper option, not ENIG; lead-free HASL if you want RoHS). HASL leaves domed pads on the 0.5 mm-pitch U1/U3: JLC places U1; for hand-soldering U3 use flux and drag-solder, then check for bridges.
 
