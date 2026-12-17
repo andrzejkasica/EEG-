@@ -2,7 +2,7 @@
 
 This is the record of what to order where, what must not be substituted, and why the key design choices were made. **Read it before placing any order and before changing a part.**
 
-- **Last updated:** 2026-12-17 (fab files regenerated for revision A, section 1.0; via distances in 4.5).
+- **Last updated:** 2026-12-17 (revision A fab files; JLC BOM basic parts only, section 1.0; via distances in 4.5).
 - **Source of truth for part numbers:** the schematic symbol fields `MPN`, `Manufacturer`, `LCSC` and `BOM Comments`.
 - **Evidence trail:** `.kicad-review/` (rounds 1–7) and `docs/superpowers/plans/2026-11-18-task3-bom-gaps.md`.
 
@@ -11,8 +11,9 @@ This is the record of what to order where, what must not be substituted, and why
 ## 1. Ordering
 
 ### 1.0 Current split (2026-11-29, supersedes 1.1 where they differ)
-- **JLCPCB Economic PCBA, top side, SMD only.** Files: `hardware/fab/EEG_JLC_BOM.csv` and `EEG_JLC_CPL.csv` (98 parts, 33 lines). Gerbers: `hardware/fab/EEG_gerbers.zip`. Regenerate with `hardware/fab/jlc_bom_cpl.py`. Last regenerated 2026-12-17 from the revision A board (GND stitching, thermal reliefs on hand-soldered parts); Gerbers plotted with drill marks off (Edge_Cuts has no flashes). Pre-fab check: `.kicad-review/prefab/REVIEW.md`.
-- **The user hand-solders the rest:** `hardware/fab/EEG_HAND_SOLDER.csv` (32 parts), i.e.:
+- **JLCPCB Economic PCBA, top side, SMD only, basic parts only** (2026-12-17: no extended-part fee). Files: `hardware/fab/EEG_JLC_BOM.csv` and `EEG_JLC_CPL.csv` (66 parts, 22 lines). Gerbers: `hardware/fab/EEG_gerbers.zip`. Regenerate with `hardware/fab/jlc_bom_cpl.py`. Last regenerated 2026-12-17 from the revision A board (GND stitching, thermal reliefs on hand-soldered parts); Gerbers plotted with drill marks off (Edge_Cuts has no flashes). Pre-fab check: `.kicad-review/prefab/REVIEW.md`.
+- **The user hand-solders the rest:** `hardware/fab/EEG_HAND_SOLDER.csv` (64 parts), i.e.:
+  - the 11 JLC *extended* lines (decided 2026-12-17, saves the ~$34 extended fee; hot air): U1 STM32F446, U4, U5, U8 USBLC6, U9 ADuM3160, R21–R24, R25–R33, C55–C62, C63, L1–L4, D4. List in `EXTENDED_HAND` in `jlc_bom_cpl.py`. Buy them at LCSC by their LCSC code;
   - U3 ADS1299 (LCSC stock was 0 on 2026-11-29, LCSC's own page showed In-Stock: 1 at $192.55 each on 2026-12-01 (the JLC catalog's 1,262 was wrong). Do not buy it at LCSC: get a TI sample or buy at TI/DigiKey/Mouser);
   - J1 USB4105-GF-A (LCSC C3020560 was 0 on 2026-11-29, now 12,768 on 2026-12-01; DigiKey/Mouser also fine);
   - all bottom-side parts (C31–C37, C39, C74, R9–R11, R14–R17, R38–R40, U10–U12);
@@ -20,7 +21,7 @@ This is the record of what to order where, what must not be substituted, and why
   - U2, U6, Y1 (not at LCSC, see 1.1).
 - **Parts to buy yourself:** the LCSC-coded hand-solder parts can go in the same LCSC order (as loose parts); U2, U3, U6, U10–U12, Y1 and J1 come from DigiKey/Mouser.
 - **Part changes on 2026-11-29 (schematic updated):** R21–R24 → UNI-ROYAL 0402WGF240JTCE, LCSC C270625 (Ralec C159064 out of stock; still 24 Ω ±1%). J4 → Megastar ZX-PZ2.54-2-10PZZ, LCSC C7501280 (2×10 straight male, gold).
-- **Before ordering:** check the part rotations in JLC's placement preview (U1, U4, U5, U8, U9, D1–D4, SW1), and choose **HASL** as the surface finish (decided 2026-12-17: the cheaper option, not ENIG; lead-free HASL if you want RoHS). HASL leaves domed pads on the 0.5 mm-pitch U1/U3: JLC places U1; for hand-soldering U3 use flux and drag-solder, then check for bridges.
+- **Before ordering:** check the part rotations in JLC's placement preview (D1, D2, D3, SW1; U1, U4, U5, U8, U9 and D4 are now hand-soldered: check their pin 1 when you solder them), and choose **HASL** as the surface finish (decided 2026-12-17: the cheaper option, not ENIG; lead-free HASL if you want RoHS). HASL leaves domed pads on the 0.5 mm-pitch U1/U3: JLC places U1; for hand-soldering U3 use flux and drag-solder, then check for bridges.
 
 
 ### 1.1 Split: JLCPCB assembly vs DigiKey (consigned)

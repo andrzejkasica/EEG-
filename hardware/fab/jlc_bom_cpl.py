@@ -6,7 +6,7 @@ usage: jlc_bom_cpl.py NETLIST.xml POS.csv OUTDIR
   POS.csv     : kicad-cli pcb export pos --format csv --units mm --side both
 
 Split (decided 2026-11-29):
-  JLC Economic PCBA: top side, SMD only.
+  JLC Economic PCBA: top side, SMD only, basic parts only (no extended-part fee).
   The user hand-solders U3 (ADS1299), J1 (USB-C, out of stock at LCSC), every bottom-side part,
   every through-hole part, and the parts JLC/LCSC cannot supply.
 """
@@ -17,6 +17,11 @@ from collections import defaultdict
 HAND_ALWAYS = {'U3', 'J1'}                # ADS1299 and USB-C: user solders them
 THT = {'U7', 'J2', 'J3', 'J4', 'J5'}      # Economic PCBA places SMD only
 NOT_AT_LCSC = {'U2', 'U6', 'Y1'}          # see docs/ORDERING_AND_DECISIONS.md 1.1 (U6 must be the -M3 orderable)
+# JLC "extended" parts (about $3 feeder fee per line). Decided 2026-12-17: the user hand-solders
+# them all (hot air), so the JLC BOM holds basic parts only and has no extended fee.
+# Keyed by LCSC code so it follows the parts, not the designators.
+EXTENDED_HAND = {'C69336', 'C284149', 'C7519', 'C2758473', 'C485517', 'C25903', 'C1518204',
+                 'C270625', 'C404746', 'C432938', 'C2986030'}
 LCSC_OVERRIDE = {}                        # ref -> (LCSC, MPN, Manufacturer); empty: the schematic is the source
 
 netf, posf, out = sys.argv[1:4]
@@ -45,9 +50,11 @@ for ref in sorted(comps, key=key):
     c = comps[ref]
     if c['dnp'] or c['exbom']:
         skipped.append((ref, 'DNP' if c['dnp'] else 'not on BOM')); continue
-    if ref in HAND_ALWAYS or ref in bottom or ref in THT or ref in NOT_AT_LCSC or not c['lcsc']:
+    if (ref in HAND_ALWAYS or ref in bottom or ref in THT or ref in NOT_AT_LCSC or not c['lcsc']
+            or c['lcsc'] in EXTENDED_HAND):
         why = ('user solders' if ref in HAND_ALWAYS else 'bottom side' if ref in bottom
-               else 'through-hole' if ref in THT else 'not at LCSC')
+               else 'through-hole' if ref in THT else 'not at LCSC' if (ref in NOT_AT_LCSC or not c['lcsc'])
+               else 'extended part (JLC fee)')
         hand.append((ref, why)); continue
     jlc.append(ref)
 
