@@ -58,16 +58,16 @@ The hardware the firmware relies on:
    - Most example code waits only tPOR. On this board that would reset too early.
 5. **Reset pulse.** Hold RESET low for ≥ 2 tCLK (use 10 µs), release it, then wait ≥ 18 tCLK (use ≥ 20 µs). Sending the RESET command (0x06) also works.
 6. **Set CS = 0 and send SDATAC (0x11).** The device wakes up in RDATAC mode and ignores RREG/WREG until SDATAC is sent. Keep ≥ 4 tCLK between bytes and before CS goes high, and keep CS high pulses ≥ 2 tCLK.
-7. **Read RREG ID (0x20 0x00).** Expect `(ID & 0x1F) == 0x1E`.
+7. **Read RREG ID (0x20 0x00).** Expect `(ID & 0x1C) == 0x1C` (bit 4 = 1, DEV_ID = 11). NU_CH = `ID & 0x03` gives the channel count: 00 = 4 (ADS1299-4, the first board since 2026-12-21), 01 = 6, 10 = 8 (ADS1299). Store n and use it everywhere below, so one firmware runs on both boards.
 8. **Write CONFIG3 = 0xEC** (PD_REFBUF = 1, BIASREF_INT = 1, PD_BIAS = 1), then wait ≥ 150 ms for the internal reference.
 9. **Write the remaining registers:**
    - MISC1 = 0x20, which routes SRB1 to all channel N inputs. IN1N–IN8N are also tied to SRB1_F, so the reference still works if this is 0.
-   - CHnSET: MUX = 000, SRB2 = 0, plus the gain.
+   - CHnSET (n = 1…NU_CH): MUX = 000, SRB2 = 0, plus the gain. On the -4, CH5SET–CH8SET and bits 4–7 of BIAS_SENSP/N, LOFF_SENSP/N and LOFF_FLIP are fixed at 0: don't write them, and don't flag them in a write-read-back check.
    - CONFIG1 (data rate) and CONFIG2.
    - BIAS_SENSP = the channels used for bias drive. C63 = 10 nF is compensated for all 8.
    - Lead-off: current ≤ 24 nA (ILEAD_OFF 6 or 24 nA). One LOFF_SENSN bit detects a loose REF electrode.
    - Optionally, run an input-short noise check first (CHnSET = 0x01).
-10. **Start conversions.** Set START = 1 (or send the START command 0x08 with the pin low), then send RDATAC (0x10). On every DRDY falling edge, read 24 status bits plus 8 × 24 data bits.
+10. **Start conversions.** Set START = 1 (or send the START command 0x08 with the pin low), then send RDATAC (0x10). On every DRDY falling edge, read 24 status bits plus n × 24 data bits (3 + 3·n bytes: 15 on the ADS1299-4, 27 on the ADS1299).
 
 ## Power-down and wake
 

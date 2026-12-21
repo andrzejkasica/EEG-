@@ -1,0 +1,49 @@
+Quantity,LCSC Part #,Manufacturer Part Number,Manufacturer,Comment,Designator,Footprint,Fitted by,Note
+31,C15849,CL10A105KB8NNNC,Samsung Electro-Mechanics,1u,C1/C10/C12/C13/C14/C17/C24/C28/C29/C40/C44/C45/C47,C_0603_1608Metric,JLC,
+27,C1525,CL05B104KO5NNNC,Samsung Electro-Mechanics,100n,C2/C3/C4/C5/C6/C7/C8/C30/C50/C51/C52,C_0402_1005Metric,JLC,
+7,C19666,CL10A475KO8NNNC,Samsung Electro-Mechanics,4.7u,C9,C_0603_1608Metric,JLC,
+15,C15850,CL21A106KAYNNNE,Samsung Electro-Mechanics,10u,C11/C15/C16/C23/C73,C_0805_2012Metric,JLC,
+11,C23630,CL10A225KO8NNNC,Samsung Electro-Mechanics,2u2,C18/C22/C26,C_0603_1608Metric,JLC,
+11,C19702,CL10A106KP8NNNC,Samsung Electro-Mechanics,10u,C19/C20/C27,C_0603_1608Metric,JLC,
+15,C14663,CC0603KRX7R9BB104,YAGEO,100n,C21/C25/C38/C42/C46,C_0603_1608Metric,JLC,
+7,C45783,CL21A226MAQNNNE,Samsung Electro-Mechanics,22u,C41,C_0805_2012Metric,JLC,
+7,C15008,CL31A107MQHNNNE,Samsung Electro-Mechanics,100u,C43,C_1206_3216Metric,JLC,
+9,C1634,CL10C100JB8NNNC,Samsung Electro-Mechanics,10p C0G,C48/C49,C_0603_1608Metric,JLC,
+9,C1779,CL21A475KAQNNNE,Samsung Electro-Mechanics,4.7u,C53/C54,C_0805_2012Metric,JLC,
+7,C2286,KT-0603R,Hubei KENTO Elec,LED_RED,D1/D2,LED_0603_1608Metric,JLC,
+5,C191023,1N5819WS,Guangdong Hottech,1N5819WS,D3,D_SOD-323,JLC,
+13,C25744,0402WGF1002TCE,UNI-ROYAL,10k,R1/R2/R12/R13,R_0402_1005Metric_Pad0.72x0.64mm_HandSolder,JLC,
+9,C25905,0402WGF5101TCE,UNI-ROYAL,5k1,R7/R8,R_0402_1005Metric_Pad0.72x0.64mm_HandSolder,JLC,
+9,C25741,0402WGF1003TCE,UNI-ROYAL,100k,R18/R35,R_0402_1005Metric_Pad0.72x0.64mm_HandSolder,JLC,
+9,C11702,0402WGF1001TCE,UNI-ROYAL,1k,R19/R20,R_0402_1005Metric_Pad0.72x0.64mm_HandSolder,JLC,
+7,C26083,0402WGF1004TCE,UNI-ROYAL,1M,R34,R_0402_1005Metric_Pad0.72x0.64mm_HandSolder,JLC,
+9,C25900,0402WGF4701TCE,UNI-ROYAL,4.7k,R36/R37,R_0402_1005Metric_Pad0.72x0.64mm_HandSolder,JLC,
+7,C17168,0402WGF0000TCE,UNI-ROYAL,0,R41,R_0402_1005Metric_Pad0.72x0.64mm_HandSolder,JLC,
+7,C25867,0402WGF1501TCE,UNI-ROYAL,1.5k,R42,R_0402_1005Metric_Pad0.72x0.64mm_HandSolder,JLC,
+2,C318884,TS-1187A-B-A-B,XKB Connection,SW_Push,SW1,SW_Push_1P1T_XKB_TS-1187A,JLC,
+15,C15849,CL10A105KB8NNNC,Samsung Electro-Mechanics,1u,C31/C33/C35/C36/C37,C_0603_1608Metric,user: bottom side,
+13,C14663,CC0603KRX7R9BB104,YAGEO,100n,C32/C34/C39/C74,C_0603_1608Metric,user: bottom side,
+21,C1518204,GRM1555C1H472JE01D,muRata,4.7n C0G,C55/C56/C57/C58/C59/C60/C61/C62,C_0402_1005Metric,user: extended part (JLC fee),C0G only
+7,C432938,CGA3E1C0G2A103JT0Y0E,TDK,10n C0G,C63,C_0603_1608Metric,user: extended part (JLC fee),C0G only
+5,C2986030,19-217/G7C-AN1P2/6T,EVERLIGHT,LED_GRN,D4,LED_0603_1608Metric,user: extended part (JLC fee),
+2,C3020560,USB4105-GF-A,GCT,USB_C_Receptacle_USB2.0_14P,J1,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,user: user solders,"exact USB4105-GF-A (LCSC: only ~10 left); the -120 variant (1.2 mm stakes, LCSC C5184243) fits too"
+2,C49257,2.54-1*3PPin,BOOMELE,UART,J2,PinHeader_1x03_P2.54mm_Vertical,user: through-hole,
+2,C358687,MTP125-1105S1,MINTRON,SWD,J3,PinHeader_1x05_P2.54mm_Vertical,user: through-hole,
+2,C7501280,ZX-PZ2.54-2-10PZZ,Megastar,ELECTRODES,J4,PinHeader_2x10_P2.54mm_Vertical,user: through-hole,
+2,C358689,MTP125-1108S1,MINTRON,EXP,J5,PinHeader_1x08_P2.54mm_Vertical,user: through-hole,
+13,C404746,MLZ2012M3R3HTD25,TDK,3.3uH,L1/L2/L3/L4,L_0805_2012Metric,user: extended part (JLC fee),
+13,C25744,0402WGF1002TCE,UNI-ROYAL,10k,R9/R10/R11/R14,R_0402_1005Metric_Pad0.72x0.64mm_HandSolder,user: bottom side,
+17,C25741,0402WGF1003TCE,UNI-ROYAL,100k,R15/R16/R17/R38/R39/R40,R_0402_1005Metric_Pad0.72x0.64mm_HandSolder,user: bottom side,
+13,C270625,0402WGF240JTCE,UNI-ROYAL,24,R21/R22/R23/R24,R_0402_1005Metric_Pad0.72x0.64mm_HandSolder,user: extended part (JLC fee),24 ohm 1% only (ADuM3160 termination)
+23,C25903,0402WGF4991TCE,UNI-ROYAL,4.99k,R25/R26/R27/R28/R29/R30/R31/R32/R33,R_0402_1005Metric_Pad0.72x0.64mm_HandSolder,user: extended part (JLC fee),
+2,C69336,STM32F446RET6,STMicroelectronics,STM32F446RETx,U1,LQFP-64_10x10mm_P0.5mm,user: extended part (JLC fee),STM32F446RET6 tray or STM32F446RET6TR cut tape
+2,,TPS60403DBVR,Texas Instruments,TPS60403DBVR,U2,SOT-23-5,user: not at LCSC,no LCSC code: LCSC matches by MPN; if not found buy at DigiKey
+1,,ADS1299-4PAGR,Texas Instruments,ADS1299,U3,TQFP-64_10x10mm_P0.5mm,user: user solders,"only 1: ADS1299-4PAGR (4 channels, same pinout) at ti.com ($40.56, 2026-12-18); the 8-channel ADS1299 comes later for board 2; no LCSC code: LCSC matches by MPN; if not found buy at DigiKey"
+2,C2758473,TPS73225DBVR,Texas Instruments,TPS73225DBVT,U4,SOT-23-5,user: extended part (JLC fee),
+2,C485517,TLV75733PDBVR,Texas Instruments,TLV75733PDBV,U5,SOT-23-5,user: extended part (JLC fee),
+2,C69932,TPS72325DBVR,Texas Instruments,TPS72325DBVR,U6,SOT-23-5,user: extended part (JLC fee),"TPS72325DBVR: the M3 orderable does not exist; either die may ship (S5-003/S5-008, check -2V5 at bring-up)"
+2,C7465212,IF0505S-2WR3,EVISUN,IF0505S-2WR3,U7,Converter_DCDC_TRACO_TMA-05xxS_12xxS_Single_THT,user: through-hole,"regulated 5V->5V 2W, pinout 1 +Vin / 2 -Vin / 4 -Vout / 6 +Vout (ORDERING 1.2, 2.2)"
+2,C7519,USBLC6-2SC6,STMicroelectronics,USBLC6-2SC6,U8,SOT-23-6,user: extended part (JLC fee),
+2,C284149,ADUM3160BRWZ-RL,Analog Devices,ADUM3160,U9,SOIC-16W_7.5x10.3mm_P1.27mm,user: extended part (JLC fee),authorised distributors only (patient isolation)
+6,,TPD4E1B06DCKR,Texas Instruments,TPD4E1B06DCKR,U10/U11/U12,SOT-363_SC-70-6,user: bottom side,genuine TI only; reject TECH PUBLIC/UMW clones; no LCSC code: LCSC matches by MPN; if not found buy at DigiKey
+2,,7V-8.000MDDQ-T,TXC,8MHz,Y1,Crystal_SMD_3225-4Pin_3.2x2.5mm,user: not at LCSC,8 MHz CL 10 pF only (ORDERING 1.2); no LCSC code: LCSC matches by MPN; if not found buy at DigiKey

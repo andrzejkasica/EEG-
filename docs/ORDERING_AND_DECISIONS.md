@@ -2,7 +2,7 @@
 
 This is the record of what to order where, what must not be substituted, and why the key design choices were made. **Read it before placing any order and before changing a part.**
 
-- **Last updated:** 2026-12-17 (revision A fab files; JLC BOM basic parts only, section 1.0; via distances in 4.5).
+- **Last updated:** 2026-12-21 (first build is 4-channel: U3 = ADS1299-4PAGR, section 2.4b). Before that 2026-12-17 (revision A fab files; JLC BOM basic parts only, section 1.0; via distances in 4.5).
 - **Source of truth for part numbers:** the schematic symbol fields `MPN`, `Manufacturer`, `LCSC` and `BOM Comments`.
 - **Evidence trail:** `.kicad-review/` (rounds 1–7) and `docs/superpowers/plans/2026-11-18-task3-bom-gaps.md`.
 
@@ -14,12 +14,12 @@ This is the record of what to order where, what must not be substituted, and why
 - **JLCPCB Economic PCBA, top side, SMD only, basic parts only** (2026-12-17: no extended-part fee). Files: `hardware/fab/EEG_JLC_BOM.csv` and `EEG_JLC_CPL.csv` (66 parts, 22 lines). Gerbers: `hardware/fab/EEG_gerbers.zip`. Regenerate with `hardware/fab/jlc_bom_cpl.py`. Last regenerated 2026-12-17 from the revision A board (GND stitching, thermal reliefs on hand-soldered parts); Gerbers plotted with drill marks off (Edge_Cuts has no flashes). Pre-fab check: `.kicad-review/prefab/REVIEW.md`.
 - **The user hand-solders the rest:** `hardware/fab/EEG_HAND_SOLDER.csv` (64 parts), i.e.:
   - the 11 JLC *extended* lines (decided 2026-12-17, saves the ~$34 extended fee; hot air): U1 STM32F446, U4, U5, U8 USBLC6, U9 ADuM3160, R21–R24, R25–R33, C55–C62, C63, L1–L4, D4. List in `EXTENDED_HAND` in `jlc_bom_cpl.py`. Buy them at LCSC by their LCSC code;
-  - U3 ADS1299 (LCSC stock was 0 on 2026-11-29, LCSC's own page showed In-Stock: 1 at $192.55 each on 2026-12-01 (the JLC catalog's 1,262 was wrong). Do not buy it at LCSC: get a TI sample or buy at TI/DigiKey/Mouser);
+  - U3 ADS1299 (**2026-12-21: buy ADS1299-4PAGR at ti.com for the first board, see 2.4b.** History: LCSC stock was 0 on 2026-11-29, LCSC's own page showed In-Stock: 1 at $192.55 each on 2026-12-01 (the JLC catalog's 1,262 was wrong). Do not buy it at LCSC: get a TI sample or buy at TI/DigiKey/Mouser);
   - J1 USB4105-GF-A (LCSC C3020560 was 0 on 2026-11-29, now 12,768 on 2026-12-01; DigiKey/Mouser also fine);
   - all bottom-side parts (C31–C37, C39, C74, R9–R11, R14–R17, R38–R40, U10–U12);
   - through-hole parts U7, J2, J3, J4, J5 (Economic PCBA places SMD only);
   - U2, U6, Y1 (not at LCSC, see 1.1).
-- **Parts to buy yourself (2026-12-17, 2 boards, 1 ADS1299):** `hardware/fab/orders/`, made by `hardware/fab/shopping_list.py`: one complete file per shop (LCSC, DigiKey, Mouser, TME, Farnell; all 26 hand-solder lines each, Western equivalents for LCSC-only brands) and `COMPARE.csv` to pick the cheapest shop per line. **Recommended split (price/stock check 2026-12-17): `BUY_LCSC.csv` (22 lines incl. STM32, ADS1299 — confirm its price on LCSC's page) + `BUY_DIGIKEY.csv` (U2, U10–U12, Y1, J1).** ICs, crystal and connectors: no spares (user decision). Summary: `orders/SHOPPING_LIST.md`.
+- **Parts to buy yourself (2026-12-17, 2 boards, 1 ADS1299):** `hardware/fab/orders/`, made by `hardware/fab/shopping_list.py`: one complete file per shop (LCSC, DigiKey, Mouser, TME, Farnell; all 26 hand-solder lines each, Western equivalents for LCSC-only brands) and `COMPARE.csv` to pick the cheapest shop per line. **Recommended split (price/stock check 2026-12-17, U3 changed 2026-12-21): `BUY_LCSC.csv` (21 lines incl. STM32) + `BUY_DIGIKEY.csv` (U2, U10–U12, Y1, J1) + U3 ADS1299-4PAGR ×1 at ti.com (`BUY_TI.csv`).** ICs, crystal and connectors: no spares (user decision). Summary: `orders/SHOPPING_LIST.md`.
 - **Part changes on 2026-11-29 (schematic updated):** R21–R24 → UNI-ROYAL 0402WGF240JTCE, LCSC C270625 (Ralec C159064 out of stock; still 24 Ω ±1%). J4 → Megastar ZX-PZ2.54-2-10PZZ, LCSC C7501280 (2×10 straight male, gold).
 - **Before ordering:** check the part rotations in JLC's placement preview (D1, D2, D3, SW1; U1, U4, U5, U8, U9 and D4 are now hand-soldered: check their pin 1 when you solder them), and choose **HASL** as the surface finish (decided 2026-12-17: the cheaper option, not ENIG; lead-free HASL if you want RoHS). HASL leaves domed pads on the 0.5 mm-pitch U1/U3: JLC places U1; for hand-soldering U3 use flux and drag-solder, then check for bridges.
 
@@ -55,7 +55,7 @@ Order spares of the small parts: at least 2 extra of U10–U12 and Y1.
 ### 1.3 Low-stock and lead-time watch (stock as of 2026-12-01, from the cdfer in-stock JLCPCB catalog dated 2026-12-01; the catalog can overstate LCSC's live stock, as it did for U3, so confirm on the LCSC page before ordering)
 All 44 LCSC-coded lines in `EEG_JLC_BOM.csv` and `EEG_HAND_SOLDER.csv` were in stock on 2026-12-01. Stock is high except for these parts:
 - **U7, C7465212:** **49** at LCSC (about 150 on 2026-11-18). The lowest on the list: order it with the PCBA, or buy the Mornsun original at DigiKey (see 2.2).
-- **U3 ADS1299IPAGR, C476817:** LCSC page on 2026-12-01: In-Stock 1, $192.55 each ($186.51 at 30+). The JLC catalog said 1,262, which was wrong; the old "about $47" was out of date. Buy elsewhere (TI sample, TI store, DigiKey, Mouser). It is the biggest cost item.
+- **U3 ADS1299IPAGR, C476817** (8-channel; not bought for the first build, see 2.4b): LCSC page on 2026-12-01: In-Stock 1, $192.55 each ($186.51 at 30+). The JLC catalog said 1,262, which was wrong; the old "about $47" was out of date. Buy elsewhere (TI sample, TI store, DigiKey, Mouser). It is the biggest cost item.
 - **U1 STM32F446RET6, C69336:** 910 (341 on 2026-11-18).
 - **U4 TPS73225DBVR, C2758473:** 749.
 - **L1–L4 MLZ2012M3R3HTD25, C404746:** 2,758.
@@ -122,6 +122,14 @@ All 44 LCSC-coded lines in `EEG_JLC_BOM.csv` and `EEG_HAND_SOLDER.csv` were in s
 - **BIAS drive:** 1 MΩ with 10 nF in feedback, and 100 kΩ in series.
 - **C41 VREFP: 22 µF.** The datasheet gives a 10 µF minimum and no maximum; 22 µF keeps at least 10 µF effective at 4.5 V bias. After enabling the reference, firmware waits about 300 ms.
 - **C43 VCAP1: 100 µF**, with τ about 1 s. Firmware must wait until VCAP1 > 1.1 V before RESET; TP7 is there to measure it. See `docs/firmware/ads1299-power-up.md`.
+
+### 2.4b First build is 4-channel: U3 = ADS1299-4PAGR (user decision 2026-12-21)
+- **Why:** the 8-channel ADS1299IPAG/IPAGR is out of stock at ti.com (2026-12-18) and costs far more elsewhere (LCSC $192, DigiKey PL 401.80 PLN). The ADS1299-4PAGR was in stock at ti.com for $40.56. The first board is for proving the hardware, measuring noise and writing firmware; 4 channels are enough for that.
+- **No board or schematic change.** ADS1299-4, -6 and ADS1299 share the TQFP-64 package and pinout (SBAS499C pin table). The schematic stays the 8-channel design (U3 MPN ADS1299IPAGR); only the order files (`shopping_list.py` ORDER_OVERRIDE) buy the -4.
+- **Plan:** board 1 gets the ADS1299-4. Board 2 stays without U3 until the 8-channel ADS1299 is bought, so no TQFP-64 has to be desoldered.
+- **CH5–CH8 on the -4:** these pins (1–8) are documented as inputs only on the -6/ADS1299. On this board they stay wired to J4 through their filters and ESD parts, which are fitted on both boards. Leave J4 pins 9, 11, 13 and 15 unplugged. The datasheet's "tie unused inputs to AVDD" can't be done without cutting traces, and the -4 has no channel behind those pins.
+- **Firmware:** read NU_CH from the ID register (ID & 0x1F = 0x1C on the -4, 0x1E on the ADS1299), use n channels everywhere, and read 3 + 3·n bytes per DRDY (15 on the -4, 27 on the ADS1299). On the -4, CH5SET–CH8SET and the bit 4–7 parts of BIAS_SENSP/N, LOFF_SENSP/N and LOFF_FLIP read 0 (Table 11 notes): do not write or verify them. See `docs/firmware/ads1299-power-up.md`.
+- **BIAS loop:** C63 = 10 nF is sized for 8 channels in BIAS_SENSP/N. With 4 the loop has more phase margin, so nothing changes.
 
 ### 2.4a USB ESD channel order (U8, Task 4.2)
 - **U8 channels are swapped:** D− on U8.1 and D+ on U8.3, with UD− on U8.6 and UD+ on U8.4 (labels only; the two channels are electrically identical and the nets keep their names). This was decided on 2026-11-24 during placement, because with the original order D+/D− and UD+/UD− each needed an extra layer change.

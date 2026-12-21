@@ -24,4 +24,4 @@ TPS60403DBVR;2;Texas Instruments;U2;
 61300811121;2;Wurth Elektronik;J5;
 IF0505S-2WR3;2;MORNSUN;U7;regulated 5V->5V 2W, pinout 1 +Vin / 2 -Vin / 4 -Vout / 6 +Vout (ORDERING 1.2, 2.2)
 USB4105-GF-A;2;GCT;J1;"exact USB4105-GF-A (LCSC: only ~10 left); the -120 variant (1.2 mm stakes, LCSC C5184243) fits too"
-ADS1299IPAG;1;Texas Instruments;U3;"only 1; check LCSC page price (~$60 in catalogue, was $192 on 12-01); else TI.com/Farnell (~$64/~EUR63 net)"
+ADS1299-4PAGR;1;Texas Instruments;U3;"only 1: ADS1299-4PAGR (4 channels, same pinout) at ti.com ($40.56, 2026-12-18); the 8-channel ADS1299 comes later for board 2"

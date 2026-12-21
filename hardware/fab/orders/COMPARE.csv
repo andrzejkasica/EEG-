@@ -24,4 +24,4 @@ J4,2,ELECTRODES PinHeader_2x10_P2.54mm_Vertical,61302021121,ZX-PZ2.54-2-10PZZ,C7
 J5,2,EXP PinHeader_1x08_P2.54mm_Vertical,61300811121,MTP125-1108S1,C358689,0.0496,1.52,,,,LCSC,
 U7,2,IF0505S-2WR3 Converter_DCDC_TRACO_TMA-05xxS_12xxS_Single_THT,IF0505S-2WR3,IF0505S-2WR3,C7465212,2.2297,not found (Mornsun),,,,LCSC,"regulated 5V->5V 2W, pinout 1 +Vin / 2 -Vin / 4 -Vout / 6 +Vout (ORDERING 1.2, 2.2)"
 J1,2,USB_C_Receptacle_USB2.0_14P USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,USB4105-GF-A,USB4105-GF-A,C3020560,1.0228,3.20,,,,DigiKey,"exact USB4105-GF-A (LCSC: only ~10 left); the -120 variant (1.2 mm stakes, LCSC C5184243) fits too"
-U3,1,ADS1299 TQFP-64_10x10mm_P0.5mm,ADS1299IPAG,ADS1299IPAGR,C476817,59.5501,401.80 (ADS1299IPAG),,,,LCSC,"only 1; check LCSC page price (~$60 in catalogue, was $192 on 12-01); else TI.com/Farnell (~$64/~EUR63 net)"
+U3,1,ADS1299 TQFP-64_10x10mm_P0.5mm,ADS1299-4PAGR,ADS1299-4PAGR,,,not checked (8ch ADS1299IPAG was 401.80),,,,TI,"only 1: ADS1299-4PAGR (4 channels, same pinout) at ti.com ($40.56, 2026-12-18); the 8-channel ADS1299 comes later for board 2"

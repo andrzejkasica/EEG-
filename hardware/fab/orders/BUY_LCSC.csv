@@ -20,4 +20,3 @@ Quantity,LCSC Part #,Manufacturer Part Number,Manufacturer,Comment,Designator,Fo
 2,C7501280,ZX-PZ2.54-2-10PZZ,Megastar,ELECTRODES,J4,PinHeader_2x10_P2.54mm_Vertical,
 2,C358689,MTP125-1108S1,MINTRON,EXP,J5,PinHeader_1x08_P2.54mm_Vertical,
 2,C7465212,IF0505S-2WR3,EVISUN,IF0505S-2WR3,U7,Converter_DCDC_TRACO_TMA-05xxS_12xxS_Single_THT,"regulated 5V->5V 2W, pinout 1 +Vin / 2 -Vin / 4 -Vout / 6 +Vout (ORDERING 1.2, 2.2)"
-1,C476817,ADS1299IPAGR,Texas Instruments,ADS1299,U3,TQFP-64_10x10mm_P0.5mm,"only 1; check LCSC page price (~$60 in catalogue, was $192 on 12-01); else TI.com/Farnell (~$64/~EUR63 net)"

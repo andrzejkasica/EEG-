@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the JLCPCB BOM/CPL and the hand-solder list for the EEG board.
+"""Build the JLCPCB BOM/CPL, the hand-solder list and the full BOM (EEG_FULL_BOM.csv) for the EEG board.
 
 usage: jlc_bom_cpl.py NETLIST.xml POS.csv OUTDIR
   NETLIST.xml : kicad-cli sch export netlist --format kicadxml
@@ -83,6 +83,17 @@ with open(os.path.join(out, 'EEG_HAND_SOLDER.csv'), 'w', newline='') as fh:
     w = csv.writer(fh); w.writerow(['Designator', 'Qty', 'Value', 'Footprint', 'MPN', 'Manufacturer', 'LCSC', 'Why'])
     for (val, fp, mpn, mfr, lcsc, why), refs in sorted(hg.items(), key=lambda g: (g[0][5], key(sorted(g[1], key=key)[0]))):
         refs = sorted(refs, key=key); w.writerow([','.join(refs), len(refs), val, fp, mpn, mfr, lcsc, why])
+
+# full BOM: every fitted part on the board, with who fits it (JLC or the user, and why)
+fg = defaultdict(list)
+for ref in jlc:
+    c = comps[ref]; fg[(c['value'], c['fp'], c['mpn'], c['mfr'], c['lcsc'], 'JLC')].append(ref)
+for ref, why in hand:
+    c = comps[ref]; fg[(c['value'], c['fp'], c['mpn'], c['mfr'], c['lcsc'], 'user: ' + why)].append(ref)
+with open(os.path.join(out, 'EEG_FULL_BOM.csv'), 'w', newline='') as fh:
+    w = csv.writer(fh); w.writerow(['Designator', 'Qty', 'Value', 'Footprint', 'MPN', 'Manufacturer', 'LCSC', 'Fitted by'])
+    for (val, fp, mpn, mfr, lcsc, by), refs in sorted(fg.items(), key=lambda g: (g[0][5] != 'JLC', key(sorted(g[1], key=key)[0]))):
+        refs = sorted(refs, key=key); w.writerow([','.join(refs), len(refs), val, fp, mpn, mfr, lcsc, by])
 
 print('JLC parts %d in %d lines; hand-solder %d; skipped %d' % (len(jlc), len(groups), len(hand), len(skipped)))
 print('hand:', ' '.join(r for r, _ in hand))

@@ -6,12 +6,14 @@ usage: shopping_list.py [BOARDS] [OUTDIR]       (defaults: 2, hardware/fab/order
 
 Every shop file holds ALL hand-solder lines, so prices can be compared and the cheapest shop
 chosen per line (user request 2026-12-17). Files:
+  LCSC_BOM_ALL.csv lcsc.com/bom                EVERY fitted part (JLC-assembled too), from EEG_FULL_BOM.csv
   LCSC_BOM.csv     lcsc.com/bom                (LCSC codes; schematic MPNs)
   DIGIKEY_BOM.csv  DigiKey BOM Manager         (matches on Manufacturer Part Number)
   MOUSER_BOM.csv   Mouser BOM Tool (FORTE)     (map: Mfr Part Number, Quantity)
   TME_BOM.csv      TME cart -> import from file (semicolon CSV; map: symbol, quantity)
   FARNELL_BOM.csv  Farnell BOM upload          (map: Manufacturer Part Number, Quantity)
   COMPARE.csv      one row per line, empty price columns per shop, to fill in and choose
+  BUY_TI.csv       every TI chip, with the orderable ti.com stocks (snapshot 2026-12-18) + ADS1299-6/-4
 
 Western shops (DigiKey, Mouser, TME, Farnell) do not carry the Chinese brands LCSC uses for
 resistors, headers and the U7 clone; WESTERN gives equivalent parts with the same specs.
@@ -25,13 +27,16 @@ boards = int(sys.argv[1]) if len(sys.argv) > 1 else 2
 out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'orders')
 
 TOTAL_OVERRIDE = {'U3': 1}                              # user decision 2026-12-17: one ADS1299 only
+# 2026-12-21: the first board is a 4-channel test build. U3 = ADS1299-4PAGR (same TQFP-64 and pinout,
+# no board change; ADS1299IPAG/IPAGR out of stock at ti.com and too expensive elsewhere). The 8-channel
+# ADS1299 goes on the second board later. Buy at ti.com.
 
 # Ordering-level part changes (all shops) until the schematic is updated.
 # U6: TPS72325DBVRM3 is not an orderable part (TI lists only TPS72325DBVR / DBVRG4; 2026-12-17).
-ORDER_OVERRIDE = {}   # U6 TPS72325DBVR is in the schematic since 2026-12-17 (P-13)
+ORDER_OVERRIDE = {'U3': {'mpn': 'ADS1299-4PAGR', 'lcsc': ''}}   # U6 TPS72325DBVR is in the schematic since 2026-12-17 (P-13)
 
 # Where to buy each line (decided 2026-12-17 from the price/stock check below). Default LCSC.
-CHOSEN = {'U2': 'DigiKey', 'U10': 'DigiKey', 'Y1': 'DigiKey', 'J1': 'DigiKey'}
+CHOSEN = {'U2': 'DigiKey', 'U10': 'DigiKey', 'Y1': 'DigiKey', 'J1': 'DigiKey', 'U3': 'TI'}
 
 # Price snapshot 2026-12-17 (unit price at the order quantity). LCSC: USD, JLC catalogue via
 # jlcsearch (the catalogue has been wrong before: confirm on LCSC's page). DigiKey: PLN net,
@@ -68,7 +73,7 @@ DIGIKEY_PLN = {
     'D4': '0.60', 'L1': '0.408', 'R21': '0.092', 'R25': '0.092 (backorder, Feb 2027)', 'U1': '43.96',
     'U4': '6.49', 'U5': '1.36', 'U8': '2.16', 'U9': '46.97', 'U2': '5.49', 'U6': '17.02 (DBVR)',
     'Y1': '2.92', 'J2': '0.52', 'J3': '1.00', 'J4': '5.33', 'J5': '1.52', 'U7': 'not found (Mornsun)',
-    'J1': '3.20', 'U3': '401.80 (ADS1299IPAG)',
+    'J1': '3.20', 'U3': 'not checked (8ch ADS1299IPAG was 401.80)',
 }
 
 # first designator of a line -> (MPN, Manufacturer) for the Western shops, where the LCSC part
@@ -85,13 +90,13 @@ WESTERN = {
     'J4':  ('61302021121', 'Wurth Elektronik'),        # 2x10 2.54 mm male, vertical
     'U7':  ('IF0505S-2WR3', 'MORNSUN'),                # original of the EVISUN clone (ORDERING 2.2)
     'U9':  ('ADUM3160BRWZ', 'Analog Devices'),         # tube; the -RL reel version is the same part
-    'U3':  ('ADS1299IPAG', 'Texas Instruments'),       # tray; IPAGR (reel) is the same part
+    'U3':  ('ADS1299-4PAGR', 'Texas Instruments'),     # 4-channel test build (2026-12-21); -4PAG tray is the same part
 }
 NOTES = {
     'J1': 'exact USB4105-GF-A (LCSC: only ~10 left); the -120 variant (1.2 mm stakes, LCSC C5184243) fits too',
     'U6': 'TPS72325DBVR: the M3 orderable does not exist; either die may ship (S5-003/S5-008, check -2V5 at bring-up)',
     'U1': 'STM32F446RET6 tray or STM32F446RET6TR cut tape',
-    'U3': 'only 1; check LCSC page price (~$60 in catalogue, was $192 on 12-01); else TI.com/Farnell (~$64/~EUR63 net)',
+    'U3': 'only 1: ADS1299-4PAGR (4 channels, same pinout) at ti.com ($40.56, 2026-12-18); the 8-channel ADS1299 comes later for board 2',
     'U10': 'genuine TI only; reject TECH PUBLIC/UMW clones',
     'U7': 'regulated 5V->5V 2W, pinout 1 +Vin / 2 -Vin / 4 -Vout / 6 +Vout (ORDERING 1.2, 2.2)',
     'U9': 'authorised distributors only (patient isolation)',
@@ -163,10 +168,74 @@ write('COMPARE.csv',
       lambda l: [l['ref'], l['qty'], l['desc'], l['wmpn'], l['mpn'], l['lcsc'],
                  l['lcsc_usd'], l['dk_pln'], '', '', '', l['shop'], l['note']])
 
+# LCSC_BOM_ALL.csv: EVERY fitted part on the board (JLC-assembled ones too), for buying everything
+# at LCSC; "Fitted by" tells which lines JLC already places if the JLC PCBA order is kept.
+NO_LCSC_NOTE = 'no LCSC code: LCSC matches by MPN; if not found buy at DigiKey'
+full = list(csv.DictReader(open(os.path.join(HERE, 'EEG_FULL_BOM.csv'))))
+with open(os.path.join(out, 'LCSC_BOM_ALL.csv'), 'w', newline='') as fh:
+    w = csv.writer(fh)
+    w.writerow(['Quantity', 'LCSC Part #', 'Manufacturer Part Number', 'Manufacturer', 'Comment', 'Designator',
+                'Footprint', 'Fitted by', 'Note'])
+    n_all = 0
+    for r in full:
+        refs = r['Designator'].split(','); first = refs[0]
+        q = TOTAL_OVERRIDE.get(first, int(r['Qty']) * boards + spare(first)); n_all += q
+        o = ORDER_OVERRIDE.get(first)
+        if o:
+            r = dict(r, MPN=o['mpn'], LCSC=o['lcsc'])
+        note = '; '.join(x for x in (NOTES.get(first, ''), '' if r['LCSC'] else NO_LCSC_NOTE) if x)
+        w.writerow([q, r['LCSC'], r['MPN'], r['Manufacturer'], r['Value'], '/'.join(refs), r['Footprint'],
+                    r['Fitted by'], note])
+
+# BUY_TI.csv: every TI chip on the board, with the orderable TI's own store (ti.com) has in stock.
+# Snapshot 2026-12-18 from the ti.com part-details pages (schema.org availability, 1-99 price, USD).
+# The TI store sells cut tape in any quantity, so R/T (reel size) and G4 suffixes are the same die.
+TI = {  # first designator: (OPN to buy, ti.com stock, unit USD 1-99, note)
+    'U2':  ('TPS60403DBVRG4', 'in stock', 1.729,
+            'TPS60403DBVR is out of stock at ti.com; DBVRG4 is the same part (DBVT $1.803 also in stock)'),
+    'U3':  ('ADS1299-4PAGR', 'in stock', 40.559,
+            '4-channel test build (2026-12-21): CH5-CH8 unused, leave J4 pins 9, 11, 13, 15 unplugged; -4PAG tray $48.65'),
+    'U4':  ('TPS73225DBVR', 'in stock', 1.53, ''),
+    'U5':  ('TLV75733PDBVR', 'in stock', 0.294, ''),
+    'U6':  ('TPS72325DBVRM3', 'in stock', 4.394,
+            'the schematic\'s original new-die part IS sold at ti.com (not at LCSC/DigiKey); '
+            'DBVR $3.602 also in stock (legacy die possible: bring-up check 6)'),
+    'U10': ('TPD4E1B06DCKR', 'in stock', 0.448, 'genuine TI'),
+}
+TI_ALT = [  # (designator, OPN, stock, unit USD 1-99, note): same TQFP-64 and pinout; NOT bought now
+    ('U3 later', 'ADS1299IPAGR', 'OUT OF STOCK', 79.37,
+     'NOT NOW: the 8-channel part for board 2, after the 4-channel board works. IPAG tray $90.77, also out of stock'),
+    ('U3 option', 'ADS1299-6PAGR', 'in stock', 52.015,
+     'NOT NOW: 6 channels, CH7-CH8 unused. -6PAG tray $60.58'),
+]
+TI_FAMILY = {'TPS60403DBVRG4': 'TPS60403', 'ADS1299IPAGR': 'ADS1299', 'TPS73225DBVR': 'TPS732',
+             'TLV75733PDBVR': 'TLV757P', 'TPS72325DBVRM3': 'TPS723', 'TPD4E1B06DCKR': 'TPD4E1B06',
+             'ADS1299-6PAGR': 'ADS1299-6', 'ADS1299-4PAGR': 'ADS1299-4'}
+ti_url = lambda opn: 'https://www.ti.com/product/%s/part-details/%s' % (TI_FAMILY[opn], opn)
+ti_total = 0.0
+with open(os.path.join(out, 'BUY_TI.csv'), 'w', newline='') as fh:
+    w = csv.writer(fh)
+    w.writerow(['Designator', 'Qty', 'BOM part', 'TI orderable to buy', 'ti.com stock 2026-12-18',
+                'Unit USD (1-99)', 'Line USD', 'Note', 'ti.com link'])
+    for r in full:
+        if r['Manufacturer'] != 'Texas Instruments':
+            continue
+        refs = r['Designator'].split(','); first = refs[0]
+        q = TOTAL_OVERRIDE.get(first, int(r['Qty']) * boards + spare(first))
+        opn, stock, usd, note = TI[first]
+        if stock == 'in stock':
+            ti_total += q * usd
+        w.writerow([' / '.join(refs), q, r['MPN'], opn, stock, usd, '%.2f' % (q * usd), note, ti_url(opn)])
+    for ref, opn, stock, usd, note in TI_ALT:
+        q = TOTAL_OVERRIDE['U3']
+        w.writerow([ref, q, 'ADS1299IPAGR', opn, stock, usd, '%.2f' % (q * usd), note, ti_url(opn)])
+
 print('boards %d: %d lines, %d parts per shop file -> %s'
       % (boards, len(lines), sum(l['qty'] for l in lines), out))
-for shop in ('LCSC', 'DigiKey'):
+for shop in ('LCSC', 'DigiKey', 'TI'):
     ls = [l for l in lines if l['shop'] == shop]
     print('  buy at %s: %d lines, %d parts' % (shop, len(ls), sum(l['qty'] for l in ls)))
 usd = sum(l['qty'] * l['lcsc_usd'] for l in lines if l['shop'] == 'LCSC' and l['lcsc_usd'])
-print('  LCSC estimate: $%.2f (U3 included: $%.2f)' % (usd, sum(l['lcsc_usd'] for l in lines if l['first'] == 'U3')))
+print('  LCSC_BOM_ALL.csv: %d lines, %d parts (every fitted part)' % (len(full), n_all))
+print('  BUY_TI.csv: TI chips in stock at ti.com $%.2f (U3 ADS1299-4PAGR included)' % ti_total)
+print('  LCSC estimate: $%.2f' % usd)

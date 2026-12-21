@@ -1,0 +1,9 @@
+Designator,Qty,BOM part,TI orderable to buy,ti.com stock 2026-12-18,Unit USD (1-99),Line USD,Note,ti.com link
+U2,2,TPS60403DBVR,TPS60403DBVRG4,in stock,1.729,3.46,TPS60403DBVR is out of stock at ti.com; DBVRG4 is the same part (DBVT $1.803 also in stock),https://www.ti.com/product/TPS60403/part-details/TPS60403DBVRG4
+U3,1,ADS1299IPAGR,ADS1299-4PAGR,in stock,40.559,40.56,"4-channel test build (2026-12-21): CH5-CH8 unused, leave J4 pins 9, 11, 13, 15 unplugged; -4PAG tray $48.65",https://www.ti.com/product/ADS1299-4/part-details/ADS1299-4PAGR
+U4,2,TPS73225DBVR,TPS73225DBVR,in stock,1.53,3.06,,https://www.ti.com/product/TPS732/part-details/TPS73225DBVR
+U5,2,TLV75733PDBVR,TLV75733PDBVR,in stock,0.294,0.59,,https://www.ti.com/product/TLV757P/part-details/TLV75733PDBVR
+U6,2,TPS72325DBVR,TPS72325DBVRM3,in stock,4.394,8.79,the schematic's original new-die part IS sold at ti.com (not at LCSC/DigiKey); DBVR $3.602 also in stock (legacy die possible: bring-up check 6),https://www.ti.com/product/TPS723/part-details/TPS72325DBVRM3
+U10 / U11 / U12,6,TPD4E1B06DCKR,TPD4E1B06DCKR,in stock,0.448,2.69,genuine TI,https://www.ti.com/product/TPD4E1B06/part-details/TPD4E1B06DCKR
+U3 later,1,ADS1299IPAGR,ADS1299IPAGR,OUT OF STOCK,79.37,79.37,"NOT NOW: the 8-channel part for board 2, after the 4-channel board works. IPAG tray $90.77, also out of stock",https://www.ti.com/product/ADS1299/part-details/ADS1299IPAGR
+U3 option,1,ADS1299IPAGR,ADS1299-6PAGR,in stock,52.015,52.02,"NOT NOW: 6 channels, CH7-CH8 unused. -6PAG tray $60.58",https://www.ti.com/product/ADS1299-6/part-details/ADS1299-6PAGR
