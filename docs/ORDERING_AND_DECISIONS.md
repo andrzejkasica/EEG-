@@ -191,8 +191,9 @@ Reason: with the old pin assignment, the J2/J5 header lines and the ADS control 
     - The CS pull via (146.8, 124.9) is 0.90 mm from SCK.
     - The SCK via (145.9, 126.6) is 0.90 mm from ADS_CS.
   - DRDY no longer passes the SCK via; it is 1.2 mm away.
+  - **User edit 2026-12-21:** RESET, START, DRDY, GPIO3 and MISO jog away from the via holes in front of U3, and the MOSI hop moved to (150.9, 126.55). Closest control-line track to a foreign via hole went from 0.50 to 0.65 mm (centre to centreline), so the tracks now pass beside the 1.0 mm plane holes instead of over their edges. U7 ground escapes widened: pin 4 to 0.5 mm, pin 2 to 0.4 mm. DRC 0, parity 0; Gerbers regenerated.
   - GND return vias at the layer changes:
     - U1 side: GND via (146.05, 121.45), 1.22 mm from the MOSI hop and 2.21 mm from the MISO hop.
-    - U3 side: a GND via 0.74 mm from the MISO hop (147.4, 131.25), and one 1.21 mm from the MOSI hop (151.05, 126.75).
+    - U3 side: a GND via 0.74 mm from the MISO hop (147.4, 131.25), and one 0.97 mm from the MOSI hop (150.9, 126.55; moved 2026-12-21).
   - The R15 CS pull-up is fed +3V3 by a bottom-layer track to a via outside the corridor.
   - C4 is routed straight to U1 pins 19 and 18.
