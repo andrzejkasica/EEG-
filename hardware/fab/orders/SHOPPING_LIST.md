@@ -3,7 +3,10 @@
 Made by `hardware/fab/shopping_list.py 2` from `EEG_HAND_SOLDER.csv` (re-run after BOM changes).
 Hand-solder parts: 26 lines, 175 parts. ICs, crystal, connectors: exactly 2 (no spares); passives +5, LED +3.
 
-## Recommended split (price/stock check 2026-12-17)
+## Decided 2026-12-21: no JLC assembly
+Bare PCBs from JLC (`../EEG_gerbers.zip` only; HASL; no stencil). Everything else is hand-soldered and bought from **`LCSC_BOM_ALL.csv`**, except CL10A106KP8NNNC (C19/C20/C27), CGA3E1C0G2A103JT0Y0E (C63, C0G only), and USB4105-GF-A (J1), which are bought elsewhere. **Y1 = YXC XL2EL89CMI-111YLC-8M, LCSC C42388155** (replaces TXC 7V-8.000MDDQ-T; same footprint and CL 10 pF). U2, U10–U12 (C840093) and U3 ADS1299-4PAGR are bought at LCSC; the user confirmed they are Texas Instruments. The split below is the earlier plan (JLC PCBA + hand-solder lines).
+
+## Recommended split (price/stock check 2026-12-17, superseded 2026-12-21)
 
 | Order | File | Contents | Estimate |
 |---|---|---|---|

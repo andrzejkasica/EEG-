@@ -2,7 +2,7 @@
 
 This is the record of what to order where, what must not be substituted, and why the key design choices were made. **Read it before placing any order and before changing a part.**
 
-- **Last updated:** 2026-12-21 (first build is 4-channel: U3 = ADS1299-4PAGR, section 2.4b). Before that 2026-12-17 (revision A fab files; JLC BOM basic parts only, section 1.0; via distances in 4.5).
+- **Last updated:** 2026-12-21 (no JLC assembly: bare PCBs, all parts from LCSC except four lines, section 1.0; first build is 4-channel: U3 = ADS1299-4PAGR, section 2.4b). Before that 2026-12-17 (revision A fab files; JLC BOM basic parts only, section 1.0; via distances in 4.5).
 - **Source of truth for part numbers:** the schematic symbol fields `MPN`, `Manufacturer`, `LCSC` and `BOM Comments`.
 - **Evidence trail:** `.kicad-review/` (rounds 1–7) and `docs/superpowers/plans/2026-11-18-task3-bom-gaps.md`.
 
@@ -11,6 +11,7 @@ This is the record of what to order where, what must not be substituted, and why
 ## 1. Ordering
 
 ### 1.0 Current split (2026-11-29, supersedes 1.1 where they differ)
+- **2026-12-21, supersedes the JLC PCBA bullets below: no JLC assembly.** The user orders **bare PCBs** from JLC (Gerbers only, HASL, no stencil) and hand-solders every part. All parts come from LCSC via `hardware/fab/orders/LCSC_BOM_ALL.csv`, except four lines bought elsewhere: CL10A106KP8NNNC (C19/C20/C27), CGA3E1C0G2A103JT0Y0E (C63, any 10 nF C0G 0603 ≥ 25 V), and USB4105-GF-A (J1). **Y1 is bought at LCSC as YXC XL2EL89CMI-111YLC-8M (C42388155)** instead of the TXC 7V-8.000MDDQ-T (see 2.3). U3 ADS1299-4PAGR is bought at LCSC too (user, 2026-12-21). LCSC's MPN matches for U2 (TPS60403DBVR) and U10–U12 (TPD4E1B06DCKR, C840093) were checked by the user: genuine Texas Instruments. `EEG_JLC_BOM.csv` and `EEG_JLC_CPL.csv` are not used.
 - **JLCPCB Economic PCBA, top side, SMD only, basic parts only** (2026-12-17: no extended-part fee). Files: `hardware/fab/EEG_JLC_BOM.csv` and `EEG_JLC_CPL.csv` (66 parts, 22 lines). Gerbers: `hardware/fab/EEG_gerbers.zip`. Regenerate with `hardware/fab/jlc_bom_cpl.py`. Last regenerated 2026-12-17 from the revision A board (GND stitching, thermal reliefs on hand-soldered parts); Gerbers plotted with drill marks off (Edge_Cuts has no flashes). Pre-fab check: `.kicad-review/prefab/REVIEW.md`.
 - **The user hand-solders the rest:** `hardware/fab/EEG_HAND_SOLDER.csv` (64 parts), i.e.:
   - the 11 JLC *extended* lines (decided 2026-12-17, saves the ~$34 extended fee; hot air): U1 STM32F446, U4, U5, U8 USBLC6, U9 ADuM3160, R21–R24, R25–R33, C55–C62, C63, L1–L4, D4. List in `EXTENDED_HAND` in `jlc_bom_cpl.py`. Buy them at LCSC by their LCSC code;
@@ -107,6 +108,7 @@ All 44 LCSC-coded lines in `EEG_JLC_BOM.csv` and `EEG_HAND_SOLDER.csv` were in s
   - Do not add the datasheet's EMC filter, because it would exceed the VBUS budget and add Y-capacitance.
 
 ### 2.3 Clock (Y1)
+- **2026-12-21: Y1 = YXC XL2EL89CMI-111YLC-8M (YSX321SL series, LCSC C42388155).** 8 MHz, CL 10 pF, ESR ≤ 180 Ω, C0 ≤ 3 pF, drive level ≤ 200 µW, ±10 ppm, −40…+85 °C. Same 3225 land pattern (1.4 × 1.2 mm pads, 0.8/0.5 mm gaps) and pinout (1/3 crystal, 2/4 GND) as the footprint, so C48/C49 stay 10 pF. gmcrit = 4 · 180 Ω · (2π · 8 MHz)² · (13 pF)² ≈ 0.31 mA/V < 1 mA/V. Fallback at LCSC: Yajingxin TAXM8M4RDBCCT2T (C400090, ESR 250 Ω, gmcrit ≈ 0.43 mA/V). The schematic still names the TXC part; the order files override it (`shopping_list.py` ORDER_OVERRIDE).
 - **Criterion:** ST AN2867. gmcrit = 4·ESR·(2πf)²·(C0+CL)² must be below Gm_crit_max = 1 mA/V (STM32F446 DS, HSE table). That limit already includes ST's safety margin.
 - **TXC 7V-8.000MDDQ-T:** worst case 0.60 mA/V.
 - **Rejected:**

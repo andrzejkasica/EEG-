@@ -17,7 +17,7 @@ Quantity,LCSC Part #,Manufacturer Part Number,Manufacturer,Comment,Designator,Fo
 2,C7519,USBLC6-2SC6,STMicroelectronics,USBLC6-2SC6,U8,SOT-23-6,
 2,C284149,ADUM3160BRWZ-RL,Analog Devices,ADUM3160,U9,SOIC-16W_7.5x10.3mm_P1.27mm,authorised distributors only (patient isolation)
 2,,TPS60403DBVR,Texas Instruments,TPS60403DBVR,U2,SOT-23-5,
-2,,7V-8.000MDDQ-T,TXC,8MHz,Y1,Crystal_SMD_3225-4Pin_3.2x2.5mm,8 MHz CL 10 pF only (ORDERING 1.2)
+2,C42388155,XL2EL89CMI-111YLC-8M,YXC,8MHz,Y1,Crystal_SMD_3225-4Pin_3.2x2.5mm,8 MHz CL 10 pF only (ORDERING 1.2); YXC replaces TXC 7V-8.000MDDQ-T (2026-12-21)
 2,C49257,2.54-1*3PPin,BOOMELE,UART,J2,PinHeader_1x03_P2.54mm_Vertical,
 2,C358687,MTP125-1105S1,MINTRON,SWD,J3,PinHeader_1x05_P2.54mm_Vertical,
 2,C7501280,ZX-PZ2.54-2-10PZZ,Megastar,ELECTRODES,J4,PinHeader_2x10_P2.54mm_Vertical,

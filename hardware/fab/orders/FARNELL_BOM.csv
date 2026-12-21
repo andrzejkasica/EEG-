@@ -17,7 +17,7 @@ TPS72325DBVR,2,Texas Instruments,U6,TPS72325DBVR SOT-23-5,"TPS72325DBVR: the M3 
 USBLC6-2SC6,2,STMicroelectronics,U8,USBLC6-2SC6 SOT-23-6,
 ADUM3160BRWZ,2,Analog Devices,U9,ADUM3160 SOIC-16W_7.5x10.3mm_P1.27mm,authorised distributors only (patient isolation)
 TPS60403DBVR,2,Texas Instruments,U2,TPS60403DBVR SOT-23-5,
-7V-8.000MDDQ-T,2,TXC,Y1,8MHz Crystal_SMD_3225-4Pin_3.2x2.5mm,8 MHz CL 10 pF only (ORDERING 1.2)
+XL2EL89CMI-111YLC-8M,2,YXC,Y1,8MHz Crystal_SMD_3225-4Pin_3.2x2.5mm,8 MHz CL 10 pF only (ORDERING 1.2); YXC replaces TXC 7V-8.000MDDQ-T (2026-12-21)
 61300311121,2,Wurth Elektronik,J2,UART PinHeader_1x03_P2.54mm_Vertical,
 61300511121,2,Wurth Elektronik,J3,SWD PinHeader_1x05_P2.54mm_Vertical,
 61302021121,2,Wurth Elektronik,J4,ELECTRODES PinHeader_2x10_P2.54mm_Vertical,

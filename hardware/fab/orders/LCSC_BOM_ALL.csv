@@ -46,4 +46,4 @@ Quantity,LCSC Part #,Manufacturer Part Number,Manufacturer,Comment,Designator,Fo
 2,C7519,USBLC6-2SC6,STMicroelectronics,USBLC6-2SC6,U8,SOT-23-6,user: extended part (JLC fee),
 2,C284149,ADUM3160BRWZ-RL,Analog Devices,ADUM3160,U9,SOIC-16W_7.5x10.3mm_P1.27mm,user: extended part (JLC fee),authorised distributors only (patient isolation)
 6,,TPD4E1B06DCKR,Texas Instruments,TPD4E1B06DCKR,U10/U11/U12,SOT-363_SC-70-6,user: bottom side,genuine TI only; reject TECH PUBLIC/UMW clones; no LCSC code: LCSC matches by MPN; if not found buy at DigiKey
-2,,7V-8.000MDDQ-T,TXC,8MHz,Y1,Crystal_SMD_3225-4Pin_3.2x2.5mm,user: not at LCSC,8 MHz CL 10 pF only (ORDERING 1.2); no LCSC code: LCSC matches by MPN; if not found buy at DigiKey
+2,C42388155,XL2EL89CMI-111YLC-8M,YXC,8MHz,Y1,Crystal_SMD_3225-4Pin_3.2x2.5mm,user: not at LCSC,8 MHz CL 10 pF only (ORDERING 1.2); YXC replaces TXC 7V-8.000MDDQ-T (2026-12-21)

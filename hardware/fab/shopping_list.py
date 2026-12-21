@@ -33,10 +33,13 @@ TOTAL_OVERRIDE = {'U3': 1}                              # user decision 2026-12-
 
 # Ordering-level part changes (all shops) until the schematic is updated.
 # U6: TPS72325DBVRM3 is not an orderable part (TI lists only TPS72325DBVR / DBVRG4; 2026-12-17).
-ORDER_OVERRIDE = {'U3': {'mpn': 'ADS1299-4PAGR', 'lcsc': ''}}   # U6 TPS72325DBVR is in the schematic since 2026-12-17 (P-13)
+ORDER_OVERRIDE = {'U3': {'mpn': 'ADS1299-4PAGR', 'lcsc': ''},
+                  # Y1 2026-12-21: TXC 7V-8.000MDDQ-T not at LCSC; YXC YSX321SL 8 MHz CL 10 pF, ESR <= 180R,
+                  # C0 <= 3 pF, same 3225 land pattern and pinout (1/3 crystal, 2/4 GND); gmcrit 0.31 mA/V
+                  'Y1': {'mpn': 'XL2EL89CMI-111YLC-8M', 'lcsc': 'C42388155', 'mfr': 'YXC'}}   # U6 TPS72325DBVR is in the schematic since 2026-12-17 (P-13)
 
 # Where to buy each line (decided 2026-12-17 from the price/stock check below). Default LCSC.
-CHOSEN = {'U2': 'DigiKey', 'U10': 'DigiKey', 'Y1': 'DigiKey', 'J1': 'DigiKey', 'U3': 'TI'}
+CHOSEN = {'U2': 'DigiKey', 'U10': 'DigiKey', 'J1': 'DigiKey', 'U3': 'TI'}
 
 # Price snapshot 2026-12-17 (unit price at the order quantity). LCSC: USD, JLC catalogue via
 # jlcsearch (the catalogue has been wrong before: confirm on LCSC's page). DigiKey: PLN net,
@@ -66,6 +69,7 @@ LCSC_USD = {
     'C3020560': 1.0228,
     'C5184243': 0.916,
     'C476817': 59.5501,
+    'C42388155': 0.1661,
 }
 DIGIKEY_PLN = {
     'C31': '0.304 (backorder, Feb 2027)', 'C32': '0.32', 'R9': '0.092', 'R15': '0.092',
@@ -103,7 +107,7 @@ NOTES = {
     'R21': '24 ohm 1% only (ADuM3160 termination)',
     'C55': 'C0G only',
     'C63': 'C0G only',
-    'Y1': '8 MHz CL 10 pF only (ORDERING 1.2)',
+    'Y1': '8 MHz CL 10 pF only (ORDERING 1.2); YXC replaces TXC 7V-8.000MDDQ-T (2026-12-21)',
 }
 
 def spare(first):
@@ -120,8 +124,8 @@ for r in csv.DictReader(open(os.path.join(HERE, 'EEG_HAND_SOLDER.csv'))):
     wmpn, wmfr = WESTERN.get(first, (r['MPN'], r['Manufacturer']))
     o = ORDER_OVERRIDE.get(first, {})
     if o:
-        r = dict(r, MPN=o['mpn'], LCSC=o['lcsc'])
-        wmpn = o['mpn']
+        r = dict(r, MPN=o['mpn'], LCSC=o['lcsc'], Manufacturer=o.get('mfr', r['Manufacturer']))
+        wmpn, wmfr = o['mpn'], o.get('mfr', wmfr)
     lines.append(dict(refs=refs, ref='/'.join(refs), first=first,
                       qty=TOTAL_OVERRIDE.get(first, int(r['Qty']) * boards + spare(first)),
                       value=r['Value'], fp=r['Footprint'], mpn=r['MPN'], mfr=r['Manufacturer'],
@@ -182,7 +186,7 @@ with open(os.path.join(out, 'LCSC_BOM_ALL.csv'), 'w', newline='') as fh:
         q = TOTAL_OVERRIDE.get(first, int(r['Qty']) * boards + spare(first)); n_all += q
         o = ORDER_OVERRIDE.get(first)
         if o:
-            r = dict(r, MPN=o['mpn'], LCSC=o['lcsc'])
+            r = dict(r, MPN=o['mpn'], LCSC=o['lcsc'], Manufacturer=o.get('mfr', r['Manufacturer']))
         note = '; '.join(x for x in (NOTES.get(first, ''), '' if r['LCSC'] else NO_LCSC_NOTE) if x)
         w.writerow([q, r['LCSC'], r['MPN'], r['Manufacturer'], r['Value'], '/'.join(refs), r['Footprint'],
                     r['Fitted by'], note])
