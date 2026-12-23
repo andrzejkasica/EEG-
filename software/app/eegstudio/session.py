@@ -9,6 +9,7 @@ from framing import lsb_volts
 from PySide6.QtCore import QObject, QTimer, Signal
 
 from .sources import SerialSource, SimulatedSource, Source
+from .users import Users
 
 HISTORY_SECONDS = 60
 SIMULATED = "Simulated board"
@@ -58,6 +59,7 @@ class Session(QObject):
     state_changed = Signal()  # connection, settings or counters
     message = Signal(str)  # for the user
     marked = Signal(str)
+    dropped = Signal()  # the connection was lost, not closed by the user
 
     def __init__(self) -> None:
         super().__init__()
@@ -68,6 +70,8 @@ class Session(QObject):
         self.received = 0
         self.lost = 0
         self.locked = False  # a recording is running: settings must not change
+        self.measuring = False  # the guide is measuring: no recording may start
+        self.users = Users()
         self.history = History(1, 1)
         self._next: int | None = None
         self._timer = QTimer(self, interval=30, timeout=self.poll)
@@ -164,7 +168,8 @@ class Session(QObject):
             self.state_changed.emit()
         if error:
             self.disconnect_source()
-            self.message.emit(f"The connection to the board was lost ({error}). Check the USB cable, then connect again.")
+            self.message.emit(f"The connection to the board was lost ({error}). Check the USB cable.")
+            self.dropped.emit()
 
     def _deliver(self, frames: list) -> None:
         first = frames[0]

@@ -41,7 +41,8 @@ class RecordPage(Page):
         row.addWidget(self.marker)
         row.addWidget(self.mark)
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(f"Recordings are saved in {recorder.FOLDER}, unfiltered, with the current board settings."))
+        self.where = QLabel(wordWrap=True)
+        layout.addWidget(self.where)
         layout.addLayout(form)
         layout.addLayout(buttons)
         layout.addWidget(self.status)
@@ -56,11 +57,17 @@ class RecordPage(Page):
         self.recording.changed.connect(self._progress)
         self.recording.finished.connect(self._finished)
         session.state_changed.connect(self._state)
+        session.users.changed.connect(self._user)
+        self._user()
         self._state()
 
+    def _user(self) -> None:
+        self.where.setText(f"Recordings are saved in {recorder.FOLDER / self.session.users.current}, unfiltered, with the current board settings.")
+
     def _open_folder(self) -> None:
-        recorder.FOLDER.mkdir(parents=True, exist_ok=True)
-        QDesktopServices.openUrl(QUrl.fromLocalFile(str(recorder.FOLDER)))
+        folder = recorder.FOLDER / self.session.users.current
+        folder.mkdir(parents=True, exist_ok=True)
+        QDesktopServices.openUrl(QUrl.fromLocalFile(str(folder)))
 
     @property
     def recorder(self) -> recorder.Recorder | None:

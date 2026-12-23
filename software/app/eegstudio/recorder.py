@@ -90,11 +90,14 @@ class Recording(QObject):
         if s.locked:
             s.message.emit("Another recording is already running.")
             return False
+        if s.measuring:
+            s.message.emit("Finish or cancel the measurement in the guide first.")
+            return False
         if s.settings is None or s.wanted:
             s.message.emit("Wait until samples with the chosen settings arrive.")
             return False
         try:
-            self.recorder = Recorder(name, notes, s.simulated, extra=extra)
+            self.recorder = Recorder(name, notes, s.simulated, FOLDER / s.users.current, {"user": s.users.current, **(extra or {})})
         except OSError as e:
             s.message.emit(f"Could not create the file: {e}")
             return False

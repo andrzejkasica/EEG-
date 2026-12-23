@@ -39,6 +39,7 @@ class Step:
     settings: dict | None = None
     phases: tuple[Phase, ...] = ()
     check: Callable | None = None  # one array per phase, then the rate
+    focus: bool = False  # full-screen circle with a countdown before each phase
     electrodes: bool = False  # locked until all electrical steps passed
 
 
@@ -77,12 +78,14 @@ STEPS = (
         "so never have electrodes on a person while it is connected.</li>"
         "<li><b>USB only:</b> bridge JP1, plug in the USB cable, run "
         "<code>firmware/tools/flash_usb.sh firmware.bin</code>, then remove the bridge and replug.</li></ul>"
+        "<p>The app looks for the board all the time and shows below what it finds.</p>"
         "<p>Use the firmware for your board: folder <code>EEG-V1</code> for rev A, <code>EEG-</code> for rev B.</p>",
         usb_check=True,
     ),
     Step(
         "stream", "Connect",
-        "<p>Choose the board at the top right and press <b>Connect</b>. The ADS1299 needs about 4 seconds after power-up.</p>"
+        "<p>The app connects by itself when you plug in the board. If it does not, choose the board at the top right and press "
+        "<b>Connect</b>. The ADS1299 needs about 4 seconds after power-up.</p>"
         "<ul><li><b>D1 blinks:</b> samples are arriving.</li>"
         "<li><b>D2 is on:</b> the ADS1299 does not answer or a setting failed.</li></ul>"
         "<p>Once, with an oscilloscope: check that VCAP1 (the U3 side of C43, against TP3) passes 1.1 V "
@@ -133,14 +136,17 @@ STEPS = (
     Step(
         "alpha", "Is it really EEG?",
         "<p>Brain waves around 10 Hz (alpha) grow when you close your eyes. Press Measure and follow the prompts: "
-        "15 seconds with open eyes, then 15 seconds with closed eyes. A beep tells you when you can open them.</p>",
+        "15 seconds with open eyes, then 15 seconds with closed eyes. A circle fills the screen and counts down before "
+        "each part. <b>A sound tells you when to open your eyes</b>, so check that the speakers are on: "
+        "you hear the same sound when you press Measure.</p>",
         confirm=("Nothing is connected to J2, J3 or J5",),
         settings={"input": "electrode", **QUIET},
         phases=(
-            Phase("Keep your eyes OPEN and look at one point", 15, "eyes open"),
-            Phase("CLOSE your eyes and relax", 15, "eyes closed"),
+            Phase("Keep your eyes OPEN and look at the circle", 15, "eyes open"),
+            Phase("CLOSE your eyes until you hear the sound", 15, "eyes closed"),
         ),
         check=checks.alpha,
+        focus=True,
         electrodes=True,
     ),
     Step(

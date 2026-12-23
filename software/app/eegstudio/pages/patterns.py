@@ -7,13 +7,15 @@ trial was interrupted; it is repeated later.
 import random
 
 from PySide6.QtCore import Qt, QTimer
+from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
-    QCheckBox, QDoubleSpinBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QPlainTextEdit, QPushButton, QSpinBox,
+    QDoubleSpinBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QPlainTextEdit, QPushButton, QSpinBox,
     QStackedWidget, QVBoxLayout, QWidget,
 )
 
 from ..page import Page
 from ..recorder import STOPPED_BY_USER, Recording
+from ..widgets import Confirmation, scrolling
 
 BREAK_EVERY = 20  # trials
 PAUSE_SPREAD = 0.5  # the pause varies by this many seconds, so that the next cue cannot be anticipated
@@ -30,6 +32,11 @@ def make_order(cues: list[str], repeats: int) -> list[str]:
     return [cue for _ in range(repeats) for cue in random.sample(cues, len(cues))]
 
 
+DEFAULTS = {
+    "cues": "left hand, right hand, rest", "repeats": 20, "ready_s": 2.0, "cue_s": 4.0, "pause_s": 2.0, "name": "patterns", "notes": "",
+}
+
+
 class PatternsPage(Page):
     title = "Patterns"
     order = 40
@@ -41,15 +48,15 @@ class PatternsPage(Page):
         self.done = self.total = 0
         self.phase = ""  # "", "ready", "cue", "pause" or "break"
 
-        self.cues = QLineEdit("left hand, right hand, rest")
-        self.repeats = QSpinBox(minimum=1, maximum=200, value=20)
-        self.ready_s = self._seconds(2.0, 0.5)
-        self.cue_s = self._seconds(4.0, 0.5)
-        self.pause_s = self._seconds(2.0, 1.0)
-        self.name = QLineEdit("patterns")
+        self.cues = QLineEdit()
+        self.repeats = QSpinBox(minimum=1, maximum=200)
+        self.ready_s, self.cue_s, self.pause_s = self._seconds(0.5), self._seconds(0.5), self._seconds(1.0)
+        self.name = QLineEdit()
         self.notes = QPlainTextEdit(placeholderText="Electrode positions (for hands: C3 and C4), real or imagined movement")
         self.notes.setMaximumHeight(80)
-        self.safe = QCheckBox("Nothing is connected to J2, J3 or J5 (they bypass the isolation)")
+        confirmation = Confirmation("Nothing is connected to J2, J3 or J5 (they bypass the isolation)", self._state)
+        self.safe = confirmation.box
+        self.escape: QShortcut | None = None
         self.start = QPushButton("Start", objectName="primary")
         self.summary = QLabel(wordWrap=True)
         self.result = QLabel(wordWrap=True)
@@ -66,16 +73,17 @@ class PatternsPage(Page):
             "Sit still, and blink only during the pauses.", wordWrap=True))
         column.addLayout(form)
         column.addWidget(self.summary)
-        column.addWidget(self.safe)
+        column.addWidget(confirmation)
         column.addWidget(self.start, 0, Qt.AlignmentFlag.AlignLeft)
         column.addWidget(self.result)
         column.addStretch()
 
         self.big = QLabel(alignment=Qt.AlignmentFlag.AlignCenter, wordWrap=True)
-        self.big.setStyleSheet("font-size: 54pt; font-weight: bold; background: #202020; color: white;")
+        self.set_text_size(1.0)
         self.count = QLabel()
         self.go_on = QPushButton("Continue", objectName="primary")
         self.stop = QPushButton("Stop")
+        self.stop.setToolTip("Esc makes a break, a second Esc stops")
         row = QHBoxLayout()
         row.addWidget(self.count, 1)
         row.addWidget(self.go_on)
@@ -86,7 +94,7 @@ class PatternsPage(Page):
         column.addLayout(row)
 
         self.views = QStackedWidget()
-        self.views.addWidget(setup)
+        self.views.addWidget(scrolling(setup))
         self.views.addWidget(run)
         QVBoxLayout(self).addWidget(self.views)
 
@@ -95,16 +103,39 @@ class PatternsPage(Page):
         self.go_on.clicked.connect(self._ready)
         self.stop.clicked.connect(lambda: self.recording.stop())
         self.recording.finished.connect(self._finished)
-        self.safe.toggled.connect(self._state)
         self.cues.textChanged.connect(self._state)
         for box in (self.repeats, self.ready_s, self.cue_s, self.pause_s):
             box.valueChanged.connect(self._state)
         session.state_changed.connect(self._state)
-        self._state()
+        session.users.changed.connect(self._load)
+        self._load()
 
     @staticmethod
-    def _seconds(value: float, minimum: float) -> QDoubleSpinBox:
-        return QDoubleSpinBox(minimum=minimum, maximum=30, value=value, singleStep=0.5, decimals=1, suffix=" s")
+    def _seconds(minimum: float) -> QDoubleSpinBox:
+        return QDoubleSpinBox(minimum=minimum, maximum=30, singleStep=0.5, decimals=1, suffix=" s")
+
+    def set_text_size(self, factor: float) -> None:
+        self.big.setStyleSheet(f"font-size: {54 * factor:g}pt; font-weight: bold; background: #202020; color: white;")
+
+    def _load(self) -> None:
+        """The current user's settings, or the defaults for a new user."""
+        saved = {**DEFAULTS, **self.session.users.get("patterns", {})}
+        self.cues.setText(saved["cues"])
+        self.repeats.setValue(saved["repeats"])
+        for box, key in ((self.ready_s, "ready_s"), (self.cue_s, "cue_s"), (self.pause_s, "pause_s")):
+            box.setValue(saved[key])
+        self.name.setText(saved["name"])
+        self.notes.setPlainText(saved["notes"])
+        self.safe.setChecked(False)
+        self.result.clear()
+        self._state()
+
+    def _save(self) -> None:
+        self.session.users.set("patterns", {
+            "cues": self.cues.text(), "repeats": self.repeats.value(), "ready_s": self.ready_s.value(),
+            "cue_s": self.cue_s.value(), "pause_s": self.pause_s.value(), "name": self.name.text(),
+            "notes": self.notes.toPlainText(),
+        })
 
     def _state(self) -> None:
         cues = parse_cues(self.cues.text())
@@ -129,6 +160,10 @@ class PatternsPage(Page):
         }
         if not self.recording.start(self.name.text(), self.notes.toPlainText(), {"protocol": protocol}):
             return
+        self._save()
+        if self.escape is None:
+            self.escape = QShortcut(QKeySequence("Esc"), self.window(), self._escape)
+        self.escape.setEnabled(True)
         self.todo = make_order(cues, self.repeats.value())
         self.done, self.total = 0, len(self.todo)
         self.result.clear()
@@ -166,8 +201,18 @@ class PatternsPage(Page):
             self._ready()
 
     def hideEvent(self, event) -> None:
-        """The cue cannot be seen: take a break and repeat the current trial later."""
+        """The cue cannot be seen."""
         super().hideEvent(event)
+        self._break()
+
+    def _escape(self) -> None:
+        if self.phase == "break" or not self.todo:
+            self.recording.stop()
+        else:
+            self._break()
+
+    def _break(self) -> None:
+        """The current trial is cancelled and repeated later."""
         if self.phase in ("ready", "cue"):
             self.todo.insert(random.randrange(len(self.todo)), self.todo.pop(0))
             self.session.mark("cancelled")
@@ -176,6 +221,7 @@ class PatternsPage(Page):
 
     def _finished(self, reason: str, text: str) -> None:
         self.timer.stop()
+        self.escape.setEnabled(False)
         self.phase = ""
         self.views.setCurrentIndex(0)
         start = f"{self.done} of {self.total} trials done."

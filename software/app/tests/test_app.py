@@ -17,13 +17,15 @@ from PySide6.QtWidgets import QApplication, QMessageBox
 from test_receiver import FakeBoard  # software/acquisition
 
 from eegstudio import page as page_module
-from eegstudio import recorder
+from eegstudio import recorder, sound, users
+from eegstudio.checks import Result
 from eegstudio.guide_steps import STEPS
 from eegstudio import dsp
 from eegstudio.pages import guide as guide_module
 from eegstudio.pages import live, patterns
 from eegstudio.session import Session
 from eegstudio.sources import SerialSource, SimulatedSource
+from eegstudio import window as window_module
 from eegstudio.window import MainWindow
 
 app = QApplication.instance() or QApplication([])
@@ -35,10 +37,14 @@ class AppTest(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.folder = pathlib.Path(folder.name)
+        self.boards, self.sounds = [], []
         for target, value in (
-            (mock.patch.object(recorder, "FOLDER", self.folder), None),
+            (mock.patch.object(recorder, "FOLDER", self.folder / "rec"), None),
             (mock.patch.object(guide_module, "PROGRESS_FILE", self.folder / "guide.json"), None),
-            (mock.patch.object(guide_module, "find_boards", lambda: []), None),
+            (mock.patch.object(guide_module, "find_boards", lambda: self.boards), None),
+            (mock.patch.object(window_module, "find_boards", lambda: self.boards), None),
+            (mock.patch.object(users, "FILE", self.folder / "app/users.json"), None),
+            (mock.patch.object(sound, "play", lambda: self.sounds.append(time.monotonic())), None),
             (mock.patch.object(guide_module, "bootloader_present", lambda: False), None),
         ):
             target.start()
@@ -86,7 +92,8 @@ class AppTest(unittest.TestCase):
         for name, text in (values or {}).items():
             g.fields[name].setText(text)
         self.assertTrue(g.button.isEnabled(), key)
-        g.results.pop(key, None)
+        g.saved.pop(key, None)
+        g.rehearsal.pop(key, None)
         g.button.click()
         self.wait(lambda: key in g.results or (self.messages and not g.measurement))
         return g.results.get(key)
@@ -126,7 +133,7 @@ class AppTest(unittest.TestCase):
         self.assertFalse(entry["ok"])
         self.assertIn("R43", entry["hints"][0])
         self.assertIn("minus sign", entry["hints"][1])
-        self.assertIsNone(self.run_step("supplies", {**self.VOLTS, "5v": "abc"}))
+        self.assertIsNone(self.run_step("supplies", {**self.VOLTS, "5v": "-"}))
         self.messages.clear()
         self.assertTrue(self.run_step("supplies", self.VOLTS)["ok"])
         self.assertTrue(json.loads((self.folder / "guide.json").read_text())["supplies"]["ok"])
@@ -134,14 +141,180 @@ class AppTest(unittest.TestCase):
         self.assertTrue(again.pages[0]._passed(STEPS[STEP["supplies"]]))
         again.close()
 
-    def test_leaving_a_step_stops_its_measurement(self):
-        self.simulate(speed=1)
-        self.guide.list.setCurrentRow(STEP["noise"])
+    def start_measuring(self, key):
+        self.guide.list.setCurrentRow(STEP[key])
+        for box in self.guide.boxes:
+            box.setChecked(True)
         self.guide.button.click()
         self.wait(lambda: self.guide.measurement.started)
-        self.guide.next.click()
-        self.assertIsNone(self.guide.measurement)
-        self.wait(lambda: self.session.settings.input == "electrode")
+
+    def test_cancel_a_measurement(self):
+        self.simulate()
+        self.assertTrue(self.run_step("noise")["ok"])
+        self.assertEqual(self.guide.button.text(), "Measure again")
+        old = self.guide.results["noise"]
+        for cancel in (self.guide.button.click, lambda: QTest.keyClick(self.window, Qt.Key.Key_Escape)):
+            self.wait(lambda: self.session.settings.input == "electrode")
+            self.guide.button.click()
+            self.wait(lambda: self.guide.measurement.count > 0)
+            self.assertEqual(self.guide.button.text(), "Cancel (Esc)")
+            self.assertFalse(self.guide.next.isEnabled())
+            self.record.toggle()
+            self.assertIsNone(self.record.recorder, "no recording during a measurement")
+            cancel()
+            self.assertIsNone(self.guide.measurement)
+            self.assertFalse(self.session.measuring)
+            self.assertTrue(self.guide.next.isEnabled())
+            self.assertIs(self.guide.results["noise"], old, "the earlier result stays")
+            self.wait(lambda: self.session.settings.input == "electrode")
+
+    def test_circle_with_countdown(self):
+        self.simulate(speed=4)
+        self.guide.rehearsal.update({s.key: {"ok": True, "rows": [], "hints": [], "summary": "", "date": ""} for s in STEPS if not s.electrodes})
+        self.start_measuring("alpha")
+        screen, seen = self.guide.focus_screen, []
+        self.assertTrue(screen.isVisible())
+
+        def look():
+            state = (screen._text.split()[0], screen._number)
+            if not seen or seen[-1] != state:
+                seen.append(state)
+            return "alpha" in self.guide.results
+        self.wait(look, 30)
+        expected = [(word, n) for word in ("Keep", "CLOSE") for n in (3, 2, 1, 0)]
+        self.assertEqual([x for x in seen if x[0] != "Get"], expected)
+        self.assertEqual(len(self.sounds), 3)  # at the start, before closing the eyes, at the end
+        self.assertFalse(screen.isVisible())
+        self.assertTrue(self.guide.results["alpha"]["ok"])
+
+    def test_escape_and_closing_leave_the_circle(self):
+        self.simulate(speed=1)
+        self.guide.rehearsal.update({s.key: {"ok": True, "rows": [], "hints": [], "summary": "", "date": ""} for s in STEPS if not s.electrodes})
+        for leave in (lambda w: QTest.keyClick(w, Qt.Key.Key_Escape), lambda w: w.close()):
+            self.start_measuring("alpha")
+            leave(self.guide.focus_screen)
+            self.assertIsNone(self.guide.measurement)
+            self.assertFalse(self.guide.focus_screen.isVisible())
+        self.assertNotIn("alpha", self.guide.results)
+
+    def test_voltage_field_takes_only_voltages(self):
+        self.guide.list.setCurrentRow(STEP["supplies"])
+        field = self.guide.fields["-5v"]
+        for typed, kept in (("-4.912345", "-4.912"), ("12345", "12"), ("inf", ""), ("1e9", "19"), ("3,31", "3,31")):
+            field.clear()
+            QTest.keyClicks(field, typed)
+            self.assertEqual(field.text(), kept)
+
+    # ---- finding the board
+    def test_board_connects_by_itself(self):
+        board = FakeBoard()
+        board.start()
+        self.guide.list.setCurrentRow(STEP["firmware"])
+        self.guide._show_connection()
+        self.assertIn("No board", self.guide.prompt.text())
+        self.boards = [board.port]
+        self.window.scan()
+        self.assertFalse(self.session.connected, "waits one scan for the port's permissions")
+        self.window.scan()
+        self.assertTrue(self.session.connected)
+        self.guide._show_connection()
+        self.assertIn(f"Connected to {board.port}", self.guide.prompt.text())
+        self.window.button.click()
+        self.window.scan()
+        self.window.scan()
+        self.assertFalse(self.session.connected, "the user disconnected it")
+        self.window.button.click()
+        self.session.source.items.put(OSError("unplugged"))
+        self.wait(lambda: not self.session.connected)
+        self.window.scan()
+        self.window.scan()
+        self.assertTrue(self.session.connected, "a lost board comes back")
+        self.session.disconnect_source()
+        board.stop = True
+        board.join()
+
+    def test_board_found_while_simulating(self):
+        self.simulate(speed=1)
+        self.boards = ["/dev/ttyACM0"]
+        self.window.scan()
+        self.window.scan()
+        self.assertTrue(self.session.simulated)
+        self.assertEqual(len(self.window.message.text().split("Your board was found")), 2)
+
+    # ---- users and settings
+    def test_users_have_their_own_settings_and_recordings(self):
+        page = self.window.pages[3]
+        self.session.users.set("guide", {"alpha": {"ok": True, "rows": [], "hints": [], "summary": "", "date": ""}})
+        page.cues.setText("tongue, feet")
+        page._save()
+        self.session.users.add("Żaneta")
+        self.assertEqual((page.cues.text(), self.window.user.currentText()), ("left hand, right hand, rest", "Żaneta"))
+        self.assertNotIn("alpha", self.guide.results)
+        self.simulate()
+        self.record.button.click()
+        self.assertFalse(self.window.user.isEnabled())
+        self.wait(lambda: self.record.recorder.samples > 10)
+        self.record.button.click()
+        info = json.loads(next(self.folder.glob("rec/Żaneta/*.json")).read_text())
+        self.assertEqual(info["user"], "Żaneta")
+        self.session.users.rename("Ż. Nowak", self.folder / "rec")
+        self.assertEqual([p.name for p in (self.folder / "rec").iterdir()], ["Ż Nowak"])
+        self.session.users.select("User 1")
+        self.assertEqual(page.cues.text(), "tongue, feet")
+        again = users.Users()
+        self.assertEqual((again.names, again.current), (["User 1", "Ż Nowak"], "User 1"))
+        again.remove()
+        self.assertEqual(again.names, ["Ż Nowak"])
+        again.remove()
+        self.assertEqual(again.names, ["Ż Nowak"], "the last user stays")
+        self.assertEqual(len(list((self.folder / "rec/Ż Nowak").iterdir())), 2, "recordings are never removed")
+
+    def test_electrode_results_belong_to_the_user_and_board_results_do_not(self):
+        for key in ("noise", "contact"):
+            self.guide.list.setCurrentRow(STEP[key])
+            self.guide.finish(Result(True, "fine"))
+        self.assertEqual(set(self.guide.results), {"noise", "contact"})
+        self.assertEqual(set(json.loads((self.folder / "guide.json").read_text())), {"noise"})
+        self.session.users.add("B")
+        self.assertEqual(set(self.guide.results), {"noise"})
+        self.session.users.select("User 1")
+        self.assertEqual(set(self.guide.results), {"noise", "contact"})
+
+    def test_user_names(self):
+        u = self.session.users
+        self.assertEqual(users.clean_name(" ../../a/b "), "a b")
+        self.assertTrue(u.problem("///"))
+        self.assertTrue(u.problem("USER 1"))
+        self.assertFalse(u.problem("user 1", old="User 1"))
+        for name in ("A", "B"):
+            u.add(name)
+            (self.folder / "rec" / name).mkdir(parents=True)
+        u.remove()
+        u.select("A")
+        with self.assertRaises(OSError):  # B's recordings are still there
+            u.rename("B", self.folder / "rec")
+        self.assertEqual(u.current, "A")
+
+    def test_damaged_users_file(self):
+        for text in ("{", "[]", '{"users": {}, "current": "x"}', '{"users": 3, "current": "x"}'):
+            users.FILE.parent.mkdir(exist_ok=True)
+            users.FILE.write_text(text)
+            self.assertEqual(users.Users().names, ["User 1"])
+
+    def test_text_size(self):
+        settings = self.window.pages[4]
+        before = self.window.menu.width(), self.record.button.fontMetrics().height()
+        settings.size.setCurrentIndex(2)
+        settings.size.activated.emit(2)
+        QTest.qWait(50)
+        self.assertGreater(self.window.menu.width(), 1.4 * before[0])
+        self.assertGreater(self.record.button.fontMetrics().height(), 1.3 * before[1])
+        self.assertEqual(users.Users().get("text_size"), 1.5)
+
+    def test_every_automatic_scale_can_be_chosen(self):
+        offered = {self.live.scale.itemData(i) for i in range(self.live.scale.count())}
+        self.assertLessEqual(set(live.SCALES), offered)
+        self.assertIn(10_000, offered)
 
     def test_disconnect_during_a_measurement(self):
         self.simulate(speed=1)
@@ -201,7 +374,7 @@ class AppTest(unittest.TestCase):
         self.wait(lambda: not self.record.recorder._pending)
         self.assertIsNotNone(self.record.may_close())
         self.record.button.click()
-        info = json.loads(next(self.folder.glob("*.json")).read_text())
+        info = json.loads(next(self.folder.glob("rec/User 1/*.json")).read_text())
         self.assertEqual([m["text"] for m in info["markers"]], ["event"])
         self.assertTrue(self.session.set_settings(gain=12))
 
@@ -218,7 +391,7 @@ class AppTest(unittest.TestCase):
         self.session.disconnect_source()
         self.assertIn("connection was lost", self.record.status.text())
         self.assertFalse(self.session.locked)
-        self.assertEqual(len(list(self.folder.glob("*.json"))), 2)
+        self.assertEqual(len(list(self.folder.glob("rec/User 1/*.json"))), 2)
 
     # ---- patterns
     def start_patterns(self, cues="left hand, right hand", repeats=2, seconds=(0.1, 0.2, 0.1), speed=1):
@@ -240,7 +413,7 @@ class AppTest(unittest.TestCase):
         return page, source
 
     def saved(self):
-        path = next(self.folder.glob("*.json"))
+        path = next(self.folder.glob("rec/User 1/*.json"))
         rows = list(csv.DictReader(path.with_suffix(".csv").read_text().splitlines()))
         return json.loads(path.read_text()), rows
 
@@ -283,6 +456,16 @@ class AppTest(unittest.TestCase):
         self.wait(lambda: not page.phase)
         texts = [m["text"] for m in self.saved()[0]["markers"]]
         self.assertEqual((texts[2], texts.count("cancelled"), texts.count("end")), ("cancelled", 1, 4))
+
+    def test_patterns_escape_makes_a_break_then_stops(self):
+        page, _ = self.start_patterns()
+        self.wait(lambda: page.phase == "cue")
+        QTest.keyClick(self.window, Qt.Key.Key_Escape)
+        self.assertEqual(page.phase, "break")
+        QTest.keyClick(self.window, Qt.Key.Key_Escape)
+        self.assertEqual(page.phase, "")
+        self.assertFalse(self.session.locked)
+        self.assertEqual(self.session.users.get("patterns")["cues"], "left hand, right hand")
 
     def test_patterns_break_and_disconnect(self):
         with mock.patch.object(patterns, "BREAK_EVERY", 2):
@@ -367,5 +550,5 @@ class AppTest(unittest.TestCase):
             return real(name)
         with mock.patch.object(page_module.importlib, "import_module", fail):
             window = MainWindow(Session())
-        self.assertEqual([p.title for p in window.pages], ["Guide", "Record", "Patterns", "⚠ live"])
+        self.assertEqual([p.title for p in window.pages], ["Guide", "Record", "Patterns", "Settings", "⚠ live"])
         window.close()

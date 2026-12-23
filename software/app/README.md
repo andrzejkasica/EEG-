@@ -9,7 +9,10 @@ software/app/run.sh --install  # add EEG Studio to the application menu
 ```
 
 - **Serial port:** if the app says Linux does not let you open the port, run `sudo usermod -aG dialout $USER` once, then log out and in.
-- **Recordings** go to `~/EEG-recordings`: `NAME.csv` (unfiltered µV, one row per sample, markers in the last column) and `NAME.json` (notes, settings, markers, lost samples).
+- **Board:** it connects by itself when you plug it in.
+- **Users:** choose at the top, add on the Settings page. Each user has their own recordings folder, pattern settings, electrode results and text size (stored in `~/.local/share/eeg-studio`). The checks of the board are shared.
+- **Esc** cancels a measurement in the guide. In Patterns it makes a break, and a second Esc stops.
+- **Recordings** go to `~/EEG-recordings/USER`: `NAME.csv` (unfiltered µV, one row per sample, markers in the last column) and `NAME.json` (notes, settings, markers, lost samples).
 - **Patterns** shows cues such as "left hand" or "rest" in random order. Each trial has the markers `ready`, `cue: NAME` and `end`. `cancelled` means the trial was interrupted: ignore it, it is repeated later. The JSON file also holds the cue list and timing.
 - **Safety:** this is not a medical device. With electrodes on a person, connect nothing to J2, J3 or J5: they bypass the isolation.
 
@@ -39,7 +42,7 @@ class PowerPage(Page):
             self.label.setText(str(dsp.band_rms(data, block.settings.rate, 8, 12).round(1)))
 ```
 
-`self.session` also has `set_settings()`, `mark(text)` (goes into a running recording), `settings` and `connected`. A page with an error shows the error; the rest of the app keeps working.
+`self.session` also has `set_settings()`, `mark(text)` (goes into a running recording), `settings`, `connected` and `users.get()/users.set()` for settings of the current user. A page with an error shows the error; the rest of the app keeps working.
 
 ## Tests
 

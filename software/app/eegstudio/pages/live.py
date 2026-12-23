@@ -7,6 +7,7 @@ import numpy as np
 import pyqtgraph as pg
 from framing import GAINS, INPUTS, RATES_SPS
 from PySide6.QtCore import QTimer
+from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout
 
 from .. import dsp
@@ -15,8 +16,9 @@ from ..session import History
 
 INPUT_NAMES = {"electrode": "Electrodes", "short": "Shorted (noise)", "test": "Test signal"}
 SECONDS = (2, 5, 10, 20)
-SCALES = (1, 5, 10, 20, 50, 100, 200, 500, 1000, 5000)
-AUTO_SCALES = (*SCALES, 10_000, 20_000, 50_000, 100_000, 200_000, 500_000)
+SCALES = (  # uV
+    1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10_000, 20_000, 50_000, 100_000, 200_000, 500_000, 1_000_000,
+)
 MAX_POINTS = 2000
 AXIS_WIDTH = 65  # fixed, so the plots do not move when the numbers get longer
 SHRINK_AFTER_S = 5.0
@@ -97,6 +99,7 @@ class LivePage(Page):
         self.freq.hideButtons()
         for plot in (self.plot, self.freq):
             plot.getAxis("left").setWidth(AXIS_WIDTH)
+        self._title_size = "9pt"
         self.info = QLabel("Connect a board, or choose the simulated board.")
 
         layout = QVBoxLayout(self)
@@ -114,6 +117,19 @@ class LivePage(Page):
         self._timer.start()
         self._ticks = 0
         self._state()
+
+    def set_text_size(self, factor: float) -> None:
+        font = QFont(self.font())
+        font.setPointSizeF(9 * factor)
+        for plot in (self.plot, self.freq):
+            for side in ("left", "bottom"):
+                axis = plot.getAxis(side)
+                axis.setTickFont(font)
+                axis.setStyle(autoExpandTextSpace=True)
+                axis.label.setFont(font)
+            plot.getAxis("left").setWidth(round(AXIS_WIDTH * factor))
+            plot.getAxis("bottom").setHeight(round(42 * factor))
+        self._title_size = f"{9 * factor:g}pt"
 
     def _reset_ranges(self) -> None:
         self._scale_limit, self._top, self._bottom = SteadyLimit(), SteadyLimit(), SteadyLimit()
@@ -175,7 +191,7 @@ class LivePage(Page):
         center = np.median(data, axis=0)
         spread = np.percentile(np.abs(data - center), 99.5, axis=0).max()
         now = time.monotonic()
-        fitting = next((s for s in AUTO_SCALES if s >= 2.2 * spread), AUTO_SCALES[-1])
+        fitting = next((s for s in SCALES if s >= 2.2 * spread), SCALES[-1])
         step = self.scale.currentData() or self._scale_limit(fitting, now)
         every = max(1, len(data) // MAX_POINTS)
         t = np.arange(-len(data), 0)[::every] / settings.rate
@@ -185,7 +201,7 @@ class LivePage(Page):
         self.plot.setYRange(-count + 0.4, 0.6, padding=0)
         self.plot.getAxis("left").setTicks([[(-i, f"ch{i + 1}") for i in range(count)]])
         name = f"{step:g} µV" if step < 1000 else f"{step / 1000:g} mV"
-        self.plot.setTitle(f"Distance between channels: {name}", size="9pt")
+        self.plot.setTitle(f"Distance between channels: {name}", size=self._title_size)
 
         self._ticks += 1
         raw = self.session.last_seconds(8)

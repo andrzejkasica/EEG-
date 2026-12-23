@@ -34,6 +34,9 @@ class Page(QWidget):
     def on_block(self, block) -> None:
         pass
 
+    def set_text_size(self, factor: float) -> None:
+        """For things the window's style does not reach, such as plots."""
+
     def may_close(self) -> str | None:
         """A reason why the app should ask before closing, e.g. a running recording."""
         return None
@@ -53,6 +56,9 @@ class BrokenPage(QWidget):
         label = QLabel(f"The page file pages/{name}.py could not be loaded:\n\n{details}")
         label.setWordWrap(True)
         QVBoxLayout(self).addWidget(label)
+
+    def set_text_size(self, factor: float) -> None:
+        pass
 
     def may_close(self) -> str | None:
         return None
