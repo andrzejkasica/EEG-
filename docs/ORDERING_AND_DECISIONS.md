@@ -238,3 +238,10 @@ V1 (tag `v1.0`, S-G-P-S) is the ordered board. It is built first and measured fo
 - **Placement:** all SPI/ADS pull resistors are on top. Y1, C1-C3, C48 and C49 moved by up to 2.5 mm so MISO can pass between the crystal and C3. TP5 and TP6 sit on their tracks. Bottom-side parts: U10-U12, R9-R11, R14. This replaces the SPI routing and bottom-side list in 4.6.
 - Scripts: `.kicad-review/v2-spi2/`.
 
+### 4.8 V2 schematic redraw (2026-12-23)
+
+- **Drawing only:** same parts, IDs and net names. The netlist matches the previous one pin for pin (127 nets, 149 parts), ERC 0, schematic parity 0, board file unchanged.
+- **Overview page:** the sheets are now wired through sheet pins. The global labels on those wires keep the board net names (`ADS_CS`, not `/ADS_CS`). Do not delete them.
+- **ADS1299 module:** `analog_in.kicad_sch` has 8 sheet pins and no global labels. To reuse it, add it as a sheet in another project that has `+2V5`, `-2V5`, `+3V3` and `GND`.
+- **GNDA symbols removed:** GNDA was already tied to GND, and the board has only GND.
+- Generator and netlist comparison: `.kicad-review/v2-sch/` (`draw.py`, `cmp.py`). Do not run `draw.py` over later hand edits, it redraws the sheets.
