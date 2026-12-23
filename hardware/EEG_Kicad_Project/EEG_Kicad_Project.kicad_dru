@@ -1,7 +1,8 @@
 (version 1)
 # PRI copper vs everything else, incl. no-net copper. J1 is wholly primary; its A8/B8 pads have no net.
+# B.Type != '' needs a real second item; without it KiCad draws a 6 mm clearance outline round every PRI item.
 (rule "isolation_clearance" (constraint clearance (min 6mm))
-  (condition "A.hasNetclass('PRI') && !B.hasNetclass('PRI') && !B.memberOfFootprint('J1')"))
+  (condition "A.hasNetclass('PRI') && B.Type != '' && !B.hasNetclass('PRI') && !B.memberOfFootprint('J1')"))
 # Creepage conditions may only use net properties: KiCad evaluates them per net, not per item.
 (rule "isolation_creepage" (constraint creepage (min 6mm))
   (condition "A.hasNetclass('PRI') && !B.hasNetclass('PRI') && B.NetName != ''"))
