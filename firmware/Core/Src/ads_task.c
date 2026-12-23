@@ -4,6 +4,7 @@
 #include "ads_task.h"
 #include "main.h"
 #include "cmsis_os.h"
+#include "usb_stream.h"
 
 #define FLAG_SAMPLE        0x01u
 #define SAMPLE_TIMEOUT_MS  200u    /* no sample for this long: power-cycle the chip */
@@ -67,8 +68,9 @@ static void sample_loop(void)
     }
     while (ads1299_get_sample(&ads_dev, &ads_last_sample))
     {
-      /* USB streaming goes here */
+      usb_stream_put(&ads_dev, &ads_last_sample);
     }
+    usb_stream_flush();
     if (HAL_GetTick() - led_tick >= 1000u)
     {
       led_tick += 1000u;

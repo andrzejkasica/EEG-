@@ -1,15 +1,15 @@
-"""Fakes ADS1299 acquisition + usbTxTask framing so receiver.py can be
-validated end-to-end before any hardware exists (EEG-plan.md, B4).
+"""Fakes the EEG board so receiver.py can be tried without hardware.
 
 Writes raw framed bytes to stdout — pipe into receiver.py:
-    python3 simulator.py 200 | python3 receiver.py
+    python3 simulator.py 200 | python3 receiver.py        # 200 samples, 4 channels
+    python3 simulator.py 200 8 | python3 receiver.py      # 8 channels
 """
 
 import math
 import random
 import sys
 
-from framing import LSB_VOLTS, NUM_CHANNELS, encode_frame
+from framing import Frame, encode_frame, lsb_volts
 
 FULL_SCALE_CODE = 2**23 - 1
 
@@ -21,21 +21,22 @@ def generate_sample_volts(t: float, channel: int) -> float:
     return alpha + noise
 
 
-def frame_stream(num_frames: int, sample_rate_hz: float = 250.0):
+def frame_stream(num_frames: int, channels: int = 4, rate_sps: int = 250, gain: int = 24):
     for n in range(num_frames):
-        t = n / sample_rate_hz
+        t = n / rate_sps
         samples = []
-        for ch in range(NUM_CHANNELS):
+        for ch in range(channels):
             volts = generate_sample_volts(t, ch)
-            code = int(round(volts / LSB_VOLTS))
+            code = int(round(volts / lsb_volts(gain)))
             code = max(-FULL_SCALE_CODE - 1, min(FULL_SCALE_CODE, code))
             samples.append(code)
-        yield encode_frame(samples)
+        yield encode_frame(Frame(n, samples, rate_sps, gain))
 
 
 if __name__ == "__main__":
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 100
+    channels = int(sys.argv[2]) if len(sys.argv) > 2 else 4
     out = sys.stdout.buffer
-    for frame in frame_stream(n):
+    for frame in frame_stream(n, channels):
         out.write(frame)
     out.flush()

@@ -77,7 +77,9 @@ The hardware the firmware relies on:
 - **Debugging over SWD:** watch `ads_last_status`, `ads_last_sample`, and in `ads_dev`: `id`, `num_channels`, `bad_reg`, `overruns`, `frame_errors`, `spi_errors`.
 - **First check at bring-up:** set `input` to `ADS1299_INPUT_SHORTED` for noise, then `ADS1299_INPUT_TEST` for a square wave of about 1 Hz.
 - **After measuring VCAP1:** change `T_VCAP1_MS` in `ads1299.c` (now 3 s).
-- **PC tests:** `make -C firmware/tests` runs the driver against a simulated ADS1299 that checks the datasheet timing.
+- **USB:** samples go out on the USB serial port while a program has it open (`usb_stream.c`). The byte format is in `firmware/Core/Inc/eeg_frame.h`: channel count, rate, gain, sample counter, lead-off bits, CRC. If the PC stops reading, samples are dropped (`usb_stream_dropped`) and the counter shows the gap.
+- **On the PC:** `python3 software/acquisition/receiver.py /dev/ttyACM0` prints the samples in uV and counts lost ones.
+- **PC tests:** `make -C firmware/tests` runs the driver against a simulated ADS1299 that checks the datasheet timing, and decodes the firmware's frames with the PC code.
 
 ## Power-down and wake
 
