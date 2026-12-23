@@ -5,111 +5,660 @@
 	(uuid "f077bb96-fdd8-4d67-8482-ecc439e899e7")
 	(paper "A4")
 	(title_block
+		(title "EEG acquisition board: overview")
+		(date "2026-12-23")
 		(rev "B")
 	)
 	(lib_symbols)
-	(text "USB C"
+	(text "EEG acquisition board, revision B"
 		(exclude_from_sim no)
-		(at 35.56 80.264 0)
+		(at 17.78 15.24 0)
 		(effects
 			(font
-				(size 2.54 2.54)
-				(thickness 0.508)
+				(size 3 3)
 				(bold yes)
-				(color 0 0 194 1)
 			)
+			(justify left top)
 		)
-		(uuid "173e154f-500e-4675-b942-29ba429c2003")
+		(uuid "69d8f15d-c342-507e-b1a6-1e5fde249625")
 	)
-	(text "ADS1299"
+	(text "8-channel ADS1299 front end, STM32F446, isolated USB"
 		(exclude_from_sim no)
-		(at 212.09 90.932 0)
+		(at 17.78 21.844 0)
 		(effects
 			(font
-				(size 2.54 2.54)
-				(thickness 0.508)
-				(bold yes)
-				(color 0 0 194 1)
+				(size 1.5 1.5)
 			)
+			(justify left top)
 		)
-		(uuid "3d0e3e88-89de-44ce-af5a-f8b8778a833c")
+		(uuid "0cc297f5-e7e0-5879-a387-a9589cd9b924")
 	)
-	(text "Power supply section"
+	(text "USB and isolation"
 		(exclude_from_sim no)
-		(at 38.862 18.288 0)
+		(at 17.78 36.576 0)
 		(effects
 			(font
-				(size 2.54 2.54)
-				(thickness 0.508)
+				(size 1.8 1.8)
 				(bold yes)
-				(color 0 0 194 1)
 			)
+			(justify left top)
 		)
-		(uuid "459460e2-1100-4f24-8847-b023c7bae8a8")
+		(uuid "7fd47c14-65ae-53cd-b57f-298075b9aefb")
 	)
-	(text "STM32"
+	(text "Microcontroller"
 		(exclude_from_sim no)
-		(at 213.868 44.45 0)
+		(at 114.3 36.576 0)
 		(effects
 			(font
-				(size 2.54 2.54)
-				(thickness 0.508)
+				(size 1.8 1.8)
 				(bold yes)
-				(color 0 0 194 1)
 			)
+			(justify left top)
 		)
-		(uuid "f7f37052-5c6f-4968-b1c1-64cec5657481")
+		(uuid "1a19296a-5a0c-5f06-94c0-fd544937dbf8")
 	)
-	(sheet
-		(at 209.55 50.8)
-		(size 26.67 17.78)
+	(text "ADS1299 module"
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
+		(at 226.06 36.576 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "375aff04-a873-51c0-9c29-6251c3d014e6")
+	)
+	(text "Power supplies"
+		(exclude_from_sim no)
+		(at 17.78 112.776 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "b8c62083-1c6a-5ab6-bd84-9d3259dd0441")
+	)
+	(text "Supplies reach every sheet through power symbols:\n  +5V_PRI, GND_PRI: USB side\n  +5V, +3V3, +2V5, -2V5, -5V, GND: isolated (patient) side\n\nElectrodes connect to J4 in the ADS1299 module.\n\nIsolation barrier: inside U9 (USBC sheet) and U7 (POWER_SUPPLY sheet).\nEvery wire on this page is on the isolated (patient) side."
+		(exclude_from_sim no)
+		(at 17.78 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "a7cf4a7b-4011-5bbe-aa0a-fa340093eadd")
+	)
+	(junction
+		(at 76.2 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b85a980c-8c3b-54b0-952e-890f90fb98d6")
+	)
+	(junction
+		(at 76.2 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "36d64baf-5b7e-5eb3-bd5f-d4144693766c")
+	)
+	(junction
+		(at 185.42 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e48075cb-76d0-58c9-8cda-2d1f2f53c208")
+	)
+	(junction
+		(at 185.42 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7de20263-de6a-51dc-a1bf-f46bd3c38be7")
+	)
+	(junction
+		(at 185.42 71.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3b2256c1-5617-5ba9-afe0-61a97ad2572a")
+	)
+	(junction
+		(at 185.42 78.74)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "aeab01d4-d6dd-57c2-8c17-2a1516b0b2b6")
+	)
+	(junction
+		(at 185.42 86.36)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e181ae6d-27aa-54fe-b560-d3155c222558")
+	)
+	(junction
+		(at 185.42 93.98)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "db9563d2-ecb5-5d5d-9b68-3bc4168a5b79")
+	)
+	(junction
+		(at 185.42 101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "25ef46b2-d303-5337-8685-1aae57d48cc4")
+	)
+	(junction
+		(at 185.42 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6618e254-a5f9-5a3c-8ab4-7ac87aa86232")
+	)
+	(wire
+		(pts
+			(xy 63.5 55.88) (xy 76.2 55.88)
+		)
 		(stroke
-			(width 0.1524)
-			(type solid)
+			(width 0)
+			(type default)
 		)
-		(fill
-			(color 0 0 0 0.0000)
+		(uuid "5bb5ba6d-b99d-545d-8665-bcda6325485d")
+	)
+	(wire
+		(pts
+			(xy 63.5 63.5) (xy 76.2 63.5)
 		)
-		(uuid "088aea0a-da05-47a8-ac1b-bdebb168844a")
-		(property "Sheetname" "STM32"
-			(at 209.55 50.0884 0)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2bfdfd4d-0a69-5710-9a2d-8e59496030c0")
+	)
+	(wire
+		(pts
+			(xy 76.2 53.34) (xy 76.2 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eeb3716f-83d5-5918-abf7-1de8926facee")
+	)
+	(wire
+		(pts
+			(xy 76.2 55.88) (xy 114.3 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7595928f-1483-5c7b-8114-4f7637205d40")
+	)
+	(wire
+		(pts
+			(xy 76.2 60.96) (xy 76.2 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "edae8faf-1805-5f2d-891e-0b7a6baaa51f")
+	)
+	(wire
+		(pts
+			(xy 76.2 63.5) (xy 114.3 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db65c06f-fc12-5420-a31f-02d914e35552")
+	)
+	(wire
+		(pts
+			(xy 165.1 55.88) (xy 185.42 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9c82d39-3f41-536d-9b5f-1aebfd75c83e")
+	)
+	(wire
+		(pts
+			(xy 165.1 63.5) (xy 185.42 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86fc0586-15ec-54eb-8fd7-4522855e2456")
+	)
+	(wire
+		(pts
+			(xy 165.1 71.12) (xy 185.42 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e69be33-5f59-59b2-94ab-840efa7264a4")
+	)
+	(wire
+		(pts
+			(xy 165.1 78.74) (xy 185.42 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "37dbef63-0340-5c69-a5e7-70068f178bf8")
+	)
+	(wire
+		(pts
+			(xy 165.1 86.36) (xy 185.42 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "558a3910-edd5-52e0-bff6-451ef3f9d28f")
+	)
+	(wire
+		(pts
+			(xy 165.1 93.98) (xy 185.42 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8e645c0-e8e5-5dff-8ce9-396f6fa2b21f")
+	)
+	(wire
+		(pts
+			(xy 165.1 101.6) (xy 185.42 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46798d0b-8141-5ea9-b7da-59f840181b24")
+	)
+	(wire
+		(pts
+			(xy 165.1 109.22) (xy 185.42 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92ca5fdd-a753-5650-884a-106ba5649c8b")
+	)
+	(wire
+		(pts
+			(xy 185.42 53.34) (xy 185.42 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d6d1c42-4351-559d-86d8-8529b490ebd8")
+	)
+	(wire
+		(pts
+			(xy 185.42 55.88) (xy 226.06 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4850c9be-b322-5377-bb71-651de353dd0f")
+	)
+	(wire
+		(pts
+			(xy 185.42 60.96) (xy 185.42 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9b76835f-e1f9-5989-a84d-c4a45e943110")
+	)
+	(wire
+		(pts
+			(xy 185.42 63.5) (xy 226.06 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3226c24e-51b1-5e14-bc1b-3ce53d0fce86")
+	)
+	(wire
+		(pts
+			(xy 185.42 68.58) (xy 185.42 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e46fd1c3-5a86-5829-ab97-d575bd770189")
+	)
+	(wire
+		(pts
+			(xy 185.42 71.12) (xy 226.06 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a21b2ed-e022-544c-932f-c205de6556ef")
+	)
+	(wire
+		(pts
+			(xy 185.42 76.2) (xy 185.42 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f82edf73-d296-5af0-8855-c33d96388f15")
+	)
+	(wire
+		(pts
+			(xy 185.42 78.74) (xy 226.06 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80b0ed93-1635-5471-9a63-9ea9f45c59f9")
+	)
+	(wire
+		(pts
+			(xy 185.42 83.82) (xy 185.42 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c2117d13-3d68-5728-a135-da0e496ecec4")
+	)
+	(wire
+		(pts
+			(xy 185.42 86.36) (xy 226.06 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55e2393b-157b-5426-9c05-fa67e8449a41")
+	)
+	(wire
+		(pts
+			(xy 185.42 91.44) (xy 185.42 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6006197a-f48a-5893-b2b5-8ccf004caf43")
+	)
+	(wire
+		(pts
+			(xy 185.42 93.98) (xy 226.06 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a30f0f12-2641-5263-ae6a-b79789b78f23")
+	)
+	(wire
+		(pts
+			(xy 185.42 99.06) (xy 185.42 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c313571c-3856-5303-a1d6-871725f3c79a")
+	)
+	(wire
+		(pts
+			(xy 185.42 101.6) (xy 226.06 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "66581732-fb91-5472-bd10-2d21e958ec80")
+	)
+	(wire
+		(pts
+			(xy 185.42 106.68) (xy 185.42 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ee61753-ae15-57ba-8888-0876f86d2d0d")
+	)
+	(wire
+		(pts
+			(xy 185.42 109.22) (xy 226.06 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7b66433-c84c-57ef-b8b9-021728d87133")
+	)
+	(global_label "USB_OTG_FS_DP"
+		(shape bidirectional)
+		(at 76.2 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "14b9279b-7904-5e09-bfb3-85315832f228")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 76.2 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left bottom)
+				(hide yes)
 			)
 		)
-		(property "Sheetfile" "stm32.kicad_sch"
-			(at 209.55 69.1646 0)
+	)
+	(global_label "USB_OTG_FS_DM"
+		(shape bidirectional)
+		(at 76.2 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8a677219-d6c4-555f-9e29-f545a9299d28")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 76.2 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left top)
+				(hide yes)
 			)
 		)
-		(instances
-			(project "EEG_Kicad_Project"
-				(path "/f077bb96-fdd8-4d67-8482-ecc439e899e7"
-					(page "2")
+	)
+	(global_label "SPI1_SCK"
+		(shape bidirectional)
+		(at 185.42 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7817624d-050d-5a61-a561-d23becf15fb4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 185.42 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "SPI1_MOSI"
+		(shape bidirectional)
+		(at 185.42 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3f52aaf2-ea61-581e-83e7-63481d6bf71c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 185.42 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "SPI1_MISO"
+		(shape bidirectional)
+		(at 185.42 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6958e00a-3449-5f52-bf4e-79c3b4617bcb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 185.42 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ADS_CS"
+		(shape bidirectional)
+		(at 185.42 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f7de85ae-c52a-598b-8ca1-77871d53db50")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 185.42 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ADS_DRDY"
+		(shape bidirectional)
+		(at 185.42 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0362b2ce-80e3-59cf-92cc-c717e29fadfa")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 185.42 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ADS_START"
+		(shape bidirectional)
+		(at 185.42 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f559b958-5142-5206-ad7d-4107e576c08c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 185.42 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ADS_PWDN"
+		(shape bidirectional)
+		(at 185.42 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c1171362-0fcf-5352-b3fe-a02022eff17c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 185.42 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ADS_RESET"
+		(shape bidirectional)
+		(at 185.42 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "13869704-f9db-534f-811b-8b951f523e15")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 185.42 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 	)
 	(sheet
-		(at 30.48 88.9)
-		(size 39.37 19.05)
+		(at 17.78 45.72)
+		(size 45.72 35.56)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(stroke
 			(width 0.1524)
 			(type solid)
@@ -119,7 +668,7 @@
 		)
 		(uuid "3b83fd55-2778-484a-a30f-01302499a9b6")
 		(property "Sheetname" "USBC"
-			(at 30.48 88.1884 0)
+			(at 17.78 44.958 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -128,12 +677,32 @@
 			)
 		)
 		(property "Sheetfile" "usb.kicad_sch"
-			(at 30.48 108.5346 0)
+			(at 17.78 82.042 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
+			)
+		)
+		(pin "USB_OTG_FS_DP" bidirectional
+			(at 63.5 55.88 0)
+			(uuid "4540b283-3324-5403-8858-c802072927e2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "USB_OTG_FS_DM" bidirectional
+			(at 63.5 63.5 0)
+			(uuid "e58272d3-a27c-59d5-9c11-91a10dfd88b7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(instances
@@ -145,13 +714,274 @@
 		)
 	)
 	(sheet
-		(at 82.55 25.4)
-		(size 26.67 15.24)
+		(at 114.3 45.72)
+		(size 50.8 76.2)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "088aea0a-da05-47a8-ac1b-bdebb168844a")
+		(property "Sheetname" "STM32"
+			(at 114.3 44.958 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "stm32.kicad_sch"
+			(at 114.3 122.682 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "USB_OTG_FS_DP" bidirectional
+			(at 114.3 55.88 180)
+			(uuid "7c2b2eef-c63a-51ea-8150-9d9634ac47a1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "USB_OTG_FS_DM" bidirectional
+			(at 114.3 63.5 180)
+			(uuid "0cb0e574-bb8d-5832-ac0c-3fd75bbc6872")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI1_SCK" output
+			(at 165.1 55.88 0)
+			(uuid "f24f61f3-0685-5172-b0d1-9ccde3630998")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SPI1_MOSI" output
+			(at 165.1 63.5 0)
+			(uuid "1b44c135-d510-59e1-9943-e3740f18ca53")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SPI1_MISO" input
+			(at 165.1 71.12 0)
+			(uuid "66ee7291-a363-53a1-a5a6-e2ecc1aec02b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADS_CS" output
+			(at 165.1 78.74 0)
+			(uuid "a9804bfe-beea-5be3-bd3b-ba3ca2d4f69e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADS_DRDY" input
+			(at 165.1 86.36 0)
+			(uuid "dcef4e07-3629-5821-8c14-3e5f72b2a846")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADS_START" output
+			(at 165.1 93.98 0)
+			(uuid "72a06db0-03eb-5f2b-a18b-fe702d238679")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADS_PWDN" output
+			(at 165.1 101.6 0)
+			(uuid "92d8fe46-3f33-53bd-850e-3e17ceb3f04e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADS_RESET" output
+			(at 165.1 109.22 0)
+			(uuid "16042b02-635e-5e15-bbb8-0bf565f6bebf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "EEG_Kicad_Project"
+				(path "/f077bb96-fdd8-4d67-8482-ecc439e899e7"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 226.06 45.72)
+		(size 50.8 76.2)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "d98eeb69-7662-4ed7-9abe-731140c82755")
+		(property "Sheetname" "ANALOG_IN"
+			(at 226.06 44.958 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "analog_in.kicad_sch"
+			(at 226.06 122.682 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "SCLK" input
+			(at 226.06 55.88 180)
+			(uuid "7c4218b9-2b51-58e8-93db-b0202ec1dc33")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "DIN" input
+			(at 226.06 63.5 180)
+			(uuid "eec45555-cb81-5450-b296-8034811e55d0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "DOUT" output
+			(at 226.06 71.12 180)
+			(uuid "1ecad6ef-0a4b-563d-852a-a7096c1e00b5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{CS}" input
+			(at 226.06 78.74 180)
+			(uuid "24ca097d-269b-5e9e-b87a-93832a2d311d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{DRDY}" output
+			(at 226.06 86.36 180)
+			(uuid "21cef581-084f-542c-aef4-5d479445eeb4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "START" input
+			(at 226.06 93.98 180)
+			(uuid "04afe437-0446-5838-a38b-8514028545f8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{PWDN}" input
+			(at 226.06 101.6 180)
+			(uuid "127fd3ff-fef7-5f45-be7c-bb5a49a88b1f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{RESET}" input
+			(at 226.06 109.22 180)
+			(uuid "ed538e0c-5616-5321-a908-7430a09c631d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "EEG_Kicad_Project"
+				(path "/f077bb96-fdd8-4d67-8482-ecc439e899e7"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 17.78 121.92)
+		(size 45.72 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
 		(stroke
 			(width 0.1524)
 			(type solid)
@@ -161,7 +991,7 @@
 		)
 		(uuid "b169b6e1-bf47-4bb4-8864-f460a63c8d56")
 		(property "Sheetname" "POWER_SUPPLY"
-			(at 82.55 24.6884 0)
+			(at 17.78 121.158 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -170,7 +1000,7 @@
 			)
 		)
 		(property "Sheetfile" "power.kicad_sch"
-			(at 82.55 41.2246 0)
+			(at 17.78 153.162 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -182,48 +1012,6 @@
 			(project "EEG_Kicad_Project"
 				(path "/f077bb96-fdd8-4d67-8482-ecc439e899e7"
 					(page "5")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 204.47 100.33)
-		(size 50.8 30.48)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "d98eeb69-7662-4ed7-9abe-731140c82755")
-		(property "Sheetname" "ANALOG_IN"
-			(at 204.47 99.6184 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "analog_in.kicad_sch"
-			(at 204.47 131.3946 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "EEG_Kicad_Project"
-				(path "/f077bb96-fdd8-4d67-8482-ecc439e899e7"
-					(page "3")
 				)
 			)
 		)
