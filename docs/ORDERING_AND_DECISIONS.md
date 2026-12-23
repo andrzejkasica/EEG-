@@ -2,7 +2,7 @@
 
 This is the record of what to order where, what must not be substituted, and why the key design choices were made. **Read it before placing any order and before changing a part.**
 
-- **Last updated:** 2026-12-21 (no JLC assembly: bare PCBs, all parts from LCSC except four lines, section 1.0; first build is 4-channel: U3 = ADS1299-4PAGR, section 2.4b). Before that 2026-12-17 (revision A fab files; JLC BOM basic parts only, section 1.0; via distances in 4.5).
+- **Last updated:** 2026-12-23 (V2 layout on branch `V2`, section 4.6; sections 1 and 4.4–4.5 describe the ordered V1 board, tag `v1.0`). Before that 2026-12-21 (no JLC assembly: bare PCBs, all parts from LCSC except four lines, section 1.0; first build is 4-channel: U3 = ADS1299-4PAGR, section 2.4b). Before that 2026-12-17 (revision A fab files; JLC BOM basic parts only, section 1.0; via distances in 4.5).
 - **Source of truth for part numbers:** the schematic symbol fields `MPN`, `Manufacturer`, `LCSC` and `BOM Comments`.
 - **Evidence trail:** `.kicad-review/` (rounds 1–7) and `docs/superpowers/plans/2026-11-18-task3-bom-gaps.md`.
 
@@ -204,3 +204,18 @@ Reason: with the old pin assignment, the J2/J5 header lines and the ADS control 
     - U3 side: a GND via 0.74 mm from the MISO hop (147.4, 131.25), and one 0.97 mm from the MOSI hop (150.9, 126.55; moved 2026-12-21).
   - The R15 CS pull-up is fed +3V3 by a bottom-layer track to a via outside the corridor.
   - C4 is routed straight to U1 pins 19 and 18.
+
+### 4.6 V2: Signal/GND/GND/Signal (2026-12-23, branch `V2`, not ordered)
+V1 (tag `v1.0`, S-G-P-S) is the ordered board. It is built first and measured for noise as the baseline. V2 uses the same schematic, components and placement, and the same JLC04161H-7628 stackup.
+- **In2 is solid GND / GND_PRI**, like In1. This removes the In2 power zones and the `In2_SPI_GND` patch. Tracks on both outer layers now reference an unsplit GND plane.
+- **Rails on the outer layers:**
+  - B.Cu pours `B_PWR_3V3`, `B_PWR_5V` and `B_5V_PRI`, with thermal reliefs for hand-soldering.
+  - -2V5: B.Cu trunk and ring `B_PWR_N2V5`, plus the F.Cu island `F_U3_N2V5` under the U3 body. This replaces V1's AVSS area on In2.
+  - +2V5: B.Cu pour `B_PWR_2V5` under U3, extended south to its source.
+- **Reference return:** a tongue in the -2V5 ring and a via at (158.0, 126.0) take the VREFP capacitors' -2V5 side straight to U3 pins 23/25.
+- **SPI:** the MISO hop at U1 moved inside the footprint, to (141.4, 121.25), so MOSI and SCK no longer pass its plane hole. The MOSI hop at U3 is at (150.9, 126.45). This supersedes the MISO and MOSI hop distances in 4.5.
+- **Plane holes:** every critical track (electrodes, SRB1, BIAS, VREF/VCAP, SPI/ADS control, crystal, USB) clears the plane holes of other nets by at least about 0.10 mm, copper edge to hole edge. V1's worst was -0.02 mm. Check: `.kicad-review/v2/critholes.py`.
+- **DC drop** at assumed worst-case loads: at most 2.0 mV (+3V3, 0.57 A) and at most 0.6 mV on +/-2V5. Check: `.kicad-review/v2/pourdrop.py`.
+- **Placement kept.** Turning C74/C36 to put +2V5 nearer the pins was considered and rejected: it would move the paired +2V5/-2V5 vias from 1.4 mm to about 2.9 mm apart and enlarge the supply loop.
+- **Isolation rule:** still 6 mm across the barrier. The condition now needs a real second item, which stops KiCad drawing 6 mm outlines round every USB-side item. It catches the same violations as before.
+- **Not done:** revision text on the board, V2 Gerbers.
