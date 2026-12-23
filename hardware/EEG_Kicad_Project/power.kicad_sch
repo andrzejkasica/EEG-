@@ -7312,7 +7312,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Converter_DCDC:Converter_DCDC_TRACO_TMA-05xxS_12xxS_Single_THT"
+		(property "Footprint" "EEG_custom:Converter_DCDC_TRACO_TMA-05xxS_12xxS_Single_THT_SlotGap"
 			(at 48.26 176.53 0)
 			(effects
 				(font
