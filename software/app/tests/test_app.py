@@ -1,10 +1,12 @@
 """The whole app without a screen, with the simulated board and with a fake serial board."""
 
 import csv
+import gc
 import json
 import os
 import pathlib
 import tempfile
+import threading
 import time
 import unittest
 from unittest import mock
@@ -19,7 +21,7 @@ from eegstudio import recorder
 from eegstudio.guide_steps import STEPS
 from eegstudio import dsp
 from eegstudio.pages import guide as guide_module
-from eegstudio.pages import patterns
+from eegstudio.pages import live, patterns
 from eegstudio.session import Session
 from eegstudio.sources import SerialSource, SimulatedSource
 from eegstudio.window import MainWindow
@@ -60,7 +62,7 @@ class AppTest(unittest.TestCase):
             QTest.qWait(10)
 
     def simulate(self, **options):
-        source = SimulatedSource(**{"speed": 40, **options})
+        source = SimulatedSource(**{"speed": 20, **options})
         self.session.use(source)
         self.wait(lambda: self.session.settings)
         return source
@@ -321,6 +323,40 @@ class AppTest(unittest.TestCase):
             self.wait(lambda: self.live._curves and self.live._curves[0].getData()[0] is not None)
             self.wait(lambda: self.live._spectra[0].getData()[0] is not None)
         self.assertEqual(self.session.lost, 0)
+
+    def test_axis_limit_grows_at_once_and_shrinks_late(self):
+        limit = live.SteadyLimit()
+        self.assertEqual([limit(v, t) for v, t in ((10, 0), (50, 1), (10, 2), (20, 4), (10, 6.9))], [10, 50, 50, 50, 50])
+        self.assertEqual(limit(10, 7), 20, "the largest recent value still fits")
+        limit(5, 8)
+        self.assertEqual(limit(20, 12), 20)
+        self.assertEqual(limit(5, 13.5), 20, "the wait starts again")
+
+    def test_plots_stand_still(self):
+        self.simulate(speed=1)
+        self.window.menu.setCurrentRow(1)
+        self.wait(lambda: self.live._top.value is not None)
+        seen = set()
+        for _ in range(60):
+            QTest.qWait(50)
+            view = self.live.freq.getViewBox()
+            seen.add((view.geometry().x(), self.live.plot.getViewBox().geometry().x(), *view.viewRange()[1]))
+        labels = [text for level in self.live.freq.getAxis("left")._tickLevels for _, text in level if text]
+        self.assertLessEqual(len(labels), 7, labels)
+        self.assertLessEqual(len(seen), 2, seen)  # one growth of the range is allowed
+        self.assertEqual(len({s[:2] for s in seen}), 1, seen)
+
+    def test_garbage_is_collected_only_in_the_gui_thread(self):
+        """Otherwise the app can freeze: see Session.__init__."""
+        threads = []
+
+        def note(phase, _info):
+            threads.append(threading.current_thread())
+        gc.callbacks.append(note)
+        self.addCleanup(gc.callbacks.remove, note)
+        self.simulate(speed=20)
+        self.wait(lambda: len(threads) >= 4)
+        self.assertEqual(set(threads), {threading.main_thread()})
 
     def test_broken_page_does_not_stop_the_app(self):
         real = page_module.importlib.import_module

@@ -1,5 +1,8 @@
 """Live view: scrolling channels, spectrum and board settings."""
 
+import math
+import time
+
 import numpy as np
 import pyqtgraph as pg
 from framing import GAINS, INPUTS, RATES_SPS
@@ -13,7 +16,30 @@ from ..session import History
 INPUT_NAMES = {"electrode": "Electrodes", "short": "Shorted (noise)", "test": "Test signal"}
 SECONDS = (2, 5, 10, 20)
 SCALES = (1, 5, 10, 20, 50, 100, 200, 500, 1000, 5000)
+AUTO_SCALES = (*SCALES, 10_000, 20_000, 50_000, 100_000, 200_000, 500_000)
 MAX_POINTS = 2000
+AXIS_WIDTH = 65  # fixed, so the plots do not move when the numbers get longer
+SHRINK_AFTER_S = 5.0
+
+
+class SteadyLimit:
+    """An axis limit that grows at once but shrinks only after SHRINK_AFTER_S of smaller values."""
+
+    def __init__(self) -> None:
+        self.value: float | None = None
+        self._recent: float | None = None  # largest value since the wait began
+        self._since = 0.0
+
+    def __call__(self, wanted: float, now: float) -> float:
+        if self.value is None or wanted >= self.value:
+            self.value, self._recent = wanted, None
+        elif self._recent is None:
+            self._recent, self._since = wanted, now
+        else:
+            self._recent = max(self._recent, wanted)
+            if now - self._since >= SHRINK_AFTER_S:
+                self.value, self._recent = self._recent, None
+        return self.value
 
 
 class LivePage(Page):
@@ -26,6 +52,7 @@ class LivePage(Page):
         self._shown = History(1, 1)  # filtered samples
         self._curves: list = []
         self._spectra: list = []
+        self._reset_ranges()
 
         self.notch = QCheckBox("Remove 50 Hz", checked=True)
         self.band = QCheckBox("Only 0.5-45 Hz", checked=True)
@@ -66,6 +93,10 @@ class LivePage(Page):
         self.freq.setLabel("left", "µV/√Hz")
         self.freq.setLogMode(y=True)
         self.freq.showGrid(x=True, y=True, alpha=0.25)
+        self.freq.setMouseEnabled(False, False)
+        self.freq.hideButtons()
+        for plot in (self.plot, self.freq):
+            plot.getAxis("left").setWidth(AXIS_WIDTH)
         self.info = QLabel("Connect a board, or choose the simulated board.")
 
         layout = QVBoxLayout(self)
@@ -83,6 +114,9 @@ class LivePage(Page):
         self._timer.start()
         self._ticks = 0
         self._state()
+
+    def _reset_ranges(self) -> None:
+        self._scale_limit, self._top, self._bottom = SteadyLimit(), SteadyLimit(), SteadyLimit()
 
     def _apply(self) -> None:
         self.session.set_settings(
@@ -108,6 +142,7 @@ class LivePage(Page):
 
     def _new_filter(self, rate: int, channels: int) -> None:
         low, high = (0.5, 45.0) if self.band.isChecked() else (None, None)
+        self._reset_ranges()
         self._filter = dsp.LiveFilter(rate, channels, self.notch.isChecked(), low, high)
         self._shown = History(channels, max(SECONDS) * rate)
 
@@ -139,7 +174,9 @@ class LivePage(Page):
             self._make_curves(count)
         center = np.median(data, axis=0)
         spread = np.percentile(np.abs(data - center), 99.5, axis=0).max()
-        step = self.scale.currentData() or min((s for s in SCALES if s >= 2.2 * spread), default=2.2 * spread)
+        now = time.monotonic()
+        fitting = next((s for s in AUTO_SCALES if s >= 2.2 * spread), AUTO_SCALES[-1])
+        step = self.scale.currentData() or self._scale_limit(fitting, now)
         every = max(1, len(data) // MAX_POINTS)
         t = np.arange(-len(data), 0)[::every] / settings.rate
         for i, curve in enumerate(self._curves):
@@ -157,3 +194,14 @@ class LivePage(Page):
             keep = (f >= 0.5) & (f <= min(125, settings.rate / 2))
             for i, curve in enumerate(self._spectra):
                 curve.setData(f[keep], np.maximum(density[keep, i], 1e-4))
+            shown = np.log10(np.maximum(density[keep], 1e-4))
+            top = self._top(math.ceil(shown.max()), now)  # whole decades
+            bottom = -self._bottom(-math.floor(np.percentile(shown, 1)), now)
+            bottom = min(bottom, top - 2)
+            self.freq.setYRange(bottom, top, padding=0)
+            decades = range(bottom, top + 1)
+            self.freq.getAxis("left").setTicks([  # numbers only at 0.1, 1, 10...: more would overlap
+                [(d, f"{10.0**d:g}") for d in decades],
+                [(d + math.log10(n), "") for d in decades[:-1] for n in range(2, 10)],
+            ])
+            self.freq.setXRange(0, f[keep][-1], padding=0)

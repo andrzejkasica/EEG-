@@ -1,5 +1,6 @@
 """The connection to the board. Pages use only this object, never a source directly."""
 
+import gc
 import queue
 from dataclasses import dataclass
 
@@ -11,6 +12,7 @@ from .sources import SerialSource, SimulatedSource, Source
 
 HISTORY_SECONDS = 60
 SIMULATED = "Simulated board"
+COLLECT_MS = 2000
 
 
 @dataclass(frozen=True)
@@ -69,6 +71,12 @@ class Session(QObject):
         self.history = History(1, 1)
         self._next: int | None = None
         self._timer = QTimer(self, interval=30, timeout=self.poll)
+        # Python may collect garbage in any thread. If the source thread destroys old Qt objects while
+        # the GUI thread does too, both wait for each other forever. So only the GUI thread collects.
+        gc.disable()
+        gc.freeze()  # what exists now stays anyway: this keeps the collections short
+        self._collector = QTimer(self, interval=COLLECT_MS, timeout=gc.collect)
+        self._collector.start()
 
     # ---- connection
     @property
