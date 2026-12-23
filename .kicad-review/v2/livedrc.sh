@@ -1,6 +1,6 @@
 #!/bin/bash
 # DRC of the board as it is in the KiCad window, without saving it. livedrc.sh SCRATCHDIR
-H=$(cd $(dirname $0);pwd); P=$H/../../hardware/EEG_Kicad_Project; d=$1/u_live; rm -rf $d; mkdir -p $d; cp $P/*.kicad_{dru,pro,sch,sym} $P/sym-lib-table $d/
+H=$(cd $(dirname $0);pwd); P=$H/../../hardware/EEG_Kicad_Project; d=$1/u_live; rm -rf $d; mkdir -p $d; cp -r $P/*.kicad_{dru,pro,sch,sym} $P/*-lib-table $P/EEG_custom.pretty $d/
 ~/Documents/Repos/KiCAD-MCP-Server/.venv/bin/python -c "
 from kipy import KiCad
 open('$d/EEG_Kicad_Project.kicad_pcb','w').write(KiCad().get_board().get_as_string())"

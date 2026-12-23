@@ -4017,7 +4017,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
+		(property "Footprint" "EEG_custom:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal_4Layer"
 			(at 52.07 62.23 0)
 			(effects
 				(font

@@ -2378,16 +2378,6 @@
 			(uuid "2ccb7d8d-a744-49ea-aab7-cbf9b04b7676")
 		)
 		(fp_line
-			(start 1.285 5.86)
-			(end 1.285 17.51)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "065a6c9d-db17-480b-92d0-f01868cdc8c3")
-		)
-		(fp_line
 			(start -5.035 -2.21)
 			(end 1.285 -2.21)
 			(stroke
@@ -2406,6 +2396,16 @@
 			)
 			(layer "F.SilkS")
 			(uuid "bb098dcd-d953-4c8e-bcd7-49460f900b14")
+		)
+		(fp_line
+			(start 1.285 5.86)
+			(end 1.285 17.51)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "065a6c9d-db17-480b-92d0-f01868cdc8c3")
 		)
 		(fp_line
 			(start 1.285 17.51)
@@ -17948,7 +17948,7 @@
 			)
 		)
 	)
-	(footprint "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
+	(footprint "EEG_custom:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal_4Layer"
 		(layer "F.Cu")
 		(uuid "9844725c-0e72-478c-92a8-9da756f5f4ae")
 		(at 103.675 130 -90)
@@ -18129,14 +18129,14 @@
 			(at -2.89 -2.605 270)
 			(size 0.65 0.65)
 			(drill 0.65)
-			(layers "F&B.Cu" "*.Mask")
+			(layers "*.Cu" "*.Mask")
 			(uuid "179407ea-e664-4a6b-9cdd-420d354351af")
 		)
 		(pad "" np_thru_hole circle
 			(at 2.89 -2.605 270)
 			(size 0.65 0.65)
 			(drill 0.65)
-			(layers "F&B.Cu" "*.Mask")
+			(layers "*.Cu" "*.Mask")
 			(uuid "3d5bab76-914c-47aa-aefe-7c2a2c78d21f")
 		)
 		(pad "A1" smd roundrect
@@ -28850,16 +28850,6 @@
 		(zone_connect 1)
 		(attr smd)
 		(fp_line
-			(start -0.167621 -0.38)
-			(end 0.167621 -0.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "97c490d9-2c27-4741-9c15-f51c6f21c9b5")
-		)
-		(fp_line
 			(start -0.167621 0.38)
 			(end 0.167621 0.38)
 			(stroke
@@ -28868,6 +28858,16 @@
 			)
 			(layer "F.SilkS")
 			(uuid "20bd3133-38cc-4c03-be0e-0bf51a906584")
+		)
+		(fp_line
+			(start -0.167621 -0.38)
+			(end 0.167621 -0.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "97c490d9-2c27-4741-9c15-f51c6f21c9b5")
 		)
 		(fp_rect
 			(start -1.11 -0.47)

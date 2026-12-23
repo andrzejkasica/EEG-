@@ -3,7 +3,7 @@
 set -e; S=${S:-$(mktemp -d)}; P=$(cd $(dirname $0)/../../hardware/EEG_Kicad_Project; pwd); H=$(cd $(dirname $0); pwd)
 PY=~/Documents/Repos/KiCAD-MCP-Server/.venv/bin/python
 $PY -c "from kipy import KiCad; KiCad().get_board().save()"; sleep 1
-rm -rf $S/p; mkdir -p $S/p; cp $P/*.kicad_* $P/sym-lib-table $S/p/; cd $S/p
+rm -rf $S/p; mkdir -p $S/p; cp -r $P/*.kicad_* $P/*-lib-table $P/EEG_custom.pretty $S/p/; cd $S/p
 kicad-cli pcb drc --schematic-parity --severity-all --format json -o d.json EEG_Kicad_Project.kicad_pcb | tail -4
 $PY - <<'X'
 import json,collections
