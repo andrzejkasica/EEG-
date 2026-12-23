@@ -217,5 +217,6 @@ V1 (tag `v1.0`, S-G-P-S) is the ordered board. It is built first and measured fo
 - **Plane holes:** every critical track (electrodes, SRB1, BIAS, VREF/VCAP, SPI/ADS control, crystal, USB) clears the plane holes of other nets by at least about 0.10 mm, copper edge to hole edge. V1's worst was -0.02 mm. Check: `.kicad-review/v2/critholes.py`.
 - **DC drop** at assumed worst-case loads: at most 2.0 mV (+3V3, 0.57 A) and at most 0.6 mV on +/-2V5. Check: `.kicad-review/v2/pourdrop.py`.
 - **Placement kept.** Turning C74/C36 to put +2V5 nearer the pins was considered and rejected: it would move the paired +2V5/-2V5 vias from 1.4 mm to about 2.9 mm apart and enlarge the supply loop.
+- **U7 input (user edit 2026-12-23):** the +5V_PRI via at C53 and the GND_PRI via between C53 and U7 are removed. The B.Cu pour feeds U7.1 directly, and the C53 loop to U7 pins 1/2 stays on F.Cu. A second GND_PRI via at (116.35, 138.0) backs up the one at (117.2, 137.6).
 - **Isolation rule:** still 6 mm across the barrier. The condition now needs a real second item, which stops KiCad drawing 6 mm outlines round every USB-side item. It catches the same violations as before.
 - **Not done:** revision text on the board, V2 Gerbers.
