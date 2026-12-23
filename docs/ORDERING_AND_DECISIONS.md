@@ -206,17 +206,22 @@ Reason: with the old pin assignment, the J2/J5 header lines and the ADS control 
   - C4 is routed straight to U1 pins 19 and 18.
 
 ### 4.6 V2: Signal/GND/GND/Signal (2026-12-23, branch `V2`, not ordered)
-V1 (tag `v1.0`, S-G-P-S) is the ordered board. It is built first and measured for noise as the baseline. V2 uses the same schematic, components and placement, and the same JLC04161H-7628 stackup.
+V1 (tag `v1.0`, S-G-P-S) is the ordered board. It is built first and measured for noise as the baseline. V2 uses the same schematic and components and the same JLC04161H-7628 stackup.
 - **In2 is solid GND / GND_PRI**, like In1. This removes the In2 power zones and the `In2_SPI_GND` patch. Tracks on both outer layers now reference an unsplit GND plane.
 - **Rails on the outer layers:**
   - B.Cu pours `B_PWR_3V3`, `B_PWR_5V` and `B_5V_PRI`, with thermal reliefs for hand-soldering.
-  - -2V5: B.Cu trunk and ring `B_PWR_N2V5`, plus the F.Cu island `F_U3_N2V5` under the U3 body. This replaces V1's AVSS area on In2.
-  - +2V5: B.Cu pour `B_PWR_2V5` under U3, extended south to its source.
-- **Reference return:** a tongue in the -2V5 ring and a via at (158.0, 126.0) take the VREFP capacitors' -2V5 side straight to U3 pins 23/25.
+  - -2V5: B.Cu trunk `B_PWR_N2V5` from U6 to two vias at y 143.45, then F.Cu only: `F_N2V5_S` (south capacitors), `F_U3_N2V5` (under the U3 body) and `F_N2V5_N` (north capacitors), joined through pins 57/58, 20 and 32.
+  - +2V5: one B.Cu strip `B_PWR_2V5` from its source under U3 to the north pins, with vias between the pin rows and the capacitors.
+- **U3 decoupling on top (user request 2026-12-23, after TI's ADS1299 layout figure):** C31-C37, C39 and C74 moved from B.Cu to F.Cu, next to their pins; C41-C43, C45, C46, C63, R13 and R34 shifted to make room.
+  - No supply or signal via is under the U3 body or pads; only GND vias are. In1 and In2 have no foreign holes there. B.Cu under U3 is GND except the +2V5 strip.
+  - +2V5 pins to nearest capacitor: 2.2-2.7 mm on one layer (before: 4.0-4.3 mm through vias).
+  - Accepted cost: C41 (22 uF, VREFP) is 5.4 mm from its pin instead of 3.2 mm, C45 (1 uF, VCAP3) 5.2 mm instead of 2.5 mm. The 100 nF C42 and C46 stay at 2.2-2.3 mm.
+  - C42's -2V5 return crosses under the VREFP track on B.Cu, (158.02, 119.4) to (160.75, 119.4).
+  - V2 bottom-side parts are now only U10-U12, R9-R11, R14-R17, R38-R40 and TP6.
 - **SPI:** the MISO hop at U1 moved inside the footprint, to (141.4, 121.25), so MOSI and SCK no longer pass its plane hole. The MOSI hop at U3 is at (150.9, 126.45). This supersedes the MISO and MOSI hop distances in 4.5.
-- **Plane holes:** every critical track (electrodes, SRB1, BIAS, VREF/VCAP, SPI/ADS control, crystal, USB) clears the plane holes of other nets by at least about 0.10 mm, copper edge to hole edge. V1's worst was -0.02 mm. Check: `.kicad-review/v2/critholes.py`.
+- **Plane holes:** every critical track (electrodes, SRB1, BIAS, VREF/VCAP, SPI/ADS control, crystal, USB) clears the plane holes of other nets by at least 0.06 mm (BIASOUT at the E_BIAS via; about 0.10 mm elsewhere), copper edge to hole edge. V1's worst was -0.02 mm. Check: `.kicad-review/v2/critholes.py`.
 - **DC drop** at assumed worst-case loads: at most 2.0 mV (+3V3, 0.57 A) and at most 0.6 mV on +/-2V5. Check: `.kicad-review/v2/pourdrop.py`.
-- **Placement kept.** Turning C74/C36 to put +2V5 nearer the pins was considered and rejected: it would move the paired +2V5/-2V5 vias from 1.4 mm to about 2.9 mm apart and enlarge the supply loop.
+- **Placement options compared for U3:** (A) capacitors closest to the pins: no room for the +2V5 vias outside the chip; (B) C41 kept beside the pins: the -2V5 return goes round the chip corner; (C, chosen) A with the supply rows moved out 0.3-0.45 mm.
 - **U7 input (user edit 2026-12-23):** the +5V_PRI via at C53 and the GND_PRI via between C53 and U7 are removed. The B.Cu pour feeds U7.1 directly, and the C53 loop to U7 pins 1/2 stays on F.Cu. A second GND_PRI via at (116.35, 138.0) backs up the one at (117.2, 137.6).
 - **Isolation rule:** still 6 mm across the barrier. The condition now needs a real second item, which stops KiCad drawing 6 mm outlines round every USB-side item. It catches the same violations as before.
 - **Not done:** revision text on the board, V2 Gerbers.
