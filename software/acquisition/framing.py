@@ -9,7 +9,7 @@ import struct
 from dataclasses import dataclass
 
 SYNC = b"\xa5\x5a"
-VERSION = 1
+VERSION = 2
 CHANNEL_COUNTS = (4, 6, 8)  # ADS1299-4, -6, ADS1299
 HEADER = struct.Struct(">2sBBBIBB")
 OVERHEAD = HEADER.size + 2  # plus CRC
@@ -17,6 +17,7 @@ OVERHEAD = HEADER.size + 2  # plus CRC
 VREF = 4.5
 RATES_SPS = {2: 4000, 3: 2000, 4: 1000, 5: 500, 6: 250}  # CONFIG1 DR code
 GAINS = {0: 1, 1: 2, 2: 4, 3: 6, 4: 8, 5: 12, 6: 24}  # CHnSET gain code
+INPUTS = {0: "electrode", 1: "short", 2: "test"}
 
 
 def lsb_volts(gain: int) -> float:
@@ -29,6 +30,7 @@ class Frame:
     samples: list[int]  # signed 24-bit codes, channel 1 first
     rate_sps: int = 250
     gain: int = 24
+    input: str = "electrode"
     lead_off_p: int = 0  # bit 0 = channel 1; only valid with lead-off detection on
     lead_off_n: int = 0
 
@@ -38,14 +40,14 @@ class Frame:
         return [s * scale for s in self.samples]
 
 
-def _code(table: dict[int, int], value: int) -> int:
+def _code(table: dict, value) -> int:
     return next(code for code, v in table.items() if v == value)
 
 
 def encode_frame(f: Frame) -> bytes:
     if len(f.samples) not in CHANNEL_COUNTS:
         raise ValueError(f"channel count must be one of {CHANNEL_COUNTS}, got {len(f.samples)}")
-    settings = _code(RATES_SPS, f.rate_sps) << 4 | _code(GAINS, f.gain)
+    settings = _code(INPUTS, f.input) << 6 | _code(RATES_SPS, f.rate_sps) << 3 | _code(GAINS, f.gain)
     body = HEADER.pack(SYNC, VERSION, len(f.samples), settings, f.index, f.lead_off_p, f.lead_off_n)
     body += b"".join(s.to_bytes(3, "big", signed=True) for s in f.samples)
     return body + binascii.crc_hqx(body, 0xFFFF).to_bytes(2, "big")
@@ -96,8 +98,9 @@ class Decoder:
             if len(buf) < HEADER.size:
                 return None
             _, version, count, settings, index, lead_p, lead_n = HEADER.unpack_from(buf)
-            rate, gain = RATES_SPS.get(settings >> 4), GAINS.get(settings & 15)
-            if version != VERSION or count not in CHANNEL_COUNTS or rate is None or gain is None:
+            rate, gain = RATES_SPS.get(settings >> 3 & 7), GAINS.get(settings & 7)
+            source = INPUTS.get(settings >> 6)
+            if version != VERSION or count not in CHANNEL_COUNTS or None in (rate, gain, source):
                 self._skip(1)
                 continue
             size = OVERHEAD + 3 * count
@@ -111,4 +114,4 @@ class Decoder:
                 for i in range(HEADER.size, size - 2, 3)
             ]
             del buf[:size]
-            return Frame(index, samples, rate, gain, lead_p, lead_n)
+            return Frame(index, samples, rate, gain, source, lead_p, lead_n)

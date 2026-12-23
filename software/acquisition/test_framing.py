@@ -8,14 +8,14 @@ from framing import Decoder, Frame, encode_frame
 
 def frame(i: int, channels: int = 4) -> Frame:
     rnd = random.Random(i)
-    return Frame(i, [rnd.randint(-(2**23), 2**23 - 1) for _ in range(channels)], 500, 12, i & 255, 3)
+    return Frame(i, [rnd.randint(-(2**23), 2**23 - 1) for _ in range(channels)], 500, 12, "test", i & 255, 3)
 
 
 class Framing(unittest.TestCase):
     def test_known_bytes(self):
         # written out by hand from eeg_frame.h; CRC from the CCITT-FALSE definition
-        got = encode_frame(Frame(258, [1, -1, 0x7FFFFF, -0x800000], 250, 24, 5, 6))
-        self.assertEqual(got[:-2].hex(), "a55a01046600000102" "0506" "000001" "ffffff" "7fffff" "800000")
+        got = encode_frame(Frame(258, [1, -1, 0x7FFFFF, -0x800000], 250, 24, "short", 5, 6))
+        self.assertEqual(got[:-2].hex(), "a55a02047600000102" "0506" "000001" "ffffff" "7fffff" "800000")
         self.assertEqual(len(got), 25)
 
     def test_round_trip_in_any_chunks(self):

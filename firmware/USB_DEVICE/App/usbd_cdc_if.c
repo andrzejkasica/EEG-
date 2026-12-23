@@ -24,6 +24,7 @@
 /* USER CODE BEGIN INCLUDE */
 #include "dfu_boot.h"
 #include "usb_stream.h"
+#include "ads_task.h"
 
 /* USER CODE END INCLUDE */
 
@@ -269,6 +270,7 @@ static int8_t CDC_Receive_FS(uint8_t* Buf, uint32_t *Len)
   {
     dfu_boot_request();   /* resets into the ROM USB DFU bootloader; does not return */
   }
+  ads_task_receive(Buf, *Len);
   USBD_CDC_SetRxBuffer(&hUsbDeviceFS, &Buf[0]);
   USBD_CDC_ReceivePacket(&hUsbDeviceFS);
   return (USBD_OK);

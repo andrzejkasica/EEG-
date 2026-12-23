@@ -75,11 +75,13 @@ The hardware the firmware relies on:
 - **`firmware/Core/Src/ads_task.c`**: the RTOS task and interrupt hooks. LED_1 toggles every second while samples arrive. LED_2 on means an error; the task then power-cycles the chip and retries.
 - **Defaults:** 250 SPS, gain 24, all channels on and used for bias, lead-off detection off. Set `bias_channels` to the connected electrodes only: an open input disturbs the bias drive.
 - **Debugging over SWD:** watch `ads_last_status`, `ads_last_sample`, and in `ads_dev`: `id`, `num_channels`, `bad_reg`, `overruns`, `frame_errors`, `spi_errors`.
-- **First check at bring-up:** set `input` to `ADS1299_INPUT_SHORTED` for noise, then `ADS1299_INPUT_TEST` for a square wave of about 1 Hz.
+- **First check at bring-up:** `receiver.py /dev/ttyACM0 --input short --csv noise.csv --seconds 60` for noise, then `--input test` for a square wave of about 1 Hz.
 - **After measuring VCAP1:** change `T_VCAP1_MS` in `ads1299.c` (now 3 s).
 - **USB:** samples go out on the USB serial port while a program has it open (`usb_stream.c`). The byte format is in `firmware/Core/Inc/eeg_frame.h`: channel count, rate, gain, sample counter, lead-off bits, CRC. If the PC stops reading, samples are dropped (`usb_stream_dropped`) and the counter shows the gap.
 - **On the PC:** `python3 software/acquisition/receiver.py /dev/ttyACM0` prints the samples in uV and counts lost ones.
-- **PC tests:** `make -C firmware/tests` runs the driver against a simulated ADS1299 that checks the datasheet timing, and decodes the firmware's frames with the PC code.
+- **Settings from the PC:** `--input electrode|short|test`, `--gain`, `--rate`. The commands behind them are in `firmware/Core/Inc/ads_command.h`. They last until the board loses power.
+- **Recording:** `--csv FILE --seconds N`. The summary gives offset, RMS noise and peak-to-peak for each channel.
+- **PC tests:** `make -j4 -C firmware/tests` runs the driver against a simulated ADS1299 that checks the datasheet timing, and decodes the firmware's frames with the PC code.
 
 ## Power-down and wake
 

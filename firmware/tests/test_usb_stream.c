@@ -55,7 +55,7 @@ int main(int argc, char **argv)
   sample(i++); sample(i++);                         /* one in flight, one waiting */
   usb_stream_set_open(false); usb_done(); sample(i++);
   CHECK(!pending);
-  dev.num_channels = 8; dev.config.rate = ADS1299_1000SPS; dev.config.gain = ADS1299_GAIN_12;
+  dev.num_channels = 8; dev.config.rate = ADS1299_1000SPS; dev.config.gain = ADS1299_GAIN_12; dev.config.input = ADS1299_INPUT_TEST;
   usb_stream_set_open(true);                        /* new program: starts with a fresh sample */
   base = 0u;
   for (i = 0; i < 50; i++) { sample(i); usb_done(); }

@@ -16,4 +16,7 @@ extern volatile ads1299_status_t ads_last_status;
 
 void ads_task_start(SPI_HandleTypeDef *hspi);
 
+/* Bytes from the PC, called from the USB interrupt. Commands: ads_command.h */
+void ads_task_receive(const uint8_t *buf, uint32_t len);
+
 #endif /* ADS_TASK_H */

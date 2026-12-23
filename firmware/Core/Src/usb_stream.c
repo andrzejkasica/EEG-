@@ -32,8 +32,7 @@ void usb_stream_put(const ads1299_t *dev, const ads1299_sample_t *s)
     usb_stream_dropped++;
     return;
   }
-  used += eeg_frame_encode(&buffer[filling][used], s, dev->num_channels,
-                           dev->config.rate, dev->config.gain);
+  used += eeg_frame_encode(&buffer[filling][used], s, dev->num_channels, &dev->config);
 }
 
 void usb_stream_flush(void)

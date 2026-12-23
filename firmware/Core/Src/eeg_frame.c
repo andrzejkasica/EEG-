@@ -17,15 +17,16 @@ static uint16_t crc16(const uint8_t *p, uint32_t len)
 }
 
 uint32_t eeg_frame_encode(uint8_t *out, const ads1299_sample_t *s, uint8_t num_channels,
-                          ads1299_rate_t rate, ads1299_gain_t gain)
+                          const ads1299_config_t *cfg)
 {
+  const uint8_t input = (cfg->input == ADS1299_INPUT_TEST) ? 2u : (uint8_t)cfg->input;
   uint8_t *p = out;
 
   *p++ = 0xA5u;
   *p++ = 0x5Au;
   *p++ = EEG_FRAME_VERSION;
   *p++ = num_channels;
-  *p++ = (uint8_t)(((uint8_t)rate << 4) | (uint8_t)gain);
+  *p++ = (uint8_t)((input << 6) | ((uint8_t)cfg->rate << 3) | (uint8_t)cfg->gain);
   *p++ = (uint8_t)(s->index >> 24);
   *p++ = (uint8_t)(s->index >> 16);
   *p++ = (uint8_t)(s->index >> 8);
