@@ -59,13 +59,14 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define ADS_DRDY_Pin GPIO_PIN_3
 #define ADS_DRDY_GPIO_Port GPIOA
-#define ADS_CS_Pin GPIO_PIN_4
-#define ADS_CS_GPIO_Port GPIOC
-#define ADS_START_Pin GPIO_PIN_0
+#define ADS_DRDY_EXTI_IRQn EXTI3_IRQn
+#define ADS_START_Pin GPIO_PIN_2
 #define ADS_START_GPIO_Port GPIOB
-#define ADS_RESET_Pin GPIO_PIN_1
+#define ADS_CS_Pin GPIO_PIN_12
+#define ADS_CS_GPIO_Port GPIOB
+#define ADS_RESET_Pin GPIO_PIN_13
 #define ADS_RESET_GPIO_Port GPIOB
-#define ADS_PWDN_Pin GPIO_PIN_2
+#define ADS_PWDN_Pin GPIO_PIN_14
 #define ADS_PWDN_GPIO_Port GPIOB
 #define LED_2_Pin GPIO_PIN_3
 #define LED_2_GPIO_Port GPIOB
