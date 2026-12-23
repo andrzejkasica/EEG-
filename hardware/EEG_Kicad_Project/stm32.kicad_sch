@@ -4052,6 +4052,30 @@
 		(uuid "f3d9e4aa-da07-42fa-8060-3a8505bbfaa7")
 	)
 	(no_connect
+		(at 180.34 73.66)
+		(uuid "f9d56229-56a5-4362-bbe4-a2a47d4c712d")
+	)
+	(no_connect
+		(at 180.34 76.2)
+		(uuid "38a29be5-ad23-4a8d-8be6-5d1a533190e6")
+	)
+	(no_connect
+		(at 180.34 78.74)
+		(uuid "b873b1ee-d95f-483d-8c7a-ff1ad49a9f5f")
+	)
+	(no_connect
+		(at 139.7 93.98)
+		(uuid "1441ce84-3464-4805-87ad-381d577b0c8b")
+	)
+	(no_connect
+		(at 180.34 104.14)
+		(uuid "44d6b259-3dbf-40ba-b86e-3d9e34ae8a0d")
+	)
+	(no_connect
+		(at 180.34 106.68)
+		(uuid "1ed9a042-1ddd-4173-ad81-734b2cc65472")
+	)
+	(no_connect
 		(at 139.7 121.92)
 		(uuid "0a700495-60f6-4045-99ae-03975babc88c")
 	)
@@ -4084,20 +4108,8 @@
 		(uuid "3ec23fd9-b6b8-447b-8141-2ca47f6d8190")
 	)
 	(no_connect
-		(at 180.34 137.16)
-		(uuid "4233fad8-ca48-4a1c-8d7e-326b1f114526")
-	)
-	(no_connect
-		(at 180.34 134.62)
-		(uuid "592eda18-e221-4ef0-8376-0710f89c76d5")
-	)
-	(no_connect
 		(at 139.7 116.84)
 		(uuid "60861702-37eb-4ac5-8138-3ef068acc58f")
-	)
-	(no_connect
-		(at 139.7 88.9)
-		(uuid "61e9d8fe-853b-4d33-ae3e-323b905456fe")
 	)
 	(no_connect
 		(at 139.7 109.22)
@@ -4106,10 +4118,6 @@
 	(no_connect
 		(at 180.34 99.06)
 		(uuid "74c1fea9-fbf0-49b2-b16f-cf9833c66cd2")
-	)
-	(no_connect
-		(at 180.34 132.08)
-		(uuid "7e5671e9-2667-4682-8bc7-8b50bdfc4119")
 	)
 	(no_connect
 		(at 180.34 71.12)
@@ -4122,10 +4130,6 @@
 	(no_connect
 		(at 139.7 96.52)
 		(uuid "8bcee566-18fd-436a-bdce-f144363e1587")
-	)
-	(no_connect
-		(at 180.34 139.7)
-		(uuid "96d096e8-39d7-477c-b4c0-f4e7ff6572c0")
 	)
 	(no_connect
 		(at 180.34 127)
@@ -4142,10 +4146,6 @@
 	(no_connect
 		(at 139.7 114.3)
 		(uuid "b6f138c7-c02a-4059-a2d9-0c75fab880b5")
-	)
-	(no_connect
-		(at 180.34 129.54)
-		(uuid "b7d60c5f-6a91-4c46-99e4-128646e19976")
 	)
 	(no_connect
 		(at 180.34 124.46)
@@ -4371,26 +4371,6 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 92.71) (xy 137.16 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2cd3e110-0b71-41fd-bb8c-1e1be6e25bfb")
-	)
-	(wire
-		(pts
-			(xy 180.34 78.74) (xy 181.61 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2df0e31a-b7f7-402b-a6fb-fc8d4042117c")
-	)
-	(wire
-		(pts
 			(xy 93.98 78.74) (xy 88.9 78.74)
 		)
 		(stroke
@@ -4541,16 +4521,6 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 93.98) (xy 139.7 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5daf35d5-688d-4b20-90de-d6ecd7cfbc02")
-	)
-	(wire
-		(pts
 			(xy 109.22 78.74) (xy 114.3 78.74)
 		)
 		(stroke
@@ -4568,16 +4538,6 @@
 			(type default)
 		)
 		(uuid "6093ef3e-ae61-4a96-b6d9-cae0800cbfa2")
-	)
-	(wire
-		(pts
-			(xy 180.34 73.66) (xy 181.61 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "62b5cdff-17fa-4f00-ba3c-2e92b49f66d2")
 	)
 	(wire
 		(pts
@@ -4751,16 +4711,6 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 92.71) (xy 137.16 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8f53ce1b-351e-42dc-8083-56790984bd48")
-	)
-	(wire
-		(pts
 			(xy 157.48 49.53) (xy 160.02 49.53)
 		)
 		(stroke
@@ -4918,16 +4868,6 @@
 			(type default)
 		)
 		(uuid "c7438a33-ded4-4b7d-8bbf-0ec015b51b7e")
-	)
-	(wire
-		(pts
-			(xy 180.34 76.2) (xy 181.61 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c788d668-4eab-4613-bee8-532be3c1f814")
 	)
 	(wire
 		(pts
@@ -5491,7 +5431,7 @@
 	)
 	(global_label "ADS_PWDN"
 		(shape bidirectional)
-		(at 180.34 109.22 0)
+		(at 180.34 137.16 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5500,7 +5440,7 @@
 		)
 		(uuid "02cfcfa3-88ee-46c2-b1d3-94f53ab05e1a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 180.34 109.22 0)
+			(at 180.34 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5511,16 +5451,16 @@
 	)
 	(global_label "SPI1_MISO"
 		(shape bidirectional)
-		(at 181.61 76.2 0)
+		(at 139.7 88.9 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "165bb794-ff65-4ff5-b510-2e8ad091fef3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 181.61 76.2 0)
+			(at 139.7 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5571,7 +5511,7 @@
 	)
 	(global_label "SPI1_SCK"
 		(shape bidirectional)
-		(at 181.61 73.66 0)
+		(at 180.34 129.54 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5580,7 +5520,7 @@
 		)
 		(uuid "5086ebcc-edc2-484f-836b-d7c059e38b80")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 181.61 73.66 0)
+			(at 180.34 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5613,16 +5553,16 @@
 	)
 	(global_label "ADS_CS"
 		(shape bidirectional)
-		(at 135.89 92.71 180)
+		(at 180.34 132.08 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "6a3eade4-bcbc-479b-8f0c-815414d3cd17")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 135.89 92.71 0)
+			(at 180.34 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5655,7 +5595,7 @@
 	)
 	(global_label "ADS_START"
 		(shape bidirectional)
-		(at 180.34 104.14 0)
+		(at 180.34 109.22 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5664,7 +5604,7 @@
 		)
 		(uuid "71e2714d-df2a-4859-905a-829ffe4f64b6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 180.34 104.14 0)
+			(at 180.34 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5695,7 +5635,7 @@
 	)
 	(global_label "SPI1_MOSI"
 		(shape bidirectional)
-		(at 181.61 78.74 0)
+		(at 180.34 139.7 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5704,7 +5644,7 @@
 		)
 		(uuid "968eea85-2da9-47a4-89ec-8e01f1b6056f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 181.61 78.74 0)
+			(at 180.34 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5715,7 +5655,7 @@
 	)
 	(global_label "ADS_RESET"
 		(shape bidirectional)
-		(at 180.34 106.68 0)
+		(at 180.34 134.62 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5724,7 +5664,7 @@
 		)
 		(uuid "f34af476-8c96-4e7f-8440-f991d689441f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 180.34 106.68 0)
+			(at 180.34 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)

@@ -227,3 +227,12 @@ V1 (tag `v1.0`, S-G-P-S) is the ordered board. It is built first and measured fo
 - **U7 input (user edit 2026-12-23):** the +5V_PRI via at C53 and the GND_PRI via between C53 and U7 are removed. The B.Cu pour feeds U7.1 directly, and the C53 loop to U7 pins 1/2 stays on F.Cu. A second GND_PRI via at (116.35, 138.0) backs up the one at (117.2, 137.6).
 - **Isolation rule:** still 6 mm across the barrier. The condition now needs a real second item, which stops KiCad drawing 6 mm outlines round every USB-side item. It catches the same violations as before.
 - **Not done:** revision text on the board, V2 Gerbers.
+
+### 4.7 Trial: SPI2 pins, SPI without vias (2026-12-23, branch `V2-spi2` only, not ordered)
+- **Reason:** on SPI1 the STM32 pin order (MOSI, MISO, SCK) does not match the ADS1299 (MOSI, SCK, MISO), so MOSI and MISO needed two vias each.
+- **STM32 pins:** MOSI PB15 (36), SCK PB10 (29), MISO PC2 (10), PWDN PB14 (35), RESET PB13 (34), CS PB12 (33), START PB2 (28, BOOT1, held low by R16). DRDY stays on PA3 (17). Now free: PA5, PA6, PA7, PC4, PB0, PB1. Net names are still `SPI1_*`.
+- **Firmware:** `firmware.ioc` and the code are still for the V1/V2 pins. This branch needs SPI2 and the new GPIO map.
+- **Routing:** MOSI, MISO, SCK, CS, RESET and PWDN are on F.Cu only. START and DRDY hop to B.Cu once (two vias each). Longest SPI track: MOSI 31 mm.
+- **Placement:** all SPI/ADS pull resistors are on top. Y1, C1-C3, C48 and C49 moved by up to 2.5 mm so MISO can pass between the crystal and C3. TP5 and TP6 sit on their tracks. Bottom-side parts: U10-U12, R9-R11, R14. This replaces the SPI routing and bottom-side list in 4.6.
+- Scripts: `.kicad-review/v2-spi2/`.
+
