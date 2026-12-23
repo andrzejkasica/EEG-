@@ -492,7 +492,7 @@
 			)
 		)
 	)
-	(global_label "SPI1_SCK"
+	(global_label "SPI2_SCK"
 		(shape bidirectional)
 		(at 185.42 53.34 0)
 		(effects
@@ -512,7 +512,7 @@
 			)
 		)
 	)
-	(global_label "SPI1_MOSI"
+	(global_label "SPI2_MOSI"
 		(shape bidirectional)
 		(at 185.42 60.96 0)
 		(effects
@@ -532,7 +532,7 @@
 			)
 		)
 	)
-	(global_label "SPI1_MISO"
+	(global_label "SPI2_MISO"
 		(shape bidirectional)
 		(at 185.42 68.58 0)
 		(effects
@@ -766,7 +766,7 @@
 				(justify left)
 			)
 		)
-		(pin "SPI1_SCK" output
+		(pin "SPI2_SCK" output
 			(at 165.1 55.88 0)
 			(uuid "f24f61f3-0685-5172-b0d1-9ccde3630998")
 			(effects
@@ -776,7 +776,7 @@
 				(justify right)
 			)
 		)
-		(pin "SPI1_MOSI" output
+		(pin "SPI2_MOSI" output
 			(at 165.1 63.5 0)
 			(uuid "1b44c135-d510-59e1-9943-e3740f18ca53")
 			(effects
@@ -786,7 +786,7 @@
 				(justify right)
 			)
 		)
-		(pin "SPI1_MISO" input
+		(pin "SPI2_MISO" input
 			(at 165.1 71.12 0)
 			(uuid "66ee7291-a363-53a1-a5a6-e2ecc1aec02b")
 			(effects

@@ -551,7 +551,7 @@
       },
       {
         "netclass": "SPI",
-        "pattern": "SPI1_*"
+        "pattern": "SPI2_*"
       },
       {
         "netclass": "SPI",

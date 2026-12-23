@@ -12,7 +12,7 @@ The hardware the firmware relies on:
 
 ## STM32 pin map (V2 / rev B, remapped 2026-12-23, matches the KiCad schematic and `firmware/firmware.ioc`)
 
-> This is the **V2** board. The V1 board (rev A) uses SPI1 and other control pins: use the firmware and this file from tag `v1.0` for it. The schematic nets are still named `SPI1_*`.
+> This is the **V2** board. The V1 board (rev A) uses SPI1 and other control pins: use the firmware and this file from tag `v1.0` for it. The schematic nets are named `SPI2_*`.
 
 | Function | Pin | Mode / AF | Notes |
 |---|---|---|---|

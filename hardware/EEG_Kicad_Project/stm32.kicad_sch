@@ -6275,7 +6275,7 @@
 		)
 		(uuid "ef293990-18a0-5bf0-9be4-48fcb357ff3a")
 	)
-	(hierarchical_label "SPI1_MISO"
+	(hierarchical_label "SPI2_MISO"
 		(shape input)
 		(at 187.96 91.44 180)
 		(effects
@@ -6330,7 +6330,7 @@
 		)
 		(uuid "cffb9f1a-6a07-5ea7-9e28-46b2febc6676")
 	)
-	(hierarchical_label "SPI1_SCK"
+	(hierarchical_label "SPI2_SCK"
 		(shape output)
 		(at 251.46 132.08 0)
 		(effects
@@ -6374,7 +6374,7 @@
 		)
 		(uuid "df99a0cc-cc49-5155-b608-827615e1a487")
 	)
-	(hierarchical_label "SPI1_MOSI"
+	(hierarchical_label "SPI2_MOSI"
 		(shape output)
 		(at 251.46 142.24 0)
 		(effects
@@ -6396,7 +6396,7 @@
 		)
 		(uuid "4affd6a2-8101-514e-8b3b-9aabbaab8688")
 	)
-	(hierarchical_label "SPI1_SCK"
+	(hierarchical_label "SPI2_SCK"
 		(shape output)
 		(at 393.7 181.61 180)
 		(effects
