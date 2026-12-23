@@ -23,6 +23,8 @@
 
 /* USER CODE BEGIN INCLUDE */
 #include "dfu_boot.h"
+#include "usb_stream.h"
+#include "ads_task.h"
 
 /* USER CODE END INCLUDE */
 
@@ -167,6 +169,7 @@ static int8_t CDC_Init_FS(void)
 static int8_t CDC_DeInit_FS(void)
 {
   /* USER CODE BEGIN 4 */
+  usb_stream_set_open(false);
   return (USBD_OK);
   /* USER CODE END 4 */
 }
@@ -229,7 +232,8 @@ static int8_t CDC_Control_FS(uint8_t cmd, uint8_t* pbuf, uint16_t length)
     break;
 
     case CDC_SET_CONTROL_LINE_STATE:
-
+      /* no data stage: pbuf is the setup request; wValue bit 0 = DTR */
+      usb_stream_set_open((((USBD_SetupReqTypedef *)(void *)pbuf)->wValue & 0x0001U) != 0U);
     break;
 
     case CDC_SEND_BREAK:
@@ -266,6 +270,7 @@ static int8_t CDC_Receive_FS(uint8_t* Buf, uint32_t *Len)
   {
     dfu_boot_request();   /* resets into the ROM USB DFU bootloader; does not return */
   }
+  ads_task_receive(Buf, *Len);
   USBD_CDC_SetRxBuffer(&hUsbDeviceFS, &Buf[0]);
   USBD_CDC_ReceivePacket(&hUsbDeviceFS);
   return (USBD_OK);

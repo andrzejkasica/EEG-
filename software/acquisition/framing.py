@@ -1,63 +1,117 @@
-"""USB frame encode/decode logic — mirrors the packing firmware's usbTxTask
-will do (see EEG-plan.md, B3/B4): header byte + channel count + N x 24-bit
-signed samples, big-endian. Shared by simulator.py and receiver.py so the
-host parser is validated against the exact same framing the firmware
-will later implement in C.
+"""USB frame format: encode, decode, resynchronise, count lost samples.
+
+The firmware side and the byte layout are in firmware/Core/Inc/eeg_frame.h.
+firmware/tests checks both sides against each other.
 """
 
-HEADER = 0xA5
-NUM_CHANNELS = 8
-BYTES_PER_SAMPLE = 3
-FRAME_SIZE = 2 + NUM_CHANNELS * BYTES_PER_SAMPLE  # 26 bytes
+import binascii
+import struct
+from dataclasses import dataclass
 
-# ADS1299 default config used to convert codes <-> volts (gain=24, VREF=4.5V)
-GAIN = 24
+SYNC = b"\xa5\x5a"
+VERSION = 2
+CHANNEL_COUNTS = (4, 6, 8)  # ADS1299-4, -6, ADS1299
+HEADER = struct.Struct(">2sBBBIBB")
+OVERHEAD = HEADER.size + 2  # plus CRC
+
 VREF = 4.5
-LSB_VOLTS = (2 * VREF) / (GAIN * 2**24)
+RATES_SPS = {2: 4000, 3: 2000, 4: 1000, 5: 500, 6: 250}  # CONFIG1 DR code
+GAINS = {0: 1, 1: 2, 2: 4, 3: 6, 4: 8, 5: 12, 6: 24}  # CHnSET gain code
+INPUTS = {0: "electrode", 1: "short", 2: "test"}
 
 
-def encode_frame(samples: list[int]) -> bytes:
-    if len(samples) != NUM_CHANNELS:
-        raise ValueError(f"expected {NUM_CHANNELS} samples, got {len(samples)}")
-    out = bytearray([HEADER, NUM_CHANNELS])
-    for s in samples:
-        out += int(s).to_bytes(BYTES_PER_SAMPLE, byteorder="big", signed=True)
-    return bytes(out)
+def lsb_volts(gain: int) -> float:
+    return 2 * VREF / gain / 2**24
 
 
-def decode_frame(buf: bytes) -> list[int]:
-    if len(buf) != FRAME_SIZE:
-        raise ValueError(f"expected {FRAME_SIZE} bytes, got {len(buf)}")
-    if buf[0] != HEADER:
-        raise ValueError(f"bad header byte: {buf[0]:#x}")
-    count = buf[1]
-    if count != NUM_CHANNELS:
-        raise ValueError(f"unexpected channel count: {count}")
-    samples = []
-    for i in range(count):
-        chunk = buf[2 + i * BYTES_PER_SAMPLE : 2 + (i + 1) * BYTES_PER_SAMPLE]
-        samples.append(int.from_bytes(chunk, byteorder="big", signed=True))
-    return samples
+@dataclass
+class Frame:
+    index: int  # samples since start
+    samples: list[int]  # signed 24-bit codes, channel 1 first
+    rate_sps: int = 250
+    gain: int = 24
+    input: str = "electrode"
+    lead_off_p: int = 0  # bit 0 = channel 1; only valid with lead-off detection on
+    lead_off_n: int = 0
+
+    @property
+    def microvolts(self) -> list[float]:
+        scale = lsb_volts(self.gain) * 1e6
+        return [s * scale for s in self.samples]
 
 
-def find_and_decode(stream: bytearray) -> tuple[list[int] | None, bytearray]:
-    """Scan `stream` for one valid frame starting at HEADER.
+def _code(table: dict, value) -> int:
+    return next(code for code, v in table.items() if v == value)
 
-    Returns (samples, remaining_bytes) if a frame was decoded, or
-    (None, remaining_bytes) if more data is needed. Resyncs a byte at a
-    time on a false-positive header match (a data byte that happens to
-    equal HEADER) or a bad channel count.
-    """
-    while True:
-        idx = stream.find(bytes([HEADER]))
-        if idx == -1:
-            return None, bytearray()
-        if idx > 0:
-            stream = stream[idx:]
-        if len(stream) < FRAME_SIZE:
-            return None, stream
-        try:
-            samples = decode_frame(bytes(stream[:FRAME_SIZE]))
-            return samples, stream[FRAME_SIZE:]
-        except ValueError:
-            stream = stream[1:]
+
+def encode_frame(f: Frame) -> bytes:
+    if len(f.samples) not in CHANNEL_COUNTS:
+        raise ValueError(f"channel count must be one of {CHANNEL_COUNTS}, got {len(f.samples)}")
+    settings = _code(INPUTS, f.input) << 6 | _code(RATES_SPS, f.rate_sps) << 3 | _code(GAINS, f.gain)
+    body = HEADER.pack(SYNC, VERSION, len(f.samples), settings, f.index, f.lead_off_p, f.lead_off_n)
+    body += b"".join(s.to_bytes(3, "big", signed=True) for s in f.samples)
+    return body + binascii.crc_hqx(body, 0xFFFF).to_bytes(2, "big")
+
+
+class Decoder:
+    """Feed it bytes in any chunks; it returns the complete, valid frames."""
+
+    def __init__(self) -> None:
+        self._buf = bytearray()
+        self._next: int | None = None
+        self.frames = 0
+        self.lost = 0  # samples missing between received frames
+        self.restarts = 0  # the board started counting again
+        self.skipped_bytes = 0  # bytes that were not part of a valid frame
+
+    @property
+    def pending_bytes(self) -> int:
+        return len(self._buf)
+
+    def feed(self, data: bytes) -> list[Frame]:
+        self._buf += data
+        out = []
+        while (frame := self._take()) is not None:
+            if self._next is not None:
+                if frame.index >= self._next:
+                    self.lost += frame.index - self._next
+                else:
+                    self.restarts += 1
+            self._next = frame.index + 1
+            self.frames += 1
+            out.append(frame)
+        return out
+
+    def _skip(self, count: int) -> None:
+        del self._buf[:count]
+        self.skipped_bytes += count
+
+    def _take(self) -> Frame | None:
+        buf = self._buf
+        while True:
+            start = buf.find(SYNC)
+            if start < 0:
+                # keep a last byte that may be the first half of the sync word
+                self._skip(len(buf) - (1 if buf.endswith(SYNC[:1]) else 0))
+                return None
+            self._skip(start)
+            if len(buf) < HEADER.size:
+                return None
+            _, version, count, settings, index, lead_p, lead_n = HEADER.unpack_from(buf)
+            rate, gain = RATES_SPS.get(settings >> 3 & 7), GAINS.get(settings & 7)
+            source = INPUTS.get(settings >> 6)
+            if version != VERSION or count not in CHANNEL_COUNTS or None in (rate, gain, source):
+                self._skip(1)
+                continue
+            size = OVERHEAD + 3 * count
+            if len(buf) < size:
+                return None
+            if binascii.crc_hqx(bytes(buf[:size]), 0xFFFF) != 0:  # CRC over data + CRC is 0
+                self._skip(1)
+                continue
+            samples = [
+                int.from_bytes(buf[i : i + 3], "big", signed=True)
+                for i in range(HEADER.size, size - 2, 3)
+            ]
+            del buf[:size]
+            return Frame(index, samples, rate, gain, source, lead_p, lead_n)
