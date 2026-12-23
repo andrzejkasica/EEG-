@@ -67,7 +67,17 @@ The hardware the firmware relies on:
    - BIAS_SENSP = the channels used for bias drive. C63 = 10 nF is compensated for all 8.
    - Lead-off: current ≤ 24 nA (ILEAD_OFF 6 or 24 nA). One LOFF_SENSN bit detects a loose REF electrode.
    - Optionally, run an input-short noise check first (CHnSET = 0x01).
-10. **Start conversions.** Set START = 1 (or send the START command 0x08 with the pin low), then send RDATAC (0x10). On every DRDY falling edge, read 24 status bits plus n × 24 data bits (3 + 3·n bytes: 15 on the ADS1299-4, 27 on the ADS1299).
+10. **Start conversions.** Send RDATAC (0x10), then set START = 1. In this order RDATAC cannot fall into the keep-out window around DRDY (Fig. 46), and the first sample is kept. On every DRDY falling edge, read 24 status bits plus n × 24 data bits (3 + 3·n bytes: 15 on the ADS1299-4, 27 on the ADS1299).
+
+## Driver (2026-12-23, not yet run on hardware)
+
+- **`firmware/Core/Src/ads1299.c`**: steps 1-10 above, register setup with read-back, and one DMA read per DRDY into a 64-sample buffer. Rates 250 SPS to 4 kSPS. It has no board-specific code, so V2 uses the same file.
+- **`firmware/Core/Src/ads_task.c`**: the RTOS task and interrupt hooks. LED_1 toggles every second while samples arrive. LED_2 on means an error; the task then power-cycles the chip and retries.
+- **Defaults:** 250 SPS, gain 24, all channels on and used for bias, lead-off detection off. Set `bias_channels` to the connected electrodes only: an open input disturbs the bias drive.
+- **Debugging over SWD:** watch `ads_last_status`, `ads_last_sample`, and in `ads_dev`: `id`, `num_channels`, `bad_reg`, `overruns`, `frame_errors`, `spi_errors`.
+- **First check at bring-up:** set `input` to `ADS1299_INPUT_SHORTED` for noise, then `ADS1299_INPUT_TEST` for a square wave of about 1 Hz.
+- **After measuring VCAP1:** change `T_VCAP1_MS` in `ads1299.c` (now 3 s).
+- **PC tests:** `make -C firmware/tests` runs the driver against a simulated ADS1299 that checks the datasheet timing.
 
 ## Power-down and wake
 
