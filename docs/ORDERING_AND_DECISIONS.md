@@ -226,7 +226,8 @@ V1 (tag `v1.0`, S-G-P-S) is the ordered board. It is built first and measured fo
 - **Placement options compared for U3:** (A) capacitors closest to the pins: no room for the +2V5 vias outside the chip; (B) C41 kept beside the pins: the -2V5 return goes round the chip corner; (C, chosen) A with the supply rows moved out 0.3-0.45 mm.
 - **U7 input (user edit 2026-12-23):** the +5V_PRI via at C53 and the GND_PRI via between C53 and U7 are removed. The B.Cu pour feeds U7.1 directly, and the C53 loop to U7 pins 1/2 stays on F.Cu. A second GND_PRI via at (116.35, 138.0) backs up the one at (117.2, 137.6).
 - **Isolation rule:** still 6 mm across the barrier. The condition now needs a real second item, which stops KiCad drawing 6 mm outlines round every USB-side item. It catches the same violations as before.
-- **Not done:** revision text on the board, V2 Gerbers.
+- **Revision B (2026-12-23, layout approved by the user):** the title blocks and the bottom silkscreen say REV B ("EEG ADS1299 8CH  REV B  2026-12", moved to (142.75, 153.5), clear of via holes). On this branch `hardware/fab/EEG_gerbers.zip` is the **V2 / rev B** package; the ordered V1 / rev A package is in tag `v1.0`. Plotted with the same commands as V1 (`.kicad-review/prefab/BASELINE.md`), drill marks off, pours confirmed current by a full refill. DRC 0, unconnected 0, parity 0.
+- **Not regenerated for V2:** `EEG_JLC_BOM.csv`, `EEG_JLC_CPL.csv` and `EEG_HAND_SOLDER.csv` still describe V1 positions and sides. Do not use the CPL for V2. The parts to buy are the same.
 
 ### 4.7 V2: SPI2 pins, SPI without vias (2026-12-23, merged into `V2` from `V2-spi2`, not ordered)
 - **Reason:** on SPI1 the STM32 pin order (MOSI, MISO, SCK) does not match the ADS1299 (MOSI, SCK, MISO), so MOSI and MISO needed two vias each.

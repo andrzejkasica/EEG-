@@ -5,7 +5,7 @@
 	(uuid "f077bb96-fdd8-4d67-8482-ecc439e899e7")
 	(paper "A4")
 	(title_block
-		(rev "A")
+		(rev "B")
 	)
 	(lib_symbols)
 	(text "USB C"

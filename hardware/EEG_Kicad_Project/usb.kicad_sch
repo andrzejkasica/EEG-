@@ -5,7 +5,7 @@
 	(uuid "2c5c59b2-57e3-4f7f-9b3f-9999977039b6")
 	(paper "A4")
 	(title_block
-		(rev "A")
+		(rev "B")
 	)
 	(lib_symbols
 		(symbol "Connector:USB_C_Receptacle_USB2.0_14P"

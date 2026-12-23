@@ -5,7 +5,7 @@
 	(uuid "07c60467-ede2-4465-af35-c7295e3dbbe2")
 	(paper "A4")
 	(title_block
-		(rev "A")
+		(rev "B")
 	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"

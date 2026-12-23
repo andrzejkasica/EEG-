@@ -8,7 +8,7 @@
 	)
 	(paper "A4")
 	(title_block
-		(rev "A")
+		(rev "B")
 	)
 	(layers
 		(0 "F.Cu" signal)
@@ -33945,8 +33945,8 @@
 			(justify right)
 		)
 	)
-	(gr_text "EEG ADS1299 8CH  REV A  2026-11"
-		(at 142 152.5 0)
+	(gr_text "EEG ADS1299 8CH  REV B  2026-12"
+		(at 142.75 153.5 0)
 		(layer "B.SilkS")
 		(uuid "1f3e13d0-f8e5-405f-b885-84159da9bc08")
 		(effects

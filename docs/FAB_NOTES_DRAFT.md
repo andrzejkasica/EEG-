@@ -4,6 +4,8 @@ Status: draft written from the pcb-design-guide review (2026-11-26). Items marke
 decision before ordering. Template: `~/.claude/skills/pcb-dfm-fabrication/reference.md` § Fab drawing notes.
 For JLCPCB most of these become order-form options; keep this file as the record of what was chosen and why.
 
+> **V2 / rev B (2026-12-23):** In2 is GND / GND_PRI like In1, and the rails are on the outer layers. The plane and via rows below describe V1; see `ORDERING_AND_DECISIONS.md` 4.6-4.7. The order options are unchanged.
+
 ## Board facts (from the .kicad_pcb, 2026-11-26)
 | Item | Value |
 |---|---|
@@ -31,7 +33,7 @@ For JLCPCB most of these become order-form options; keep this file as the record
 9. Via treatment: tented/plugged and covered (IPC-4761 Type IV or the fab's "tented vias" option) for all vias.
    **DECIDED 2026-11-29:** standard tented vias. After the re-route no via sits in or touches an SMD pad (vias kept ≥0.15 mm from pads, target 0.2 mm).
 10. Solder mask: LPI green, both sides.
-11. Silkscreen: white, both sides (bottom carries "EEG ADS1299 8CH REV A 2026-11", mirrored).
+11. Silkscreen: white, both sides (bottom carries "EEG ADS1299 8CH REV A 2026-11", mirrored; V2: "REV B 2026-12").
 12. Surface finish: **HASL** (DECIDED 2026-12-17, cost; lead-free if RoHS is wanted). ENIG would give flatter pads for the 0.5 mm-pitch U1/U3; accepted trade-off.
 13. Outline per Edge.Cuts incl. the 1 mm U7 slot (routed, NPTH); tolerance ± 0.2 mm.
 14. Bow and twist ≤ 0.75 %.

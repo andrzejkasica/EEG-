@@ -5,7 +5,7 @@
 	(uuid "dd261a70-0b06-4b3d-a50c-0cf5f7ef2934")
 	(paper "A4")
 	(title_block
-		(rev "A")
+		(rev "B")
 	)
 	(lib_symbols
 		(symbol "Analog_ADC:ADS1299"
