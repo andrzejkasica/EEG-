@@ -109,6 +109,9 @@ class SimulatedSource(Source):
             return 30 + 2 * noise + 0.5 * math.sin(2 * math.pi * 50 * t)
         drift[ch] = 0.995 * drift[ch] + random.gauss(0, 0.8)
         alpha = 18.0 if self._scene == "eyes closed" else 3.0
+        if self._scene.startswith("cue: "):  # like C3 and C4: the side opposite to the hand gets weaker
+            weaker = {"cue: right hand": 0, "cue: left hand": 1}.get(self._scene)
+            alpha = 3.0 if ch == weaker else 12.0
         return (
             4000 + 900 * ch
             + drift[ch] + random.gauss(0, 2)

@@ -1,5 +1,6 @@
 """The whole app without a screen, with the simulated board and with a fake serial board."""
 
+import csv
 import json
 import os
 import pathlib
@@ -16,7 +17,9 @@ from test_receiver import FakeBoard  # software/acquisition
 from eegstudio import page as page_module
 from eegstudio import recorder
 from eegstudio.guide_steps import STEPS
+from eegstudio import dsp
 from eegstudio.pages import guide as guide_module
+from eegstudio.pages import patterns
 from eegstudio.session import Session
 from eegstudio.sources import SerialSource, SimulatedSource
 from eegstudio.window import MainWindow
@@ -215,6 +218,96 @@ class AppTest(unittest.TestCase):
         self.assertFalse(self.session.locked)
         self.assertEqual(len(list(self.folder.glob("*.json"))), 2)
 
+    # ---- patterns
+    def start_patterns(self, cues="left hand, right hand", repeats=2, seconds=(0.1, 0.2, 0.1), speed=1):
+        source = self.simulate(speed=speed)
+        self.window.menu.setCurrentRow(3)
+        page = self.window.pages[3]
+        page.cues.setText(cues)
+        page.repeats.setValue(repeats)
+        for box, value in zip((page.ready_s, page.cue_s, page.pause_s), seconds):
+            box.setMinimum(0)
+            box.setValue(value)
+        self.assertFalse(page.start.isEnabled(), "needs the safety confirmation")
+        page.safe.setChecked(True)
+        spread = mock.patch.object(patterns, "PAUSE_SPREAD", 0.05)
+        spread.start()
+        self.addCleanup(spread.stop)
+        page.start.click()
+        self.assertTrue(page.phase, self.messages)
+        return page, source
+
+    def saved(self):
+        path = next(self.folder.glob("*.json"))
+        rows = list(csv.DictReader(path.with_suffix(".csv").read_text().splitlines()))
+        return json.loads(path.read_text()), rows
+
+    def test_patterns_whole_run(self):
+        page, _ = self.start_patterns(repeats=3, seconds=(0.1, 1.0, 0.1))
+        self.record.toggle()
+        self.assertIsNone(self.record.recorder, "only one recording at a time")
+        self.assertIn("already running", self.messages[0])
+        self.wait(lambda: not page.phase)
+        info, rows = self.saved()
+        texts = [m["text"] for m in info["markers"]]
+        self.assertEqual(texts[0::3], ["ready"] * 6)
+        self.assertEqual(texts[2::3], ["end"] * 6)
+        self.assertEqual(sorted(texts[1::3]), ["cue: left hand"] * 3 + ["cue: right hand"] * 3)
+        self.assertEqual((info["ended"], info["protocol"]["trials_per_cue"]), ("all trials are done", 3))
+        self.assertEqual([r["marker"] for r in rows if r["marker"]], texts)
+        for cue, end in zip(info["markers"][1::3], info["markers"][2::3]):
+            self.assertAlmostEqual(end["time_s"] - cue["time_s"], 1.0, delta=0.1)
+            # the saved signal really belongs to the cue: channel 1 is weaker for "right hand", channel 2 for "left hand"
+            part = [r for r in rows if cue["time_s"] + 0.1 <= float(r["time_s"]) < end["time_s"] - 0.1]
+            power = dsp.band_rms(self.array(part), 250, 8, 12)
+            self.assertEqual(power[0] < power[1], cue["text"] == "cue: right hand")
+        self.assertIn("6 of 6 trials", page.result.text())
+        self.assertFalse(self.session.locked)
+
+    @staticmethod
+    def array(rows):
+        import numpy as np
+        return np.array([[float(r["ch1_uV"]), float(r["ch2_uV"])] for r in rows])
+
+    def test_patterns_leaving_the_page_repeats_the_trial(self):
+        page, _ = self.start_patterns()
+        self.wait(lambda: page.phase == "cue")
+        self.window.menu.setCurrentRow(1)
+        self.assertEqual((page.phase, page.done, len(page.todo)), ("break", 0, 4))
+        self.window.menu.setCurrentRow(3)
+        QTest.qWait(300)
+        self.assertEqual(page.phase, "break")
+        page.go_on.click()
+        self.wait(lambda: not page.phase)
+        texts = [m["text"] for m in self.saved()[0]["markers"]]
+        self.assertEqual((texts[2], texts.count("cancelled"), texts.count("end")), ("cancelled", 1, 4))
+
+    def test_patterns_break_and_disconnect(self):
+        with mock.patch.object(patterns, "BREAK_EVERY", 2):
+            page, _ = self.start_patterns()
+            self.wait(lambda: page.phase == "break")
+            self.assertEqual(page.done, 2)
+            self.assertIsNotNone(page.may_close())
+            page.go_on.click()
+            self.session.disconnect_source()
+        self.assertEqual(page.phase, "")
+        self.assertFalse(page.timer.isActive())
+        self.assertIn("connection was lost", page.result.text())
+
+    def test_patterns_need_electrode_input(self):
+        self.simulate()
+        self.session.set_settings(input="short")
+        self.wait(lambda: self.session.settings.input == "short")
+        page = self.window.pages[3]
+        page.safe.setChecked(True)
+        page.start.click()
+        self.assertEqual((page.phase, len(self.messages)), ("", 1))
+
+    def test_pattern_cue_list(self):
+        self.assertEqual(patterns.parse_cues(" left  hand,rest,, rest ,a;b"), ["left hand", "rest", "a b"])
+        order = patterns.make_order(["a", "b", "c"], 5)
+        self.assertTrue(all(sorted(order[i : i + 3]) == ["a", "b", "c"] for i in range(0, 15, 3)))
+
     # ---- live view and pages
     def test_live_view_draws_all_rates_and_filters(self):
         self.simulate(speed=4)
@@ -238,5 +331,5 @@ class AppTest(unittest.TestCase):
             return real(name)
         with mock.patch.object(page_module.importlib, "import_module", fail):
             window = MainWindow(Session())
-        self.assertEqual([p.title for p in window.pages], ["Guide", "Record", "⚠ live"])
+        self.assertEqual([p.title for p in window.pages], ["Guide", "Record", "Patterns", "⚠ live"])
         window.close()

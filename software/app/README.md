@@ -10,6 +10,7 @@ software/app/run.sh --install  # add EEG Studio to the application menu
 
 - **Serial port:** if the app says Linux does not let you open the port, run `sudo usermod -aG dialout $USER` once, then log out and in.
 - **Recordings** go to `~/EEG-recordings`: `NAME.csv` (unfiltered µV, one row per sample, markers in the last column) and `NAME.json` (notes, settings, markers, lost samples).
+- **Patterns** shows cues such as "left hand" or "rest" in random order. Each trial has the markers `ready`, `cue: NAME` and `end`. `cancelled` means the trial was interrupted: ignore it, it is repeated later. The JSON file also holds the cue list and timing.
 - **Safety:** this is not a medical device. With electrodes on a person, connect nothing to J2, J3 or J5: they bypass the isolation.
 
 ## Adding a page

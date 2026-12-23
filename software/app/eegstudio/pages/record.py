@@ -16,7 +16,7 @@ class RecordPage(Page):
 
     def __init__(self, session) -> None:
         super().__init__(session)
-        self.recorder: recorder.Recorder | None = None
+        self.recording = recorder.Recording(session)
         self.name = QLineEdit(placeholderText="for example: eyes-closed-test")
         self.notes = QPlainTextEdit(placeholderText="Electrode positions, what you did, anything unusual")
         self.notes.setMaximumHeight(110)
@@ -53,6 +53,8 @@ class RecordPage(Page):
         self.mark.clicked.connect(self._mark)
         self._shortcut: QShortcut | None = None
         session.marked.connect(self._marked)
+        self.recording.changed.connect(self._progress)
+        self.recording.finished.connect(self._finished)
         session.state_changed.connect(self._state)
         self._state()
 
@@ -60,41 +62,30 @@ class RecordPage(Page):
         recorder.FOLDER.mkdir(parents=True, exist_ok=True)
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(recorder.FOLDER)))
 
+    @property
+    def recorder(self) -> recorder.Recorder | None:
+        return self.recording.recorder
+
     def _state(self) -> None:
-        if self.recorder and not self.session.connected:
-            self._stop("the connection was lost")
         self.button.setEnabled(bool(self.recorder) or self.session.settings is not None)
         self.mark.setEnabled(bool(self.recorder))
 
     def toggle(self) -> None:
         if self.recorder:
-            self._stop("stopped by the user")
-            return
-        try:
-            self.recorder = recorder.Recorder(self.name.text(), self.notes.toPlainText(), self.session.simulated)
-        except OSError as e:
-            self.status.setText(f"Could not create the file: {e}")
-            return
-        if self._shortcut is None:  # on the window, so F8 also works on the other pages
-            self._shortcut = QShortcut(QKeySequence("F8"), self.window(), self._mark)
-        self.session.locked = True
-        self.markers.clear()
-        self.button.setText("Stop recording")
-        self.session.state_changed.emit()
+            self.recording.stop()
+        elif self.recording.start(self.name.text(), self.notes.toPlainText()):
+            if self._shortcut is None:  # on the window, so F8 also works on the other pages
+                self._shortcut = QShortcut(QKeySequence("F8"), self.window(), self._mark)
+            self.markers.clear()
+            self.button.setText("Stop recording")
 
-    def _stop(self, reason: str) -> None:
-        done, self.recorder = self.recorder, None
-        self.session.locked = False
+    def _finished(self, reason: str, text: str) -> None:
         self.button.setText("Start recording")
-        try:
-            done.close(reason)
-            text = f"Saved {done.samples} samples ({done.seconds:.1f} s, {done.lost} lost) to {done.path}"
-        except OSError as e:
-            text = f"The end of the recording could not be saved: {e}"
-        if reason != "stopped by the user":
-            text = f"Recording ended because {reason}. {text}"
-        self.status.setText(text)
-        self.session.state_changed.emit()
+        self.status.setText(text if reason == recorder.STOPPED_BY_USER else f"Recording ended because {reason}. {text}")
+
+    def _progress(self) -> None:
+        r = self.recorder
+        self.status.setText(f"● Recording: {r.seconds:.0f} s, {r.samples} samples, {r.lost} lost")
 
     def _mark(self) -> None:
         if self.recorder:
@@ -102,27 +93,11 @@ class RecordPage(Page):
 
     def _marked(self, text: str) -> None:
         if self.recorder:
-            self.recorder.mark(text)
             self.markers.addItem(f"{self.recorder.seconds:8.1f} s   {text}")
             self.markers.scrollToBottom()
-
-    def on_block(self, block) -> None:
-        if not self.recorder:
-            return
-        if block.new_segment and self.recorder.samples:
-            self._stop("the board restarted or its settings changed")
-            return
-        try:
-            self.recorder.add(block)
-        except OSError as e:
-            self._stop(f"the file could not be written ({e})")
-            return
-        r = self.recorder
-        self.status.setText(f"● Recording: {r.seconds:.0f} s, {r.samples} samples, {r.lost} lost")
 
     def may_close(self) -> str | None:
         return "A recording is running." if self.recorder else None
 
     def shutdown(self) -> None:
-        if self.recorder:
-            self._stop("the app was closed")
+        self.recording.stop("the app was closed")

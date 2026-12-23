@@ -4,7 +4,9 @@
 
 **First version:** guide (bring-up to first recording, measured checks with pass/fail and what to check), live view (channels, spectrum, 50 Hz filter, settings), CSV recording with markers and notes, simulated board.
 
-**Not in this version:** pattern recording, cursor steering, lead-off detection, flashing from the app. It is not a medical device.
+**Added after the first version:** pattern recording (`pages/patterns.py`): cues in random order, saved as markers in a normal recording.
+
+**Not yet:** cursor steering, lead-off detection, flashing from the app. It is not a medical device.
 
 **Approaches:** Python + PySide6 + pyqtgraph (chosen: reuses the receiver code, fast plots, can move the cursor later); browser app (nicer look, harder live plots and cursor); C++ Qt (faster, slower to extend).
 
